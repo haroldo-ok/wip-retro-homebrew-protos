@@ -1,0 +1,39 @@
+symbols build/game.noi
+echo button 2 hurries footage you have already seen
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke force_room 1 w1
+tap 1
+waituntil game_state == 4 900 w1
+pressuntil in_menu == 1 1 40 40
+run 30
+poke ehp 200 w2
+poke hp 100 w2
+poke maxhp 100 w2
+poke intent 0 w1
+tap 1
+waituntil in_menu == 1 900 w1
+run 30
+poke intent 0 w1
+poke luck 0 w1
+print hp w2
+tap 1
+waituntil in_menu == 1 900 w1
+print hp w2
+run 30
+poke intent 0 w1
+print hp w2
+tap 1
+hold 2
+waituntil in_menu == 1 900 w1
+hold none
+print hp w2
+expectpace 0

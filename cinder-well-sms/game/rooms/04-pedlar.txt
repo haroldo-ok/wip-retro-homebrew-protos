@@ -1,0 +1,6 @@
+# The shop. Prices are in numbers.txt; the talking and haggling is code (r_merch in src/rooms.c).
+map name: MARKED: the pedlar
+code: r_merch
+hint: Someone is humming, off key.
+hint: Lamplight, and the clink of glass.
+hint: "Bottles! Blades! Bargains!" whispers someone.

@@ -1,0 +1,38 @@
+# There is always a camp among the last doors of a level, so keep this one.
+map name: MARKED: a camp
+picture: camp
+bot: 7
+hint: Warm air and wood smoke.
+hint: The crackle of a small fire.
+hint: Toast. You can smell toast.
+---
+if tam == 2:
+  set tam = 1
+  tell Someone has beaten you to the fire. "Took your time," says Tam. There is a bandage, and there is soup.
+  meet tam
+say one of:
+  - Another lamplighter's camp. The fire is lit. The bedroll is cold.
+  - A fire, a kettle, a bedroll. Whoever built this meant to come back.
+  - Someone has scratched a tally of nights into the wall. The last one is only half a line. The fire still burns.
+choose:
+  * Sleep a while
+    play act
+    heal maxlife/2 + 4
+    tell You dream of the surface. When you wake, the ache is gone.
+  * Sharpen your blade
+    play act
+    give might 1
+    tell Long strokes, away from the body. +1 Might
+  * Trim the wick
+    play act
+    give maxoil 1
+    fill oil
+    give wit 1
+    tell A clean flame thinks clearly. +1 max oil, +1 Wit
+  * Read the journal left here
+    play act
+    # doors are marked while your level is below this number
+    set journal = level + 1
+    heal 6
+    tell Maps. Every door on this level and the next, marked in a careful hand. And between the maps, a page:
+    page next

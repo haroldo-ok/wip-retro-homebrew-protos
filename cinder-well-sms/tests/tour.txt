@@ -1,0 +1,39 @@
+symbols build/game.noi
+run 200
+poke sv+53 1 w1
+screenshot shots/t0.ppm
+tap 1
+waituntil game_state == 1 200 w1
+run 100
+screenshot shots/t1.ppm
+pressuntil in_menu == 1 1 20 25
+run 30
+screenshot shots/t2.ppm
+tap 1
+run 60
+screenshot shots/t3.ppm
+pressuntil in_menu == 2 1 30 25
+expect game_state == 2 w1
+run 60
+screenshot shots/t4.ppm
+tap left
+run 40
+screenshot shots/t5.ppm
+poke force_room 1 w1
+tap 1
+run 60
+screenshot shots/t6.ppm
+waituntil game_state == 4 900 w1
+run 50
+screenshot shots/t7.ppm
+pressuntil in_menu == 1 1 30 25
+run 100
+screenshot shots/t8.ppm
+tap 1
+run 32
+screenshot shots/t9.ppm
+run 14
+screenshot shots/t10.ppm
+run 60
+screenshot shots/t11.ppm
+expectpace 0

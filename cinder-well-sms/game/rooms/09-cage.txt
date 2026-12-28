@@ -1,0 +1,35 @@
+map name: MARKED: a cage
+picture: cage
+bot: 11
+hint: A chain creaks. Something small is crying.
+hint: A faint green light, swaying.
+hint: "Hello?" says something the size of a mouse.
+---
+say one of:
+  - A wisp in a birdcage, no bigger than a fist. It has been crying for a long time. It stops when it sees your lamp.
+  - A cage swings from the vault. The small light inside presses itself against the bars, toward your lamp.
+  - Something green and tiny is singing in a cage, badly, to keep itself company.
+choose:
+  * Pick the lock
+    chance 45 + 10*wit:
+      play act
+    else:
+      hurt 3
+      tell The lock bites back. The wisp watches you suck your thumb, and you give up.
+      done
+  * Wrench the bars apart  (-6)
+    hurt 6
+    play act
+  * Tip it into your lantern
+    play act
+    give maxoil 2
+    fill oil
+    tell Your lamp burns brighter than it ever has. You try not to listen to it. +2 max oil
+    done
+  * Leave it
+    tell It does not start crying again. That is worse.
+    done
+set wisp = 1
+heal 5
+tell It circles you once, very fast, and then it does not leave. It has decided something about you.
+meet wisp

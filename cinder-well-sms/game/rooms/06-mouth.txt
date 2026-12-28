@@ -1,0 +1,56 @@
+# mouth: 0 never met, 1 fed, 2 heard your joke, 3 all done
+map name: MARKED: the Mouth
+picture: mouth
+bot: 8
+hint: A deep, slow snoring, like stone on stone.
+hint: The passage narrows like a throat.
+hint: A smell of old pennies, and a hum.
+---
+if mouth == 1:
+  play act
+  tell "FRIEND." The wall works something loose with its tongue and spits it at your feet.
+  set mouth = 3
+  give relic
+  done
+if mouth == 2:
+  say The same face, on a different wall. "NOT YOU AGAIN," it says, but it is almost smiling.
+else:
+  say The wall has a face, and the face has a mouth. "HUNGRY," it says. Something shines on its tongue.
+choose:
+  * Reach past the teeth
+    chance 35 + 9*wit:
+      play act
+      tell Your hand is out before the jaw remembers what it is for.
+      give relic
+    else:
+      hit 8 with act2
+      tell SNAP. You keep the hand. Most of it.
+  * Feed it 10 gold
+    if gold < 10:
+      tell "THAT IS A BUTTON," says the wall.
+      done
+    take gold 10
+    set mouth = 1
+    play act
+    give maxoil 1
+    give oil 2
+    give maxlife 3
+    heal 6
+    tell It chews thoughtfully. "GOOD. I HAVE MANY MOUTHS. THEY WILL ALL HEAR OF THIS." +3 max life, +1 max oil
+  * when mouth == 2: Tell it the same joke
+    play act
+    give gold 25
+    give luck 5
+    set mouth = 3
+    tell It mouths the last line along with you. Then it laughs until the ceiling cracks. +{gold} gold
+  * when mouth != 2: Tell it a joke
+    chance 25 + 9*wit:
+      play act
+      set mouth = 2
+      give luck 5
+      give gold 15
+      tell A long silence. Then the whole wall shakes, and coins rain from its nose. +{gold} gold
+    else:
+      set mouth = 2
+      hit 4 with act2
+      tell "HEARD IT." It spits a tooth at you.

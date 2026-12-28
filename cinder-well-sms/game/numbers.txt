@@ -1,0 +1,67 @@
+# NUMBERS. Balance in one place. Change a value (0-255), save, build. The text after # is only a note.
+
+[doors]
+fight_door       = 38   # % chance that a door is a fight
+fight_door_deep  = 55   # the same on the hidden level
+hollow_wall      = 13   # % chance of a secret room behind the doors
+hollow_wall_map  = 30   # the same when you carry a journal's map
+
+[elites]
+elite_base       = 12   # % chance that a foe is an elite
+elite_per_level  = 6    # added for each level down
+elite_after_kills= 6    # added after three kills
+elite_relic      = 55   # % chance that an elite drops a relic
+
+[your blows]
+crit_base        = 8    # % chance of a critical, before Wit and luck
+flare_base       = 5    # Flare damage, before Wit
+cleave           = 3    # Cleave: extra damage
+afterglow_heal   = 3    # Afterglow: life back per Flare
+tonic_heal       = 8    # a tonic heals this, plus a quarter of your life
+
+[companions]
+wisp_hit         = 3    # the wisp's sting on the first level
+wisp_per_level   = 2
+tam_hit          = 5    # Tam's blow on the first level
+tam_per_level    = 3
+
+[first winter]
+winter_shell     = 6    # ice armour in the second phase
+winter_rage      = 4    # extra damage in the second phase
+winter_claw      = 45   # % chance of a second claw
+kind_enough      = 3    # kindnesses needed to be let down there
+
+[pedlar]
+price_tonic      = 12
+price_whetstone  = 25
+price_relic      = 40
+steal_base       = 40   # % chance to steal unseen, before Wit
+steal_per_wit    = 8
+
+[kindling]
+cost_vigor       = 8    # first step; the second costs twice this, and so on
+cost_edge        = 14
+cost_insight     = 12
+cost_wick        = 8
+cost_keepsake    = 30
+max_vigor        = 6    # steps you can buy
+max_edge         = 4
+max_insight      = 4
+max_wick         = 3
+max_keepsake     = 1
+vigor_life       = 5    # life per step of Vigor (its menu text is in src/meta.c)
+
+[vows]
+vow_dry          = 25   # % more cinders for each vow
+vow_half         = 25
+vow_glass        = 30
+vow_blindfold    = 15
+vow_winter       = 35
+vow_empty        = 40
+
+[cinders]
+cinders_per_level= 12
+cinders_per_door = 2
+cinders_per_kill = 2
+cinders_win      = 60
+cinders_thaw     = 60   # extra for ending the winter

@@ -1,0 +1,210 @@
+# ENEMIES. One [section] each. Add a new [name] at the end to make a new enemy (up to 19), then use it in levels.txt.
+#
+# picture  whose animations to use (an id below)     tint    none, frozen, rotten, burning, gilded, hollow: same footage, other light
+# life     1-900      damage 1-40 (great blows double it)      gold  usual reward (0-5 more is added)
+# fire     weak, normal or resists: how it takes a Flare
+# armour   0-20: taken off every blade strike until you crack it by guarding great blows
+# trick    its special move: acid, venom, riposte, drink, gaze, quake, eat, fire, embers, snuff, whiteout
+# restless yes = stops resting once it is below half its life
+#
+# The texts: intro (first meeting), then what the player reads when it is about to use a
+# plain blow, a great blow (winding up), nothing (resting) or its trick. "bestiary" is the hint you earn by beating it.
+
+[murk]
+name     = Bone Murk
+picture  = murk
+tint     = none
+life     = 18
+damage   = 5
+gold     = 8
+fire     = weak
+armour   = 0
+trick    = acid
+restless = no
+intro    = The puddle in the arch stands up. It is wearing someone's skull.
+blow     = The murk quivers, gathering itself.
+windup   = It swells to the ceiling. A great wave is coming!
+rest     = The murk sags, digesting.
+special  = Its jaw works. Acid gathers behind the teeth.
+bestiary = Its acid blunts your blade until you use Flare. Hates fire. Block the spit and nothing sticks.
+
+[spider]
+name     = Rafter Spider
+picture  = spider
+tint     = none
+life     = 16
+damage   = 6
+gold     = 9
+fire     = normal
+armour   = 0
+trick    = venom
+restless = no
+intro    = Eight legs unfold from the dark, politely, one by one.
+blow     = The spider taps the stones, judging distance.
+windup   = It rears back on its hind legs, fangs wide!
+rest     = The spider grooms a leg. It is not looking.
+special  = Venom beads on both fangs.
+bestiary = Venom works for three rounds. A tonic stops it. So does a shield, before the bite.
+
+[knight]
+name     = Hollow Warden
+picture  = knight
+tint     = none
+life     = 54
+damage   = 8
+gold     = 25
+fire     = normal
+armour   = 0
+trick    = riposte
+restless = no
+intro    = At the bottom of the first stair a suit of armour waits. Blue light burns where a face should be.
+blow     = The Warden levels his sword.
+windup   = He lifts the blade high overhead!
+rest     = The Warden pauses, as if remembering a name.
+special  = He lowers his guard and beckons. It looks like an opening.
+bestiary = When he lowers his guard, do not swing. Flare him, or wait.
+
+[wraith]
+name     = Drowned Widow
+picture  = wraith
+tint     = none
+life     = 37
+damage   = 10
+gold     = 12
+fire     = normal
+armour   = 0
+trick    = drink
+restless = no
+intro    = She drifts over the water without a ripple. Under the hood, a patient smile.
+blow     = Her fingers comb the air toward you.
+windup   = She spreads her sleeves and draws in a long, cold breath!
+rest     = The Widow weeps into her hands.
+special  = Your lamp flame leans toward her mouth.
+bestiary = She drinks oil and heals on it. A shield will not stop her. Flare in her face will.
+
+[eye]
+name     = Lidless
+picture  = eye
+tint     = none
+life     = 41
+damage   = 10
+gold     = 13
+fire     = normal
+armour   = 0
+trick    = gaze
+restless = no
+intro    = An eye the size of a cart rolls out of the gloom and focuses. On you.
+blow     = The pupil narrows to a slit.
+windup   = The lid clenches shut. Light leaks out around it!
+rest     = The eye wanders, distracted by your lantern.
+special  = It stares at your shield. Only at your shield.
+bestiary = Never hide from the gaze: guarding doubles it. Flare blinds the eye.
+
+[golem]
+name     = Cistern Golem
+picture  = golem
+tint     = none
+life     = 108
+damage   = 13
+gold     = 35
+fire     = normal
+armour   = 4
+trick    = quake
+restless = no
+intro    = The far wall takes a step forward. Something golden beats inside its chest.
+blow     = Stone grinds. A fist draws back.
+windup   = Both fists rise. Dust rains from the vault!
+rest     = The golem's core dims, cooling.
+special  = It plants its feet. The floor hums.
+bestiary = Its armour cracks each time you guard a great blow. Then hit it while it reels.
+
+[mimic]
+name     = Mimic
+picture  = mimic
+tint     = none
+life     = 26
+damage   = 7
+gold     = 24
+fire     = weak
+armour   = 0
+trick    = eat
+restless = no
+intro    = The lid has teeth. The lid has always had teeth.
+blow     = Its tongue tastes the air.
+windup   = The hinges creak wide, wider!
+rest     = It pretends, badly, to be a chest again.
+special  = It is looking at your purse.
+bestiary = It eats gold. Kill it and you get back double. Burns like the furniture it is.
+
+[cskull]
+name     = Cinder Skull
+picture  = cskull
+tint     = none
+life     = 66
+damage   = 14
+gold     = 16
+fire     = resists
+armour   = 0
+trick    = fire
+restless = no
+intro    = A burning skull swings round to greet you, jaw already open.
+blow     = Flames gutter along its teeth.
+windup   = The fire on its crown doubles, then doubles again!
+rest     = The skull burns low and smokes.
+special  = Fire runs along the walls, closing in.
+bestiary = Fire barely hurts it. If it sets you alight, guard to smother the flames.
+
+[wyrm]
+name     = The Ashwyrm
+picture  = wyrm
+tint     = none
+life     = 200
+damage   = 19
+gold     = 0
+fire     = resists
+armour   = 0
+trick    = embers
+restless = yes
+intro    = The lake of fire opens. The thing that swallowed the flame looks down at you, and it is still hungry.
+blow     = The wyrm coils to snap.
+windup   = Its throat glows white!
+rest     = The wyrm sinks its chin to the coals.
+special  = It lifts its head and coughs embers at the roof.
+bestiary = Under half its life it stops resting. Keep the shield for the white throat, and save tonics.
+
+[lost]
+name     = Snuffed One
+picture  = lost
+tint     = none
+life     = 74
+damage   = 17
+gold     = 18
+fire     = normal
+armour   = 0
+trick    = snuff
+restless = no
+intro    = A lamplighter, like you. The lantern burns the wrong colour. There is ice where the face was.
+blow     = The blade comes up, slow and practised.
+windup   = It raises the cold lantern high. The light pulls!
+rest     = It stops, and pats its pockets, as if it had forgotten something.
+special  = It breathes in, looking at your flame.
+bestiary = A lamplighter who did not come home. It snuffs lamps. Shield yours when it breathes in.
+
+[winter]
+name     = The First Winter
+picture  = winter
+tint     = none
+life     = 375
+damage   = 26
+gold     = 0
+fire     = weak
+armour   = 0
+trick    = whiteout
+restless = yes
+intro    = Antlers scrape the dark. It is older than the well, older than fire. In the cage of its ribs, very small, a lamp is still lit.
+blow     = Its claws open, one by one.
+windup   = It rears up, and the whole cave inhales!
+rest     = It lowers its head to the little lamp, and is almost gentle.
+special  = The air fills with snow. Only a flame could hold it off.
+bestiary = Flare breaks its whiteout. At half life its ice shell stops blades: burn it off. Never let the lamp run dry.
+

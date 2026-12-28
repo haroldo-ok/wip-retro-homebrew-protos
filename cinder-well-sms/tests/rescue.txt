@@ -1,0 +1,35 @@
+symbols build/game.noi
+echo Tam in the ice; choosing between companions; hurrying seen footage
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke zone 1 w1
+poke ally 1 w1
+poke force_room 13 w1
+tap 1
+waituntil in_menu == 1 900 w1
+run 40
+screenshot shots/v_ice.ppm
+tap 1
+run 60
+screenshot shots/v_melt.ppm
+pressuntil m_id == 21 1 20 40
+run 60
+screenshot shots/v_who.ppm
+tap down
+run 10
+tap 1
+run 60
+expect ally == 2 w1
+expect tam == 1 w1
+pressuntil in_menu == 2 1 40 30
+run 40
+screenshot shots/v_with.ppm
+expectpace 0

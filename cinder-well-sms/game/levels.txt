@@ -1,0 +1,56 @@
+# THE FOUR LEVELS. The fourth is the hidden one.
+# doors: choices before the boss (1-7)     foes: who a fight may be against; repeat a name to meet it more often
+# boss: any enemy     walk: lines read in corridors, as many as you like (one per line, starting with -)
+
+[level 1]
+doors = 5
+foes  = murk, spider, murk
+boss  = knight
+intro = THE FIRST STAIR: CRYPTS\nThe rope burns through your gloves. Brick rings pass like years.
+walk:
+- Your lantern walks ahead of you.
+- Names are scratched into the bricks. Most are crossed out.
+- Somewhere above, a bucket creaks.
+- Someone has left a lamp burning in a niche. You leave it burning.
+- The ceiling is low enough to be personal.
+- Moss, then no moss, then moss again, in the shape of a hand.
+
+[level 2]
+doors = 5
+foes  = wraith, eye, spider
+boss  = golem
+intro = THE SECOND STAIR: CISTERNS\nFurther down, the well remembers being a river.
+walk:
+- The water is ankle deep, and warm.
+- Pillars. Then the reflections of pillars. You mind which is which.
+- Something swims alongside for a while.
+- A fish looks at you. It has seen lamplighters before.
+- Your reflection is upside down, and seems happier about it.
+- The echo of your steps has one step too many.
+
+[level 3]
+doors = 5
+foes  = cskull, cskull, wraith
+boss  = wyrm
+intro = THE THIRD STAIR: FURNACE\nThe dark turns red. You can hear the old flame, muffled, as if through teeth.
+walk:
+- The walls sweat. So do you.
+- The stone underfoot ticks as it cools.
+- The glow ahead breathes in, and out.
+- Soot falls upward here.
+- You pass a door too hot to touch, and do not find out why.
+- Far below, the sound of something enormous turning over in its sleep.
+
+[level 4]
+doors = 3
+foes  = lost, lost, wraith
+boss  = winter
+intro = THE UNDERWELL\nThere was never meant to be a stair here. Someone small cut these steps, a long time ago, with a spoon.
+walk:
+- Your breath goes ahead of you and freezes there.
+- There are lanterns in the ice. None of them are lit.
+- It is very quiet. It is the kind of quiet that listens.
+- Small footprints in the frost, going down. Only going down.
+- The dark here is not empty. It is only patient.
+- You find a red thread, caught on the ice.
+

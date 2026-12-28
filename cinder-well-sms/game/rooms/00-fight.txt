@@ -1,0 +1,6 @@
+# Every fight. The foes come from levels.txt; how a fight is chosen is code (r_fight in src/rooms.c).
+map name: MARKED: a fight
+code: r_fight
+hint: Left scratches in the dust. Something breathes in there.
+hint: Bones, stacked neatly by the door.
+hint: Wet breathing. It stops when you listen.

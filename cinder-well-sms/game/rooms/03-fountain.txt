@@ -1,0 +1,44 @@
+map name: MARKED: a fountain
+picture: fount
+bot: 5
+hint: Running water.
+hint: The air is damp and smells of rain.
+hint: Drip. Drip. Then laughter, or water.
+---
+say one of:
+  - A fountain, still running after four hundred years. The water glows faintly.
+  - You hear the fountain before you see it. The light in the water moves like fish.
+  - Blue water, stone lips worn smooth by centuries of the thirsty. It is still running. It is still blue.
+choose:
+  * Drink deep
+    play act
+    chance 78:
+      heal maxlife/2
+      tell It tastes of snow. Your wounds forget themselves.
+    else:
+      hurt 5
+      tell It tastes of iron, then of nothing at all. You wake on your knees. -5 life
+  * Skim the glow into your lamp
+    play act
+    give maxoil 1
+    fill oil
+    tell The light pours like oil. The lamp drinks all of it. +1 max oil
+  * Toss in 10 gold
+    if gold < 10:
+      tell You mime tossing a coin. The fountain is not fooled.
+      done
+    play act
+    take gold 10
+    give luck 8
+    tell The coin never hits the bottom. You feel watched, kindly. Criticals come easier.
+  * when crown: Drown the stolen crown
+    play act
+    set crown = 0
+    set robbed = 0
+    set returned = 1
+    give luck 5
+    tell It sinks without a sound. The footsteps behind you stop, turn, and go home.
+  * when not crown: Wash your hands
+    play act
+    heal 6
+    tell Cold, clean water. It is a small thing. It helps.

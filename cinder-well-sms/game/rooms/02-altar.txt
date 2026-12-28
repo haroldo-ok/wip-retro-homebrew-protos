@@ -1,0 +1,46 @@
+map name: MARKED: an altar
+picture: altar
+bot: 4
+hint: Candle smoke and old prayers.
+hint: A cold blue light, and whispering.
+hint: Wax drips. Nobody has been here to light it.
+---
+if crown:
+  tell Another altar, another skull. It sees the crown in your satchel. Every candle goes out at once.
+  hurt 5
+  if not robbed:
+    set robbed = 2
+  done
+say one of:
+  - Candles burn around a crowned skull no one has claimed. The socket-dark follows you.
+  - A crowned skull on cold stone. Someone has been changing the candles. You hope it was someone.
+  - "Kneel," says the carving on the altar. "Or don't," says a smaller carving underneath. A crowned skull watches you choose.
+choose:
+  * Offer blood  (-7 life)
+    play act
+    hurt 7
+    coin toss:
+      give might 1
+      tell Blood hisses on the stone. Your arm feels like someone stronger's. +1 Might
+    else:
+      give wit 1
+      tell Blood hisses on the stone. You see how the shadows are joined. +1 Wit
+  * Offer 15 gold
+    if gold < 15:
+      tell You turn out your pockets. The skull has seen poorer, but not often.
+      done
+    play act
+    take gold 15
+    give maxlife 5
+    heal 12
+    tell The coins melt into the wax. Warmth climbs your spine. +5 max life
+  * Steal the crown
+    play act
+    set crown = 1
+    # something will catch up with you in three rooms
+    set robbed = 3
+    tell Quick fingers. The skull says nothing. Behind you, very far off, something wakes and starts to walk.
+    give relic
+  * Bow and leave
+    heal 3
+    tell The candles dip, once, in reply.

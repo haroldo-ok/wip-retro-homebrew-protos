@@ -1,0 +1,28 @@
+symbols build/game.noi
+echo a finished run banks cinders in battery RAM; they survive a console reset
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke force_room 1 w1
+tap 1
+waituntil game_state == 4 900 w1
+pressuntil in_menu == 1 1 30 25
+poke hp 1 w1
+pressuntil game_state == 5 1 200 30
+run 400
+pressuntil game_state == 1 1 40 30
+expect sv+8 >= 2 w2
+print sv+8 w2
+pause
+run 30
+pause
+run 30
+reset
+run 200
+expect game_state == 0 w1
+expect sv+8 >= 2 w2
+expect sv+12 == 1 w2
+expectpace 0

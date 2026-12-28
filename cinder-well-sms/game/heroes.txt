@@ -1,0 +1,36 @@
+# WHO GOES DOWN. Three heroes. The line with their numbers is written for you.
+# tonics: how many they start with      heal_on_kill: life back per kill      sparks: oil from guarding a blow
+
+[lamplighter]
+name   = THE LAMPLIGHTER
+life   = 30
+might  = 5
+wit    = 2
+oil    = 3
+tonics = 2
+heal_on_kill = 0
+sparks = 1
+text   = Steady hands. Starts with an extra tonic.
+
+[sexton]
+name   = THE SEXTON
+life   = 38
+might  = 7
+wit    = 0
+oil    = 2
+tonics = 1
+heal_on_kill = 3
+sparks = 1
+text   = Buried half the crypt. Each kill gives back 3 life.
+
+[chandler]
+name   = THE CHANDLER
+life   = 24
+might  = 4
+wit    = 4
+oil    = 5
+tonics = 1
+heal_on_kill = 0
+sparks = 2
+text   = Born in candle smoke. Guarding catches 2 sparks, not 1.
+

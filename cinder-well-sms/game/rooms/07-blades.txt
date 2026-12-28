@@ -1,0 +1,40 @@
+map name: MARKED: blades
+picture: blades
+bot: 9
+hint: A steady whoosh. Whoosh. Whoosh.
+hint: Fresh grooves cut across the floor.
+hint: Something heavy, tired of swinging.
+---
+say one of:
+  - Three blades swing across the only way through. Beyond them, a dead man's satchel.
+  - Whoosh. Whoosh. Whoosh. The architect of this corridor did not like visitors. The last visitor's satchel is on the far side.
+  - The floor is very clean here, in stripes. Three blades. One satchel, out of reach.
+let clean = 0
+choose:
+  * Run!
+    chance 55 + luck/2:
+      set clean = 1
+    else:
+      hit 9 with act2
+      tell Not fast enough.
+      say You drag yourself through on the return swing.
+      picture blades
+  * Count the beats, then go
+    chance 35 + 9*wit:
+      set clean = 1
+    else:
+      hit 9 with act2
+      tell One, two, three, f- The fourth beat was the one that mattered.
+      say You drag yourself through on the return swing.
+      picture blades
+  * Crawl underneath  (-3 life)
+    hurt 3
+play act
+wait 8
+if clean:
+  give gold 20
+  give tonic
+  tell Wind on your neck, and you are past. {gold} gold and a tonic!
+else:
+  give gold 10
+  tell You reach the satchel, a little shorter. {gold} gold.

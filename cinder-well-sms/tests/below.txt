@@ -1,0 +1,89 @@
+symbols build/game.noi
+echo kindness opens the last stair, down to the First Winter and the fifth ending
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke zone 2 w1
+poke room_no 5 w1
+poke wisp 1 w1
+poke paid 1 w1
+poke returned 1 w1
+poke force_room 4 w1
+tap 1
+waituntil in_menu == 1 900 w1
+run 40
+tap 1
+pressuntil game_state == 4 1 40 30
+pressuntil in_menu == 1 1 40 30
+run 30
+poke might 90 w1
+poke ehp 5 w2
+tap 1
+waituntil game_state == 3 500 w1
+run 200
+pressuntil m_id == 20 1 40 30
+run 60
+screenshot shots/b_choice.ppm
+tap down
+run 10
+tap 1
+run 120
+expect went_below == 1 w1
+pressuntil in_menu == 2 1 90 30
+expect zone == 3 w1
+run 60
+screenshot shots/b_doors.ppm
+poke force_room 1 w1
+tap 1
+run 150
+screenshot shots/b_walk.ppm
+waituntil game_state == 4 900 w1
+run 90
+screenshot shots/b_lost.ppm
+pressuntil in_menu == 1 1 40 30
+run 30
+poke ehp 5 w2
+tap 1
+waituntil game_state == 3 500 w1
+pressuntil in_menu == 2 1 90 30
+poke room_no 3 w1
+poke force_room 4 w1
+tap 1
+waituntil in_menu == 1 900 w1
+run 30
+tap 1
+pressuntil game_state == 4 1 40 30
+run 60
+screenshot shots/b_winter.ppm
+pressuntil in_menu == 1 1 40 30
+run 30
+poke hp 50 w2
+poke intent 5 w1
+poke might 5 w1
+tap 1
+run 150
+screenshot shots/b_white.ppm
+waituntil in_menu == 1 600 w1
+run 30
+poke might 90 w1
+poke hp 50 w2
+poke ehp 5 w2
+tap 1
+run 110
+screenshot shots/b_finish.ppm
+waituntil game_state == 5 900 w1
+run 500
+tap 1
+run 60
+screenshot shots/b_dawn.ppm
+pressuntil game_state == 0 1 60 30
+expect sv+15 == 16 w1
+expect sv+31 == 1 w1
+expectpace 0

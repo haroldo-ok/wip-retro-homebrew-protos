@@ -1,0 +1,31 @@
+# Secret: Wren's room. Found once in a run.
+secret: yes
+picture: kroom
+bot: 18
+---
+say A bedroom, neat as a pin, with a hundred years of dust that never settled. Two people in the painting. You know one of them.
+choose:
+  * Read the letter on the desk
+    play act
+    set saw_bedroom = 1
+    set respect = 1
+    page 6
+    tell You put the letter back exactly where it was.
+  * Lie down on the small bed
+    play act
+    set saw_bedroom = 1
+    heal 200
+    tell It is too short for you. You sleep like a child anyway. Every wound is gone.
+  * Take the silver comb
+    play act
+    set saw_bedroom = 1
+    set respect = 0
+    give gold 40
+    tell Worth {gold} gold to somebody. The candle leans away from you as you leave.
+  * Straighten the quilt and go
+    play act
+    set saw_bedroom = 1
+    set respect = 1
+    heal 8
+    give luck 4
+    tell For a moment the room smells of soup.

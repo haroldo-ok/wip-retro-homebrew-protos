@@ -1,0 +1,61 @@
+symbols build/game.noi
+echo quit in the middle of a fight, come back to the same moment, with company
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke zone 1 w1
+poke ally 2 w1
+poke tam 1 w1
+poke force_room 1 w1
+run 20
+screenshot shots/c_doors.ppm
+tap 1
+waituntil game_state == 4 900 w1
+pressuntil in_menu == 1 1 40 40
+run 30
+poke hp 50 w2
+poke maxhp 50 w2
+poke ehp 60 w2
+poke emax 60 w2
+screenshot shots/c_tam.ppm
+tap 1
+waituntil in_menu == 1 900 w1
+run 30
+tap 1
+run 118
+screenshot shots/c_leap.ppm
+waituntil in_menu == 1 900 w1
+run 60
+screenshot shots/c_before.ppm
+print hp w2
+print ehp w2
+print intent w1
+reset
+run 200
+tap 1
+waituntil in_menu == 1 400 w1
+run 60
+screenshot shots/c_ask.ppm
+tap 1
+waituntil in_menu == 1 900 w1
+run 60
+screenshot shots/c_after.ppm
+print hp w2
+print ehp w2
+print intent w1
+expect game_state == 4 w1
+expect ally == 2 w1
+poke ally 1 w1
+run 60
+screenshot shots/c_wisp.ppm
+hold 2
+run 20
+hold none
+expectpace 0

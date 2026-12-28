@@ -1,0 +1,56 @@
+# STORY. Lists of lines: change, add or remove as you like (keep at least one). SPOILERS below.
+# \n starts a new line. Endings and one-off lines live in src/meta.c, inside T("...").
+
+# The Keeper tells these in order, one per visit.
+[keeper story]
+- "There were two of us at this fire, once. I carried the lamp. She carried the songs."
+- "My sister? No. My daughter. Wren. She wore red, so I could find her in the snow."
+- "The flame at the bottom was hers to feed. It was an easy job. It was supposed to be an easy job."
+- "The first winter was only a stag. Old, and cold, and asleep under everything. We built the flame to keep it sleeping."
+- "One night Wren heard it crying. She had a soft heart. She went down to see."
+- "It was not the wyrm that put out the flame. The wyrm only ate what was left."
+- "She had opened a door I told her never to open. I know, because I am the one who shut it again. From this side."
+- "I shut it before I counted who was with me."
+- "A hundred years of lamplighters, and I never told one of them why. I am telling you."
+- "The door is under the brazier. It does not open for strong people. It opens for kind ones. Be kind down there, would you? And bring her up."
+
+# Then these, round and round.
+[keeper advice]
+- "Hold button 2 to hurry things you have already seen. I am a hundred and forty. I understand hurry."
+- "There are lamplighters still standing down there, in the ice. Not all of them have gone out."
+- "Watch their hands. When one winds up for a great blow, guard it. It will leave itself wide open."
+- "Every one of them has a trick. The Warden wants you to swing. The great eye wants you to hide. Don't oblige."
+- "Guarding catches sparks. Sparks fill the lamp. The lamp hates murks and mimics. Fire does not mind fire."
+- "Some relics were made in pairs. You will know when you hold both. They hum."
+- "Free small things. Feed big ones. Pay your debts, tip the pedlar, give the dead back their hats. The well keeps count."
+- "Some walls are hollow. If you feel a draught at the doors, look up."
+
+# Coming back to the rim after a few descents.
+[welcome back]
+- Back again. The Keeper has kept your place by the fire.
+- "Any luck?" says the Keeper, and looks at you, and does not ask again.
+- Snow on your shoulders. The Keeper brushes it off without a word.
+
+# Dying. The cinders kept and the score are added for you.
+[deaths]
+- Your lantern goes out. The well closes over you, almost gently.
+- The last thing you hear is your own lamp, rolling away down the stairs, still trying.
+- You sit down for a moment. Only for a moment.
+- Somewhere far above, the Keeper looks up from the fire, and puts another cup out.
+- Dark. Then the rope, burning through your gloves again, upward this time.
+
+# Winning a fight. {name} is the enemy, {gold} what you find.
+[enemy falls]
+- {name} is no more.\nYou gather {gold} gold.
+- {name}: finished. You wipe the blade, and count {gold} gold.
+- {name} falls, and the room is suddenly large.\n{gold} gold.
+
+# The six found pages (exactly six; page 5 is in the book, page 6 in the bedroom).
+[journal]
+- "DAY 4. The murks wear the skulls so we will feel bad. It works."
+- "DAY 9. The Mouth says every wall is the same wall. I fed it. It said thank you. Nobody says thank you down here."
+- "DAY 15. There is cold coming up from UNDER the furnace. That cannot be right."
+- "DAY 21. Gave the crown back to the water. Slept for the first time in a week."
+- In the margin, in a child's hand: "THE STAG IS SAD. MAMA SAYS DO NOT LISTEN."
+- "Wren. Supper is on the stove. I am sorry I shouted. Take your red cloak, it is cold on the stair. Come straight back. M."
+

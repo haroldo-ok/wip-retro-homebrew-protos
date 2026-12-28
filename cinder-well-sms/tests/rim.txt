@@ -1,0 +1,84 @@
+symbols build/game.noi
+echo bestiary, vows, options, marked well
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+poke sv+21 5 w1
+poke sv+22 2 w1
+poke sv+31 1 w1
+run 40
+tap up
+run 10
+tap 1
+run 60
+screenshot shots/r_opt.ppm
+tap down
+run 8
+tap 1
+run 20
+expect sv+17 == 4 w1
+tap 2
+waituntil in_menu == 1 300 w1
+run 60
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap 1
+waituntil in_menu == 1 300 w1
+run 60
+tap 1
+waituntil in_menu == 1 400 w1
+run 60
+expect sv+18 == 1 w1
+screenshot shots/r_vows.ppm
+tap up
+run 8
+tap 1
+waituntil menu_sel == 0 200 w1
+run 80
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap 1
+waituntil in_menu == 5 200 w1
+run 10
+tap up
+run 10
+screenshot shots/r_seed.ppm
+tap 2
+run 90
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap 1
+waituntil in_menu == 4 300 w1
+run 40
+screenshot shots/r_beast0.ppm
+tap right
+run 10
+tap right
+run 10
+tap 1
+run 30
+screenshot shots/r_beast1.ppm
+run 120
+tap up
+run 60
+screenshot shots/r_beast2.ppm
+expectpace 0

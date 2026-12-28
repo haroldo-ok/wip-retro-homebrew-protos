@@ -1,0 +1,3 @@
+# Secret: behind a hollow wall. Which relics are offered is code (r_vault in src/rooms.c).
+secret: yes
+code: r_vault

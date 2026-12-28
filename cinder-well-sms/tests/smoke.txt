@@ -1,0 +1,6 @@
+symbols build/game.noi
+run 150
+expectvdp display 1
+expectcolors 8
+screenshot shots/title.ppm
+expect game_state == 0 w1

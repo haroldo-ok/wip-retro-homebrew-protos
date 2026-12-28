@@ -1,0 +1,34 @@
+map name: MARKED: a book
+picture: book
+bot: 10
+hint: The dry rustle of a page turning.
+hint: Dust, ink, and candle wax.
+hint: Whispering, all in one voice.
+---
+say one of:
+  - A book on a stand, open at the middle. The letters are lit from inside, and they lean toward you.
+  - The book turns its own pages, slowly, looking for its place. It stops when you come in.
+  - A library that has been burned, except for one book. The one book looks smug.
+choose:
+  * Read it to the end
+    play act
+    give wit 2
+    take maxlife 4
+    tell You finish at dawn, if there were dawns here. You know more now. There is less of you to know it. +2 Wit, -4 max life
+  * Tear out a page
+    play act
+    chance 35 + 9*wit:
+      tell The page folds itself into something useful.
+      give relic
+    else:
+      set robbed = 2
+      tell The book screams. It has a page missing, and it has told someone.
+  * Read only the margins
+    play act
+    set journal = level + 1
+    give luck 4
+    tell Someone has drawn the doors in the margins, with notes. "NOT THIS ONE." "THIS ONE." You take copies.
+    page 5
+  * Close the book
+    tell It closes with a sigh. In the next room a door unlocks, just to be polite.
+    give oil 1

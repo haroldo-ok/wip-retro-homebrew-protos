@@ -1,0 +1,38 @@
+map name: MARKED: a mirror
+picture: mirror
+bot: 13
+hint: Your own footsteps, half a beat late.
+hint: A pale gleam, and your lamp looking back.
+hint: Cold glass, and a face-shaped fog on it.
+---
+say one of:
+  - A tall mirror. Your reflection is a little late. It looks better fed than you.
+  - A mirror taller than a door. Your reflection is already standing there when you arrive.
+  - There is a mirror. In the mirror there is a room like this one, but tidier, and you, but tidier.
+choose:
+  * Trade places  (Might/Wit)
+    play act
+    let old = might
+    set might = wit + 2
+    set wit = 1
+    if old > 2:
+      set wit = old - 2
+    tell You are looking out at a tired person with a lamp. Then you are the tired person. Something is on the wrong side.
+  * Take its hand
+    play act
+    take maxlife 6
+    give might 2
+    tell Its grip is very strong. When it lets go, some of that stays with you. Some of you stays with it. +2 Might, -6 max life
+  * Smash the glass
+    play act
+    hurt 6
+    sound clang
+    coin toss:
+      tell Glass everywhere. In the empty frame, a shelf. On the shelf...
+      give relic
+    else:
+      take luck 4
+      give gold 14
+      tell Glass everywhere, and seven years of it. You sweep up {gold} gold in silver backing.
+  * Cover it and go
+    tell From under the cloth, quietly, in your voice: "Coward."

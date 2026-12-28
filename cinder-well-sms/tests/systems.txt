@@ -1,0 +1,71 @@
+symbols build/game.noi
+echo PAUSE status, save and quit, resume at the same doors
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+pressuntil in_menu == 2 1 30 25
+run 40
+poke relics 3 w2
+poke mv 1 w1
+print door w1
+print door+1 w1
+print door+2 w1
+pause
+run 20
+expect in_pause == 1 w1
+screenshot shots/s_stats.ppm
+tap right
+run 10
+screenshot shots/s_relics.ppm
+tap right
+run 10
+screenshot shots/s_menu.ppm
+tap 2
+run 10
+expect in_pause == 0 w1
+screenshot shots/s_back.ppm
+expect in_menu == 2 w1
+pause
+run 10
+tap down
+run 6
+tap down
+run 6
+tap 1
+run 260
+poke door 99 w1
+expect game_state == 0 w1
+expectvdp display 1
+tap 1
+waituntil in_menu == 1 300 w1
+run 40
+screenshot shots/s_resume.ppm
+tap 1
+waituntil in_menu == 2 600 w1
+expect door < 14 w1
+expect zone == 0 w1
+expect room_no == 1 w1
+run 60
+screenshot shots/s_doors2.ppm
+print door w1
+print door+1 w1
+print door+2 w1
+echo secret room by the UP door
+poke crack 12 w1
+tap left
+run 60
+screenshot shots/s_crack.ppm
+tap up
+waituntil in_menu == 1 900 w1
+run 60
+screenshot shots/s_vault.ppm
+expect last_type == 12 w1
+tap 1
+pressuntil in_menu == 2 1 40 25
+expectpace 0

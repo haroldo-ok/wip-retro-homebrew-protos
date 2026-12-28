@@ -1,0 +1,45 @@
+map name: MARKED: a chest
+picture: chest
+bot: 3
+hint: A glint of brass, far back.
+hint: Drag marks. Something heavy was hidden here.
+hint: One lamp-lit shine, low to the floor.
+---
+roll trap 30
+say one of:
+  - An iron-bound chest, alone in the middle of the room. Nobody leaves these alone by accident.
+  - A chest. Its lock is new. Everything else in here is four hundred years old.
+  - A chest sits with its back to the wall, the way you would, if you were a chest and nervous.
+choose:
+  * Open it
+    if trap:
+      tell The lid lifts itself for you, very helpfully.
+      hurt 4
+      fight mimic for relic
+    play act
+    wait 10
+    chance 45:
+      tell Under the coins, something older.
+      give relic
+      done
+    give gold 18-29
+  * Knock on it with your blade
+    if trap:
+      tell You rap on the lid. The chest says "Ow."
+      fight mimic for relic
+    say Solid wood. Honest iron. You work the lock slowly, and a few coins roll away in the dark.
+    play act
+    wait 10
+    chance 30:
+      tell Under the coins, something older.
+      give relic
+      done
+    give gold 12-23
+  * Leave it be
+    tell You back away. The chest looks disappointed.
+    done
+one in 3:
+  give tonic
+  tell {gold} gold, and a corked tonic that has not turned.
+else:
+  tell {gold} gold! It is even still warm.

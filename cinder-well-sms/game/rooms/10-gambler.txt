@@ -1,0 +1,41 @@
+map name: MARKED: the gambler
+picture: gamble
+bot: 12
+hint: A rattle, a pause, a laugh.
+hint: Coins clicking, one on another.
+hint: "Double or nothing," says a dry voice.
+---
+say one of:
+  - "Sit, sit." A skeleton in a red hood pushes two dice across the table. "High wins. I never lose. Usually."
+  - "You again. Or someone like you." The skeleton blows dust off the dice. "High wins."
+  - "I lost my skin at this table," says the skeleton, pleasantly. "Your turn."
+let bet = 0
+repeat:
+  choose:
+    * Bet 10 gold
+      set bet = 10
+    * Bet 25 gold
+      set bet = 25
+    * when not debt: Borrow 30 gold
+      # rooms until the skeleton comes to collect (what happens then: debt_b in src/rooms.c)
+      set debt = 7
+      set borrowed = 1
+      set gold = gold + 30
+      say "Forty-five back. I'll find you. Unless you light that fire first. I do like a fire."
+      again
+    * when debt: (you owe already)
+      say "One noose per neck, friend."
+      again
+    * Leave the table
+      leave
+  if gold < bet:
+    say "With what?" it asks, not unkindly.
+    again
+  take gold bet
+  play act
+  chance 46 + luck/4:
+    set gold = gold + bet + bet
+    say Your dice. The skeleton's grin does not change, because it cannot.
+  else:
+    say "Ah." Bony fingers sweep the coins away. "So close."
+tell "The table is always open," it calls after you. "So am I. Look, no skin."

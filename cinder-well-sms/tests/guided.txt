@@ -1,0 +1,42 @@
+symbols build/game.noi
+echo first run: the Keeper talks you through one fight
+run 200
+tap 1
+pressuntil in_menu == 1 1 20 25
+run 30
+tap 1
+waituntil in_menu == 3 300 w1
+run 40
+tap 1
+waituntil in_menu == 1 400 w1
+run 30
+screenshot shots/g_ask.ppm
+tap 1
+waituntil guide == 1 60 w1
+pressuntil in_menu == 2 1 30 25
+run 40
+tap 1
+waituntil game_state == 4 900 w1
+run 200
+pressuntil in_menu == 1 1 40 40
+run 10
+tap 1
+run 260
+screenshot shots/g_talk.ppm
+pressuntil in_menu == 1 1 40 40
+run 10
+tap 1
+run 200
+screenshot shots/g_heavy.ppm
+pressuntil in_menu == 1 1 40 40
+run 10
+tap down
+run 8
+tap down
+run 8
+tap 1
+run 220
+screenshot shots/g_reel.ppm
+pressuntil guide == 0 1 90 40
+expect sv+53 == 1 w1
+expectpace 0

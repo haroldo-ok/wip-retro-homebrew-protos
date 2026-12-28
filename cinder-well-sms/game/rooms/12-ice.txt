@@ -1,0 +1,30 @@
+# Tam, frozen in the ice. Only from the second level on, and only once in a run.
+map name: MARKED: someone in the ice
+picture: rescue
+bot: 23
+appears when: level >= 2 and not met_tam
+hint: Ice, where there should be none.
+hint: Someone is knocking from the inside.
+hint: A lamp, very faint, behind frosted glass.
+---
+say A lamplighter, standing up, frozen to the chest. The eyes move. "Don't suppose," says the ice, "you've got a light?"
+choose:
+  * Melt the ice  (2 oil)
+    if oil < 2:
+      tell Your lamp has not enough in it. You use your shoulder instead.
+      hurt 5
+    else:
+      take oil 2
+  * Shoulder it open  (-5)
+    hurt 5
+  * Take the lamp oil and go
+    set met_tam = 1
+    give maxoil 1
+    fill oil
+    tell "Oh," says the ice. You do not look back. +1 max oil
+    done
+set met_tam = 1
+set tam = 1
+play act
+tell "Tam," says the lamplighter, stamping some feeling into both feet. "Third winter in there. Which way's down?"
+meet tam

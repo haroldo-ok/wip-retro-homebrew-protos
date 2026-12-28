@@ -1,0 +1,22 @@
+symbols build/game.noi
+echo a slain enemy stays slain while the reward menu is open
+run 200
+poke sv+53 1 w1
+tap 1
+pressuntil in_menu == 1 1 20 25
+tap 1
+pressuntil in_menu == 2 1 30 25
+poke force_room 1 w1
+tap 1
+waituntil game_state == 4 900 w1
+pressuntil in_menu == 1 1 30 25
+poke might 90 w1
+run 30
+tap 1
+waituntil game_state == 3 400 w1
+pressuntil in_menu == 1 1 20 30
+run 60
+expect held == 1 w1
+expect v_state == 0 w1
+screenshot shots/kill.ppm
+expectpace 0

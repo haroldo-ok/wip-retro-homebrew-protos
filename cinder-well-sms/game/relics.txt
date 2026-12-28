@@ -1,0 +1,89 @@
+# RELICS. Names, descriptions and strength. The 16 ids are fixed: what each one does is code (src/main.c, search for R_BELL and so on).
+# {power} in a description is replaced by the number, so the two never disagree.
+
+[bell]
+name  = Bell Clapper
+text  = Your first strike in every fight is a critical.
+
+[wing]
+name  = Moth Wing
+power = 20
+text  = Criticals come far more often.
+
+[heart]
+name  = Ember Heart
+power = 4
+text  = Flare burns for {power} more.
+
+[rib]
+name  = Iron Rib
+power = 2
+text  = Every wound you take is {power} lighter.
+
+[leech]
+name  = Leech Stone
+power = 5
+text  = Each kill gives back {power} life.
+
+[tooth]
+name  = Gilded Tooth
+text  = You find half as much gold again.
+
+[glass]
+name  = Cracked Hourglass
+text  = Cheats death. Once.
+
+[thorn]
+name  = Thorn Ring
+power = 5
+text  = Guarding a blow deals {power} damage back.
+
+[wick]
+name  = Black Wick
+text  = One Flare in three costs no oil.
+
+[veil]
+name  = Widow's Veil
+text  = Half of all strange attacks slide past you.
+
+[fang]
+name  = Blood Fang
+power = 1
+text  = Every critical returns {power} oil.
+
+[fist]
+name  = Stone Fist
+power = 6
+text  = After guarding a blow, your next hit deals {power} more.
+
+[coin]
+name  = Grave Coin
+power = 3
+text  = With 30 gold in your purse, strikes deal {power} more.
+
+[bottle]
+name  = Ember Bottle
+power = 10
+text  = Tonics also refill 2 oil and scorch the enemy for {power}.
+
+[lens]
+name  = Red Lens
+text  = The more you bleed, the harder you strike.
+
+[knot]
+name  = Keeper's Knot
+text  = Poison, fire and acid do not cling to you.
+
+# Pairs that wake up when you carry both.
+[bell+wing]
+text = The clapper and the wing hum together.\nMOON BELL: your first strike deals triple.
+
+[heart+wick]
+text = The heart catches on the wick.\nWILDFIRE: Flare leaves enemies burning.
+
+[thorn+fist]
+text = The ring closes round the stone finger.\nBRIAR HAND: thorns deal 10, not 5.
+
+[fang+lens]
+text = The fang fits the lens like a key.\nRED HARVEST: criticals heal you for 4.
+
