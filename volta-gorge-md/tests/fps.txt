@@ -1,0 +1,18 @@
+run 40
+press start 4
+run 10
+press down 4
+run 10
+press start 4
+run 10
+press start 4
+run 10
+press start 4
+until $scene 4 60
+poke $demo 2
+until $t 130 600
+peek @stat_frames
+peek @stat_ticks
+until $t 730 2400
+peek @stat_frames
+peek @stat_ticks

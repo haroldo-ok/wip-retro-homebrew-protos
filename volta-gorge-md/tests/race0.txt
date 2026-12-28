@@ -1,0 +1,44 @@
+run 40
+audio title
+run 260
+shot a0
+audio off
+press start 4
+until $scene 1 60
+run 20
+shot a1
+press down 4
+run 10
+press start 4
+until $scene 2 60
+run 40
+shot a2
+press start 4
+until $scene 3 60
+run 40
+shot a3
+press start 4
+until $scene 4 60
+poke $demo 2
+peek @stat_frames
+peek @stat_ticks
+until $t 120 600
+shot a4
+audio race
+until $t 260 600
+shot a5
+until $t 420 600
+shot a6
+audio off
+until $lap 2 3000
+shot a7
+until $scene 5 6000
+peek @stat_frames
+peek @stat_ticks
+peek $time
+peek $place
+peek $hits
+peek $coils
+peek $kills
+run 40
+shot a8

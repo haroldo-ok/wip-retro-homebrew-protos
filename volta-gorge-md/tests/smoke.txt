@@ -1,0 +1,4 @@
+run 60
+shot b0
+run 120
+shot b1

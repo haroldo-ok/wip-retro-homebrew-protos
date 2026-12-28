@@ -1,0 +1,16 @@
+saveload vg.srm
+run 60
+peek $best
+peek $best+4
+peek $best+8
+press start 4
+run 10
+press down 4
+run 10
+press start 4
+run 10
+press start 4
+run 10
+press right 4
+run 30
+shot s2

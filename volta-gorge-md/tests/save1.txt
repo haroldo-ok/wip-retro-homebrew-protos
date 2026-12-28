@@ -1,0 +1,22 @@
+run 40
+press start 4
+run 10
+press down 4
+run 10
+press start 4
+run 10
+press start 4
+run 10
+press right 4
+run 10
+press start 4
+until $scene 4 60
+poke $demo 2
+until $scene 5 8000
+run 60
+shot s0
+peek $best+4
+savewrite vg.srm
+press start 4
+run 60
+shot s1
