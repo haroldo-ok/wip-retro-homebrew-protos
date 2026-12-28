@@ -1,0 +1,277 @@
+symbols gen/game.noi
+run 100
+hold 1
+run 4
+hold none
+waituntil gmode == 6 100 w1
+run 40
+screenshot shots/c00.ppm
+hold down
+run 4
+hold none
+run 6
+hold down
+run 4
+hold none
+run 6
+hold down
+run 4
+hold none
+run 10
+hold 1
+run 4
+hold none
+run 60
+screenshot shots/c01.ppm
+hold 1
+run 4
+hold none
+run 60
+screenshot shots/c02.ppm
+hold 1
+run 4
+hold none
+run 60
+hold up
+run 4
+hold none
+run 20
+waituntil gmode == 6 600 w1
+run 30
+hold 1
+run 4
+hold none
+waituntil gmode == 1 200 w1
+run 60
+hold 1
+run 4
+hold none
+waituntil gmode == 3 400 w1
+run 140
+poke 0xc010 100 w1
+poke 0xc011 100 w1
+poke 0xc016 100 w1
+hold 1+2
+run 12
+expect 0xc00d == 7 w1
+screenshot shots/c03.ppm
+hold 1+2+up
+run 4
+expect 0xc00d == 9 w1
+hold none
+run 34
+screenshot shots/c04.ppm
+run 24
+screenshot shots/c05.ppm
+run 60
+poke 0xc011 100 w1
+poke 0xc019 0 w1
+poke 0xc016 0 w1
+hold 1+2
+run 12
+hold 1+2+right
+run 6
+hold none
+run 12
+screenshot shots/c06.ppm
+run 60
+hold down+2
+run 6
+hold none
+run 4
+hold 1
+run 4
+hold none
+run 40
+hold up
+run 40
+hold none
+screenshot shots/c07.ppm
+hold 2
+run 4
+hold none
+run 14
+hold down+1
+run 4
+hold none
+run 10
+screenshot shots/c08.ppm
+run 60
+hold up+2
+run 8
+hold none
+run 4
+hold up+1
+run 6
+hold none
+screenshot shots/c09.ppm
+run 60
+print 0xc026
+print slow w1
+print frames30
+pause
+run 90
+waituntil gmode == 6 600 w1
+run 30
+hold 1
+run 4
+hold none
+waituntil gmode == 1 200 w1
+run 60
+hold down
+run 6
+hold none
+run 20
+hold 1
+run 4
+hold none
+waituntil gmode == 3 400 w1
+run 140
+poke 0xc010 100 w1
+poke 0xc011 100 w1
+poke 0xc016 100 w1
+hold 1+2
+run 12
+expect 0xc00d == 7 w1
+screenshot shots/c10.ppm
+hold 1+2+up
+run 4
+expect 0xc00d == 9 w1
+hold none
+run 34
+screenshot shots/c11.ppm
+run 24
+screenshot shots/c12.ppm
+run 60
+poke 0xc011 100 w1
+poke 0xc019 0 w1
+poke 0xc016 0 w1
+hold 1+2
+run 12
+hold 1+2+right
+run 6
+hold none
+run 12
+screenshot shots/c13.ppm
+run 60
+hold down+2
+run 6
+hold none
+run 4
+hold 1
+run 4
+hold none
+run 40
+hold up
+run 40
+hold none
+screenshot shots/c14.ppm
+hold 2
+run 4
+hold none
+run 14
+hold down+1
+run 4
+hold none
+run 10
+screenshot shots/c15.ppm
+run 60
+hold up+2
+run 8
+hold none
+run 4
+hold up+1
+run 6
+hold none
+screenshot shots/c16.ppm
+run 60
+print 0xc026
+print slow w1
+print frames30
+pause
+run 90
+waituntil gmode == 6 600 w1
+run 30
+hold 1
+run 4
+hold none
+waituntil gmode == 1 200 w1
+run 60
+hold down
+run 6
+hold none
+run 20
+hold down
+run 6
+hold none
+run 20
+hold 1
+run 4
+hold none
+waituntil gmode == 3 400 w1
+run 140
+poke 0xc010 100 w1
+poke 0xc011 100 w1
+poke 0xc016 100 w1
+hold 1+2
+run 12
+expect 0xc00d == 7 w1
+screenshot shots/c17.ppm
+hold 1+2+up
+run 4
+expect 0xc00d == 9 w1
+hold none
+run 34
+screenshot shots/c18.ppm
+run 24
+screenshot shots/c19.ppm
+run 60
+poke 0xc011 100 w1
+poke 0xc019 0 w1
+poke 0xc016 0 w1
+hold 1+2
+run 12
+hold 1+2+right
+run 6
+hold none
+run 12
+screenshot shots/c20.ppm
+run 60
+hold down+2
+run 6
+hold none
+run 4
+hold 1
+run 4
+hold none
+run 40
+hold up
+run 40
+hold none
+screenshot shots/c21.ppm
+hold 2
+run 4
+hold none
+run 14
+hold down+1
+run 4
+hold none
+run 10
+screenshot shots/c22.ppm
+run 60
+hold up+2
+run 8
+hold none
+run 4
+hold up+1
+run 6
+hold none
+screenshot shots/c23.ppm
+run 60
+print 0xc026
+print slow w1
+print frames30
+pause
+run 90
+expectpace 0
+spmin

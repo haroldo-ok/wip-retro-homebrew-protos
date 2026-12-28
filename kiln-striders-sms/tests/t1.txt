@@ -1,0 +1,50 @@
+symbols gen/game.noi
+run 100
+expectvdp display 1
+screenshot shots/a0.ppm
+hold 1
+run 4
+hold none
+waituntil gmode == 1 100 w1
+run 60
+screenshot shots/a1.ppm
+tap 1
+waituntil gmode == 2 100 w1
+run 60
+screenshot shots/a2.ppm
+waituntil gmode == 3 300 w1
+run 40
+screenshot shots/a3.ppm
+run 100
+poke slow 0 w1
+screenshot shots/a4.ppm
+hold right
+run 40
+screenshot shots/a5.ppm
+hold up+2
+run 6
+hold up
+run 10
+screenshot shots/a6.ppm
+hold 1
+run 30
+screenshot shots/a7.ppm
+hold left+2
+run 10
+screenshot shots/a8.ppm
+hold none
+run 30
+hold 2
+run 24
+screenshot shots/a9.ppm
+hold right
+run 300
+screenshot shots/a10.ppm
+hold right+1
+run 200
+screenshot shots/a11.ppm
+print slow w1
+print frames30
+print secs w1
+expectpace 0
+spmin

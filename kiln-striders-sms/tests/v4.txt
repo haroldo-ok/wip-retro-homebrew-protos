@@ -1,0 +1,261 @@
+symbols gen/game.noi
+run 100
+tap 1
+waituntil gmode == 6 200 w1
+run 40
+screenshot shots/v00.ppm
+tap down
+run 20
+tap down
+run 20
+tap down
+run 20
+tap 1
+waituntil gmode == 3 400 w1
+run 150
+screenshot shots/v01.ppm
+hold right
+run 80
+hold none
+run 90
+tap 1
+run 20
+screenshot shots/v02.ppm
+run 90
+pause
+waituntil gmode == 6 300 w1
+run 40
+tap up
+run 10
+tap up
+run 10
+tap up
+run 20
+tap 1
+waituntil gmode == 1 200 w1
+run 40
+screenshot shots/v03.ppm
+tap 1
+waituntil gmode == 2 900 w1
+run 60
+screenshot shots/v04.ppm
+waituntil gmode == 3 400 w1
+run 170
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v05.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v06.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v07.ppm
+hold none
+poke 0xc026 0
+waituntil pwins == 1 500 w1
+run 300
+poke 0xc026 0
+waituntil stage == 1 500 w1
+waituntil gmode == 2 900 w1
+run 60
+screenshot shots/v08.ppm
+waituntil gmode == 3 400 w1
+run 170
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v09.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v10.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v11.ppm
+hold none
+poke 0xc026 0
+waituntil pwins == 1 500 w1
+run 300
+poke 0xc026 0
+waituntil stage == 2 500 w1
+waituntil gmode == 2 900 w1
+run 60
+screenshot shots/v12.ppm
+waituntil gmode == 3 400 w1
+run 170
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v13.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v14.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v15.ppm
+hold none
+poke 0xc026 0
+waituntil pwins == 1 500 w1
+run 300
+poke 0xc026 0
+waituntil stage == 3 500 w1
+waituntil gmode == 2 900 w1
+run 60
+screenshot shots/v16.ppm
+waituntil gmode == 3 400 w1
+run 170
+poke 0xc00a 100
+poke 0xc010 90 w1
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v17.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v18.ppm
+poke 0xc00a 100
+hold right
+run 40
+hold right+2
+run 14
+hold up+1
+run 40
+screenshot shots/v19.ppm
+hold none
+poke 0xc026 1
+poke 0xc030 0 w1
+hold 1
+run 4
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+poke 0xc00a 100
+hold none
+run 6
+hold up+1
+run 24
+hold none
+screenshot shots/v20.ppm
+print bossp w1
+poke bossp 1 w1
+poke 0xc026 0
+waituntil gmode == 5 900 w1
+run 60
+screenshot shots/v21.ppm
+expect unlocked == 1 w1
+run 250
+tap 1
+waituntil gmode == 6 400 w1
+run 40
+tap 1
+waituntil gmode == 1 100 w1
+run 30
+tap up
+run 40
+screenshot shots/v22.ppm
+expect sel == 3 w1
+expectpace 0
+spmin

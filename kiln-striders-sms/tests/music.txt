@@ -1,0 +1,441 @@
+symbols gen/game.noi
+psglog gen/p_title.txt
+run 2700
+psgstop
+tap 1
+run 60
+tap down
+run 20
+tap 1
+run 60
+tap 1
+waituntil gmode == 2 900 w1
+run 20
+poke stage 0 w1
+waituntil gmode == 3 400 w1
+psglog gen/p_glaze.txt
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+psgstop
+poke 0xc026 0
+run 60
+waituntil gmode == 2 900 w1
+run 20
+poke stage 1 w1
+waituntil gmode == 3 400 w1
+psglog gen/p_salt.txt
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+psgstop
+poke 0xc026 0
+run 60
+waituntil gmode == 2 900 w1
+run 20
+poke stage 2 w1
+waituntil gmode == 3 400 w1
+psglog gen/p_night.txt
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+psgstop
+poke 0xc026 0
+run 60
+waituntil gmode == 2 900 w1
+run 20
+poke stage 3 w1
+waituntil gmode == 3 400 w1
+psglog gen/p_crucible.txt
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+poke 0xc00a 100
+poke 0xc026 100
+run 120
+psgstop
+poke 0xc026 0
+waituntil gmode == 2 900 w1
+expectpace 0
+spmin

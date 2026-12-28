@@ -1,0 +1,134 @@
+symbols gen/game.noi
+run 100
+tap 1
+waituntil gmode == 6 200 w1
+run 40
+tap down
+run 20
+tap down
+run 20
+tap down
+run 20
+tap 1
+waituntil gmode == 3 400 w1
+run 150
+expect tuts == 1 w1
+run 60
+hold right
+run 80
+hold none
+waituntil tuts == 2 200 w1
+run 40
+expect tuts == 2 w1
+run 60
+tap 1
+waituntil tuts == 3 200 w1
+run 40
+expect tuts == 3 w1
+run 60
+hold left+2
+run 6
+hold none
+waituntil tuts == 4 200 w1
+run 40
+expect tuts == 4 w1
+run 60
+hold right+2
+run 6
+hold right
+run 4
+hold right+1
+run 6
+hold none
+waituntil tuts == 5 200 w1
+run 40
+expect tuts == 5 w1
+run 60
+poke 0xc000 0
+poke 0xc002 0
+poke 0xc008 0
+poke 0xc01c 0
+poke 0xc01e 1900
+run 4
+hold up+2
+run 6
+hold up
+run 4
+hold up+1
+run 6
+hold none
+waituntil tuts == 6 200 w1
+run 40
+expect tuts == 6 w1
+run 60
+poke 0xc000 0
+poke 0xc002 0
+poke 0xc008 0
+poke 0xc01c 0
+poke 0xc01e 800
+run 4
+hold 1
+run 4
+hold none
+run 8
+hold 1
+run 4
+hold none
+run 14
+hold 1
+run 4
+hold none
+run 14
+hold 1
+run 4
+hold none
+run 20
+waituntil tuts == 7 200 w1
+run 40
+expect tuts == 7 w1
+run 60
+hold 2
+run 4
+hold none
+waituntil tuts == 8 200 w1
+run 40
+expect tuts == 8 w1
+run 60
+hold 2
+run 4
+hold none
+run 20
+hold down+1
+run 6
+hold none
+waituntil tuts == 9 200 w1
+run 40
+expect tuts == 9 w1
+run 60
+hold 1+2
+run 40
+hold none
+waituntil tuts == 10 200 w1
+run 40
+expect tuts == 10 w1
+run 60
+hold 1+2
+run 12
+hold 1+2+left
+run 6
+hold none
+waituntil tuts == 11 200 w1
+run 40
+expect tuts == 11 w1
+run 60
+poke 0xc016 100 w1
+hold 1+2
+run 12
+hold 1+2+up
+run 6
+hold none
+waituntil tuts == 12 200 w1
+run 40
+screenshot shots/tu.ppm
+waituntil gmode == 6 400 w1
+expectpace 0

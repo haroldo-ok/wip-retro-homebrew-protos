@@ -1,0 +1,123 @@
+symbols gen/game.noi
+run 100
+hold 1
+run 4
+hold none
+run 40
+tap down
+run 10
+tap down
+run 30
+screenshot shots/b0.ppm
+expect sel == 2 w1
+tap 1
+waituntil gmode == 3 300 w1
+run 160
+poke slow 0 w1
+hold right
+run 50
+screenshot shots/b1.ppm
+hold right+2
+run 12
+screenshot shots/b2.ppm
+hold left
+run 40
+hold left+2
+run 12
+screenshot shots/b3.ppm
+hold 1
+run 40
+screenshot shots/b4.ppm
+hold up
+run 60
+hold up+1
+run 10
+screenshot shots/b5.ppm
+hold none
+run 400
+screenshot shots/b6.ppm
+print slow w1
+print frames30
+echo force wins
+poke 0xc020 0
+waituntil pwins == 1 600 w1
+run 200
+poke 0xc020 0
+waituntil stage == 1 600 w1
+run 60
+screenshot shots/b7.ppm
+waituntil gmode == 3 400 w1
+run 200
+hold right
+run 45
+hold left+2
+run 14
+hold none
+screenshot shots/b8.ppm
+poke 0xc020 0
+waituntil pwins == 1 600 w1
+run 200
+poke 0xc020 0
+waituntil stage == 2 600 w1
+run 60
+screenshot shots/b9.ppm
+waituntil gmode == 3 400 w1
+run 200
+hold right
+run 45
+hold left+2
+run 14
+hold none
+screenshot shots/b10.ppm
+poke 0xc020 0
+waituntil pwins == 1 600 w1
+run 200
+poke 0xc020 0
+waituntil stage == 3 600 w1
+run 60
+screenshot shots/b11.ppm
+waituntil gmode == 3 400 w1
+run 200
+hold right
+run 45
+hold left+2
+run 14
+hold none
+screenshot shots/b12.ppm
+poke 0xc020 0
+waituntil pwins == 1 600 w1
+run 200
+poke 0xc020 0
+waituntil gmode == 5 900 w1
+run 60
+screenshot shots/b13.ppm
+run 200
+tap 1
+waituntil gmode == 0 300 w1
+run 60
+tap 1
+waituntil gmode == 1 200 w1
+run 60
+tap 1
+waituntil gmode == 3 400 w1
+run 200
+poke 0xc00a 0
+run 60
+screenshot shots/b14.ppm
+waituntil ewins == 1 400 w1
+run 200
+poke 0xc00a 0
+waituntil gmode == 4 600 w1
+run 30
+screenshot shots/b15.ppm
+tap 1
+waituntil gmode == 3 400 w1
+run 250
+pause
+run 100
+screenshot shots/b16.ppm
+pause
+run 100
+print secs w1
+expectpace 0
+spmin
