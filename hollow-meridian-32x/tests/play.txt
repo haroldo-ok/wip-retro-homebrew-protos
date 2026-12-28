@@ -1,0 +1,39 @@
+run 200
+press start 6
+until 1 200
+run 60
+shot p0
+stat p0
+run 100
+hold b
+hold up
+run 60
+shot p1
+stat p1
+release up
+hold right
+run 50
+shot p2
+stat p2
+release right
+run 120
+shot p3
+stat p3
+hold left
+run 60
+shot p4
+release left
+release b
+press mode 6
+run 30
+shot p5
+stat chase
+hold b
+hold up
+hold left
+run 60
+shot p6
+stat p6
+run 60
+shot p7
+stat p7

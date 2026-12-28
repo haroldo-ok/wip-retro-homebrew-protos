@@ -1,0 +1,19 @@
+run 200
+press down 6
+run 20
+press start 6
+until 1 300
+until 3 6000
+shot g0
+stat hit
+until 1 1500
+until 0 12000
+run 60
+shot g1
+stat over
+run 1700
+stat demo
+shot g2
+press start 6
+run 90
+stat title

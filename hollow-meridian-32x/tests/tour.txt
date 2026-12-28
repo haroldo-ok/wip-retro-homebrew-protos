@@ -1,0 +1,13 @@
+run 200
+shot title
+press start 6
+until 1 300
+run 200
+hold b
+run 200
+shot cockpit
+release b
+press mode 6
+run 60
+shot chase
+stat end
