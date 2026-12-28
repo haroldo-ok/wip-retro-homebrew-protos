@@ -1,0 +1,32 @@
+# Lantern Row main theme: a five-note tune over a rolling market beat
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# Each line is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+speed 7
+arp 10
+loop yes
+drums k..hs.h.k.k.s.hh
+
+G4 B4 D5    | walk G3 D4 B3   | D5 . E5 . G5 . . . E5 . D5 . B4 . . .
+E4 G4 B4    | walk E3 B3 G3   | E5 . D5 . B4 . . . A4 . B4 . D5 . . .
+C4 E4 G4    | walk C3 G3 E3   | E5 . G5 . A5 . . . G5 . E5 . D5 . E5 .
+D4 F#4 A4   | walk D3 A3 F#3  | D5 . . . A4 . B4 . D5 . . . - . . .
+G4 B4 D5    | walk G3 D4 B3   | D5 . E5 . G5 . . . A5 . G5 . E5 . . .
+E4 G4 B4    | walk E3 B3 G3   | B5 . A5 . G5 . E5 . G5 . . . D5 . E5 .
+C4 E4 G4    | walk C3 G3 E3   | G5 . E5 . D5 . B4 . A4 . B4 . D5 . E5 .
+D4 F#4 A4   | walk D3 A3 D3   | G4 . . . A4 . . . B4 . . . - . . .
+E4 G4 B4    | pump E3 E4      | B5 . . B5 . . A5 . G5 . . . E5 . . .
+C4 E4 G4    | pump C3 C4      | A5 . . A5 . . G5 . E5 . . . D5 . . .
+G4 B4 D5    | pump G3 D3      | G5 . . G5 . . E5 . D5 . . . B4 . . .
+D4 F#4 A4   | pump D3 D4      | A4 . B4 . D5 . E5 . F#5 . . . A5 . . .
+E4 G4 B4    | pump E3 E4      | B5 . . B5 . . D6 . B5 . . . A5 . G5 .
+C4 E4 G4    | pump C3 C4      | A5 . . G5 . . E5 . G5 . . . A5 . . .
+D4 F#4 A4   | pump D3 A3      | B5 . A5 . G5 . E5 . D5 . E5 . G5 . A5 .
+D4 F#4 C5   | pump D3 D4      | F#5 . . . A5 . . . D5 . . . - . . .
+G4 B4 D5    | train G3 D3     | G5 . - . G5 . E5 . D5 . - . D5 . E5 .
+E4 G4 B4    | train E3 B2     | G5 . - . G5 . A5 . B5 . - . A5 . G5 .
+C4 E4 G4    | train C3 G3     | E5 . - . E5 . G5 . A5 . - . G5 . E5 .
+D4 F#4 A4   | train D3 A3     | D5 . E5 . D5 . B4 . A4 . . . - . . .
+G4 B4 D5    | train G3 D3     | B5 . - . B5 . D6 . B5 . A5 . G5 . . .
+E4 G4 B4    | train E3 B2     | E5 . G5 . A5 . B5 . A5 . G5 . E5 . . .
+C4 E4 G4    | train C3 G3     | D5 . E5 . G5 . E5 . D5 . B4 . A4 . B4 .
+D4 F#4 A4   | walk D3 A3 F#3  | G4 . B4 . D5 . G5 . . . . . - . . .

@@ -1,0 +1,45 @@
+# Table layout, in pixels: x 0-191 from the left, y 0-447 from the top. Edit here or in editor.html.
+#   rod NAME x0 y0 x1 y1 radius      a shiny rail        wall NAME ...    the same, as part of a building
+#   shape NAME radius x y x y ...    a solid block with rounded corners
+shape roof 2 28 182 88 167 148 182 148 186 28 186
+wall door 51.5 184 51.5 226 2.3
+wall door 124.5 184 124.5 226 2.3
+shape wedge 1.5 2 236 13 256 2 268
+shape wedge 1.5 174 236 163 256 174 268
+rod lane_div 52 50 52 68 2.5
+rod lane_div 76 50 76 68 2.5
+rod lane_div 100 50 100 68 2.5
+rod lane_div 124 50 124 68 2.5
+rod posts 27 184 27 234 2.3
+rod posts 149 184 149 234 2.3
+
+# three bumpers (centres) and the four letter targets (left edge, middle line)
+bumper 56 104
+bumper 120 104
+bumper 88 136
+target 56 227
+target 72 227
+target 88 227
+target 104 227
+
+# ramp routes; a ~ point bends the line instead of lying on it
+ramp1 39.5,226 39.5,206 ~39.5,194 28,194 ~15.5,194 15.5,207 15.5,290 ~15.5,304 23,310 ~30,315 30,326
+ramp2 mirror
+
+# where the ball rests in the hole, and where it drops out
+hole 88 212
+out 88 243
+
+# sensors: x from, x to, y from, y to, and the least upward speed that counts
+sensor lane1      54 73 54 66
+sensor lane2      78 97 54 66
+sensor lane3      102 121 54 66
+sensor loop_left  0 24 186 205
+sensor hole       55 121 186 214
+sensor ramp1      25 54 208 226 250
+sensor ramp2      122 151 208 226 250
+sensor loop_right 152 169 228 243
+sensor outlane1   0 19 334 349
+sensor outlane2   158 169 334 349
+sensor inlane1    20 37 334 349
+sensor inlane2    138 154 334 349

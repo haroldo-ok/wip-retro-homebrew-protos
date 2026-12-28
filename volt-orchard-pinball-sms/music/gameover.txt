@@ -1,0 +1,12 @@
+# Game over
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# drums = 16 steps: k kick, s snare, h hi-hat, . nothing
+# Each line below is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+# Bass patterns: pump A B, walk A B C, train A B, or 16 steps of your own.
+speed 7
+arp 9
+loop no
+drums k...s...k...s...
+
+Bb3 D4 F4   | pump Bb2 Bb3    | D5 . C5 . Bb4 . A4 . G4 . F4 . E4 . . .
+D4 F4 A4    | pump D3 A3      | D4 . . . F4 . . . A4 . . . D5 . . .

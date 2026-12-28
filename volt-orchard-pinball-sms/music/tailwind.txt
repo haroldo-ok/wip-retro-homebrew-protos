@@ -1,0 +1,15 @@
+# Sky Harbor: Tailwind mode
+# Each line is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+speed 5
+arp 10
+loop yes
+drums k.hhs.hhk.hhs.hs
+
+D4 F4 A4    | pump D3 A3      | D5 . F5 . A5 . F5 . D6 . . . A5 . F5 .
+Bb3 D4 F4   | pump Bb2 F3     | D5 . F5 . Bb5 . F5 . D6 . . . Bb5 . F5 .
+C4 E4 G4    | pump C3 G3      | E5 . G5 . C6 . G5 . E6 . . . C6 . G5 .
+A3 C4 E4    | pump A2 E3      | E5 . A5 . C6 . A5 . E6 . . . - . . .
+D4 F4 A4    | walk D3 A3 F3   | F5 . . E5 . . D5 . A5 . . . G5 . F5 .
+G4 Bb4 D5   | walk G3 D4 Bb3  | G5 . . F5 . . D5 . Bb5 . . . A5 . G5 .
+Bb3 D4 F4   | walk Bb2 F3 D3  | D6 . C6 . Bb5 . A5 . G5 . F5 . D5 . F5 .
+A3 C#4 E4   | walk A2 E3 C#3  | E5 . . . C#5 . E5 . A5 . . . - . . .

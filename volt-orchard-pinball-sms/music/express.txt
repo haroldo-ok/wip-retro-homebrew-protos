@@ -1,0 +1,15 @@
+# Frost Line: Express mode
+# Each line is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+speed 4
+arp 10
+loop yes
+drums k.h.k.h.k.h.s.hh
+
+E4 G4 B4    | train E3 B3     | B5 . A5 . G5 . F#5 . G5 . E5 . B4 . E5 .
+D4 F#4 A4   | train D3 A3     | A5 . G5 . F#5 . E5 . F#5 . D5 . A4 . D5 .
+C4 E4 G4    | train C3 G3     | G5 . E5 . C5 . E5 . G5 . A5 . B5 . G5 .
+B3 D#4 F#4  | train B2 F#3    | F#5 . . . B5 . . . A5 . F#5 . D#5 . F#5 .
+E4 G4 B4    | train E3 B3     | E5 . G5 . B5 . . . D6 . B5 . G5 . B5 .
+G4 B4 D5    | train G3 D3     | B5 . . D5 . . G5 . B5 . A5 . G5 . A5 .
+A3 C4 E4    | train A2 E3     | C6 . B5 . A5 . E5 . A5 . G5 . E5 . C5 .
+B3 D#4 F#4  | train B2 F#3    | B4 . D#5 . F#5 . A5 . B5 . . . - . . .

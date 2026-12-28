@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pinball table editor</title>
+<meta name="claude:search" content="A visual editor for the four Volt Orchard pinball tables. Drag walls, bumpers, targets, ramps and sensors on the playfield, see places where a ball cannot pass or could get stuck, roll a test ball with working flippers, and copy the layout file for the game. Wooden workbench look. Also: level editor, map maker, playfield designer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9c48c,#2a1a10);--ink:light-dark(#2b1509,#f6dfbb);--slab:light-dark(#f6ddb1,#3b2618);--line:light-dark(#b98a4e,#6b482c);--red:light-dark(#c2271c,#ff6a55);--teal:light-dark(#0c6b6e,#58c8c6);--on:light-dark(#fff4df,#1c0f07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(24px,6vw,36px)/1.05 "Bowlby One",Impact,sans-serif;margin:0}h2{font:600 18px/1.2 Barlow,sans-serif;margin:0 0 8px}p{margin:0 0 10px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:2px solid var(--line);background:var(--slab);border-radius:8px;padding:0 12px;font-weight:600;cursor:pointer}
+button[aria-pressed=true],.go{background:var(--teal);color:var(--on);border-color:var(--teal)}.hot{background:var(--red);color:var(--on);border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;gap:14px;padding:14px max(16px,3vw) 28px;max-width:1240px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bench{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){#bench{grid-template-columns:minmax(320px,440px) minmax(0,1fr)}#stage{position:sticky;top:10px;align-self:start}}
+#frame{border:10px solid var(--red);border-radius:16px;background:#000;overflow:hidden;position:relative}
+#cv{display:block;width:100%;height:min(66vh,680px);touch-action:none;cursor:grab}
+#play{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}#play button{min-height:56px}
+#tip{min-height:1.5em;margin:8px 0 0}
+section{border-top:2px solid var(--line);padding-top:12px}
+#bad li{margin:0 0 4px}#bad{margin:0;padding-left:20px}#bad button{min-height:32px;padding:0 8px}
+#txt{width:100%;height:200px;background:var(--slab);border:2px solid var(--line);border-radius:8px;padding:10px;font:14px/1.4 ui-monospace,monospace;resize:vertical;white-space:pre;overflow:auto}
+#msg{color:var(--red);font-weight:600}
+</style>
+<div id="app">
+<header><h1>Pinball table editor</h1>
+<div class="row"><label for="tab">Table</label><select id="tab"></select><button id="undo">Undo</button><button id="redo">Redo</button></div></header>
+<div id="bench">
+<div id="stage">
+<div id="frame"><canvas id="cv" aria-label="Playfield. Drag parts to move them, drag empty space to scroll."></canvas></div>
+<div id="play"><button id="bl" aria-label="Left flipper" disabled>Left</button><button id="go" class="hot">Try a ball</button><button id="br" aria-label="Right flipper" disabled>Right</button></div>
+<p id="tip"></p>
+</div>
+<div style="display:grid;gap:14px;align-content:start">
+<div><h2>Show</h2><div class="row" id="lay"></div></div>
+<section><h2 id="sel">Nothing selected</h2><p id="hint"></p>
+<div class="row"><button id="rm">Thinner</button><button id="rp">Thicker</button><button id="pt">Add corner</button><button id="dup">Mirror copy</button><button id="del">Delete</button></div></section>
+<section><h2>Add</h2><div class="row"><button data-add="rod">Rail</button><button data-add="wall">Building wall</button><button data-add="shape">Block</button><button data-add="wedge">Side wedge</button><button data-add="upper">Upper flipper</button></div></section>
+<section><h2 id="chk">Checks</h2><ul id="bad"></ul></section>
+<section><h2>Layout file</h2><p>This is the table's <b>layout.txt</b>. Copy it into the game's folder and run <b>make</b>, or paste it to Claude and ask for a new ROM. Sky Harbor redraws itself from this file; the other three are painted by hand, so a part you move there also needs its picture moved, or Sky Harbor's self-drawing art. You can also paste a layout here and load it.</p>
+<textarea id="txt" spellcheck="false" aria-label="Layout file"></textarea><p id="msg" role="status"></p>
+<div class="row"><button id="copy" class="go">Copy layout</button><button id="load">Load this text</button><button id="reset">Back to original</button></div></section>
+</div></div></div>
+<script>{
+const DATA=/*DATA*/;
+const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),W=192,H=448,BR=5.3;
+const SENS=['lane1','lane2','lane3','hole','loop_left','ramp1','ramp2','loop_right','outlane1','outlane2','inlane1','inlane2'];
+const NUM={rod:5,wall:5,bumper:2,target:2,hole:2,out:2},CNT={bumper:3,target:4};
+// ---- layout text <-> parts
+function parse(t){const P=[];t.split('\n').forEach((l,i)=>{const w=l.split('#')[0].trim().split(/\s+/);if(!w[0])return;const bad=m=>{throw Error('Line '+(i+1)+': '+m)},k=w[0];let a=w.slice(1),n='';
+ const nums=x=>x.map(v=>{const q=Number(v);if(v===''||!isFinite(q))bad('"'+v+'" is not a number');return q});
+ if(k==='rod'||k==='wall'||k==='shape'||k==='sensor'){n=a.shift();if(!n)bad('a name is missing');a=nums(a);if(k==='shape'){if(a.length<7||a.length%2===0)bad('a block needs a radius and at least three points')}else if(k==='sensor'){if(!SENS.includes(n))bad('"'+n+'" is not a sensor');if(a.length<4)bad('a sensor needs four numbers')}else if(a.length!==5)bad('a rail needs x y x y radius');P.push({k,n,v:a})}
+ else if(NUM[k]){a=nums(a);if(a.length!==NUM[k])bad('"'+k+'" needs '+NUM[k]+' numbers');P.push({k,n,v:a})}
+ else if(k==='upper'){if(!['left','right'].includes(a[2]))bad('write left or right');P.push({k,n:a[2],v:nums(a.slice(0,2))})}
+ else if(k==='ramp1'||k==='ramp2'){if(a[0]==='mirror')P.push({k,n:'mirror',v:[],c:[]});else{const v=[],c=[];a.forEach(q=>{c.push(q[0]==='~');const p=nums(q.replace('~','').split(','));if(p.length!==2)bad('ramp points look like 39.5,226');v.push(...p)});if(c.length<2||c[0]||c[c.length-1])bad('a ramp starts and ends on a normal point');P.push({k,n:'',v,c})}}
+ else bad('"'+k+'" is not a part')});
+ for(const k in CNT)if(P.filter(p=>p.k===k).length!==CNT[k])throw Error('A table needs exactly '+CNT[k]+' '+k+'s');
+ for(const k of['ramp1','ramp2','hole','out'])if(!P.some(p=>p.k===k))throw Error('"'+k+'" is missing');
+ for(const s of SENS)if(!P.some(p=>p.k==='sensor'&&p.n===s))throw Error('The sensor "'+s+'" is missing');return P}
+const f=v=>String(Math.round(v*10)/10);
+function text(P){const s=k=>P.filter(p=>k.includes(p.k)),L=p=>p.k+' '+(p.n?p.n+' ':'')+p.v.map(f).join(' ');
+ return ['# Table layout, in pixels: x 0-191 from the left, y 0-447 from the top. Edit here or in editor.html.','#   rod NAME x0 y0 x1 y1 radius      a shiny rail        wall NAME ...    the same, as part of a building','#   shape NAME radius x y x y ...    a solid block with rounded corners',...s(['shape','wall']).map(L),...s(['rod']).map(L),'','# three bumpers (centres) and the four letter targets (left edge, middle line)',...s(['bumper','target']).map(L),...(s(['upper']).length?['','# third flipper: pivot and the side it hangs from',...s(['upper']).map(p=>'upper '+p.v.map(f).join(' ')+' '+p.n)]:[]),'','# ramp routes; a ~ point bends the line instead of lying on it',...s(['ramp1','ramp2']).map(p=>p.k+' '+(p.n==='mirror'?'mirror':p.c.map((c,i)=>(c?'~':'')+f(p.v[i*2])+','+f(p.v[i*2+1])).join(' '))),'','# where the ball rests in the hole, and where it drops out',...s(['hole','out']).map(L),'','# sensors: x from, x to, y from, y to, and the least upward speed that counts',...s(['sensor']).map(L),''].join('\n')}
+// ---- state
+let S={t:0,P:parse(DATA[0].layout),sel:-1,cy:60,show:{art:true,walls:true,ramps:true,sensors:false}},un=[],re=[],probs=[],ball=null,raf=0;
+const imgs=DATA.map(d=>{const i=new Image;i.onload=()=>draw();i.src=d.img;return i});
+const key=()=>'pinball-editor-'+DATA[S.t].id;
+const store=()=>{try{localStorage.setItem(key(),text(S.P))}catch(e){}};
+const recall=t=>{try{const s=localStorage.getItem('pinball-editor-'+DATA[t].id);if(s)return parse(s)}catch(e){}return parse(DATA[t].layout)};
+const clone=P=>JSON.parse(JSON.stringify(P));
+function mark(){un.push(clone(S.P));if(un.length>80)un.shift();re=[]}
+// ---- geometry: everything solid as thick line segments
+const mir=a=>[176-a[0],a[1],176-a[2],a[3],a[4],a[5]];
+const LOW=[];{const L=[[21.5,324,21.5,374,1.8,1],[21.5,374,49,393,1.8,1],[41,317,41,355,3,1],[41,355,61,374,3,1],[43.5,322,60.5,370,3.6,2]];L.forEach(a=>{LOW.push(a);const m=mir(a);if(a[5]===2)m[5]=3;LOW.push(m)})}
+LOW.push([171,94,171,460,1.5,1],[172,421,188,421,3,1]);
+const GATES=[[172,93,185,80,1,15,-.707,-.707],[6,138,26,150,1,16,.514,-.857]];
+const SIDE=[[170,281,170,291,4,11],[170,297,170,307,4,12],[6,281,6,291,4,13],[6,297,6,307,4,14]];
+function segs(P){const o=[];P.forEach((p,i)=>{const v=p.v;if(p.k==='rod'||p.k==='wall')o.push([v[0],v[1],v[2],v[3],v[4],1,i]);if(p.k==='shape')for(let a=1;a<v.length;a+=2){const b=a+2<v.length?a+2:1;o.push([v[a],v[a+1],v[b],v[b+1],v[0],1,i])}});return o}
+function near(s,x,y){const dx=s[2]-s[0],dy=s[3]-s[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-s[0])*dx+(y-s[1])*dy)/l)):0,ex=x-s[0]-t*dx,ey=y-s[1]-t*dy,d=Math.hypot(ex,ey)||1e-6;return[d-s[4],ex/d,ey/d]}
+function inside(v,x,y){let c=false;for(let a=1,b=v.length-2;a<v.length;b=a,a+=2)if((v[a+1]>y)!==(v[b+1]>y)&&x<(v[b]-v[a])*(y-v[a+1])/(v[b+1]-v[a+1])+v[a])c=!c;return c}
+function outer(x,y){if(y<98){const r=Math.hypot(x-96,y-98)||1e-6;return[90-r,-(x-96)/r,-(y-98)/r]}return x<96?[x-6,1,0]:[186-x,-1,0]}
+function path(p){if(p.n==='mirror')return path(S.P.find(q=>q.k==='ramp1')).map(q=>[176-q[0],q[1]]);const q=[];for(let i=0;i<p.c.length;i++)q.push([p.v[i*2],p.v[i*2+1],p.c[i]]);const r=[[q[0][0],q[0][1]]];for(let i=1;i<q.length;i++){if(q[i][2]){const a=r[r.length-1],b=q[i],c=q[++i];for(let t=1;t<=20;t++){const u=t/20;r.push([(1-u)**2*a[0]+2*u*(1-u)*b[0]+u*u*c[0],(1-u)**2*a[1]+2*u*(1-u)*b[1]+u*u*c[1]])}}else r.push([q[i][0],q[i][1]])}return r}
+// ---- checks
+function check(){probs=[];const P=S.P,G=segs(P),shapes=P.filter(p=>p.k==='shape'),all=G.concat(LOW,P.filter(p=>p.k==='bumper').map(p=>[p.v[0],p.v[1],p.v[0],p.v[1],13,4]));
+ const free=new Uint8Array(W*H),lane=(x,y)=>x>171&&y>98;
+ for(let y=6;y<430;y++)for(let x=6;x<186;x++){if(outer(x,y)[0]<BR)continue;let ok=1;if(lane(x,y)){if(x-172.5<BR)ok=0}else{for(const s of all)if(near(s,x,y)[0]<BR){ok=0;break}if(ok)for(const p of shapes)if(inside(p.v,x,y)){ok=0;break}}free[y*W+x]=ok}
+ const seen=new Uint8Array(W*H),q=[];let s0=-1;for(let y=8;y<60&&s0<0;y++)if(free[y*W+96])s0=y*W+96;if(s0>=0){q.push(s0);seen[s0]=1}while(q.length){const c=q.pop();for(const d of[1,-1,W,-W])if(free[c+d]&&!seen[c+d]){seen[c+d]=1;q.push(c+d)}}
+ const say=(x,y,m)=>probs.push({x,y,m});
+ for(const p of P)if(p.k==='sensor'){const v=p.v;let hit=0,a=0;for(let y=v[2];y<=v[3];y++)for(let x=v[0];x<=v[1];x++){a+=free[y*W+x];if(seen[y*W+x])hit++}if(!hit)say((v[0]+v[1])/2,(v[2]+v[3])/2,a?'The ball has no way to get to '+p.n+'.':'A wall covers the sensor '+p.n+'.')}
+ // resting places: a reachable spot from which no step leads down
+ const H0=P.find(p=>p.k==='hole').v,hs=P.find(p=>p.n==='hole'&&p.k==='sensor').v,down=new Uint8Array(W*H);
+ for(let y=345;y>8;y--){const r=[];for(let x=6;x<172;x++){const c=y*W+x;if(!seen[c])continue;if(y>=344||seen[c+W]&&down[c+W]||seen[c+W-1]&&down[c+W-1]||seen[c+W+1]&&down[c+W+1]||x>=hs[0]-2&&x<=hs[1]+2&&y>=hs[2]-2&&y<=hs[3]+2)down[c]=1}
+  for(let x=7;x<172;x++)if(seen[y*W+x]&&!down[y*W+x]&&down[y*W+x-1])down[y*W+x]=1;for(let x=170;x>6;x--)if(seen[y*W+x]&&!down[y*W+x]&&down[y*W+x+1])down[y*W+x]=1}
+ const traps=[];for(let y=344;y>8;y--)for(let x=6;x<172;x++)if(seen[y*W+x]&&!down[y*W+x]&&!traps.some(t=>Math.hypot(t[0]-x,t[1]-y)<26))traps.push([x,y]);
+ traps.slice(0,4).forEach(t=>say(t[0],t[1],'A ball could come to rest here.'));
+ // ramp mouths
+ for(const k of['ramp1','ramp2']){const r=path(P.find(p=>p.k===k)),y=Math.round(r[0][1])-6;let a=Math.round(r[0][0]),b=a,n=0;if(y>0&&free[y*W+a]){while(free[y*W+a-1])a--;while(free[y*W+b+1])b++;n=b-a+1}if(n<5)say(r[0][0],r[0][1],n?'The mouth of '+k+' is tight: only '+n+' pixels of play. Aim for 9.':'The mouth of '+k+' is blocked.')}
+ const u=P.find(p=>p.k==='upper');if(u){const q=u.n==='right'?34:6;if((u.v[0]-q)%8||(u.v[1]-22)%8)say(u.v[0],u.v[1],'The upper flipper is off its grid.')}
+ const list=$('bad');list.textContent='';$('chk').textContent=probs.length?'Checks: '+probs.length+' to look at':'Checks: all clear';
+ if(!probs.length){const l=document.createElement('li');l.textContent='Every sensor can be reached and no resting places were found.';list.append(l)}
+ probs.forEach(p=>{const l=document.createElement('li');l.append(p.m+' ');const b=document.createElement('button');b.textContent='Show';b.onclick=()=>{S.cy=p.y-vh()/2;clampY();draw();cv.scrollIntoView({block:'nearest'})};l.append(b);list.append(l)})}
+// ---- drawing
+let sc=2;const vh=()=>cv.clientHeight/sc,clampY=()=>{S.cy=Math.max(-6,Math.min(H-vh()+6,S.cy))};
+function size(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;sc=cv.clientWidth/W;clampY();draw()}
+const NAMES={rod:'Rail',wall:'Building wall',shape:'Block',bumper:'Bumper',target:'Letter target',upper:'Upper flipper',ramp1:'Ramp 1 route',ramp2:'Ramp 2 route',sensor:'Sensor',hole:'Resting place in the hole',out:'Drop-out point'};
+const vis=p=>p.k==='sensor'||p.k==='hole'||p.k==='out'?S.show.sensors:p.k==='ramp1'||p.k==='ramp2'?S.show.ramps:S.show.walls;
+function pts(p){const v=p.v;if(p.k==='rod'||p.k==='wall')return[[0,1],[2,3]];if(p.k==='shape'){const o=[];for(let a=1;a<v.length;a+=2)o.push([a,a+1]);return o}if(p.k==='sensor')return[[0,2],[1,3]];if(p.n==='mirror')return[];if(p.k==='ramp1'||p.k==='ramp2'){const o=[];for(let a=0;a<v.length;a+=2)o.push([a,a+1]);return o}return[[0,1]]}
+const at=(p,h)=>p.k==='target'?[p.v[0]+7.5,p.v[1]]:[p.v[h[0]],p.v[h[1]]];
+function line(a,w,c){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3]);g.stroke();if(a[0]===a[2]&&a[1]===a[3]){g.fillStyle=c;g.beginPath();g.arc(a[0],a[1],w/2,0,7);g.fill()}}
+function flip(x,y,right,pos){const a=(27-3.5*pos)*Math.PI/180;return[x,y,x+(right?-1:1)*27*Math.cos(a),y+27*Math.sin(a)]}
+function draw(){const d=devicePixelRatio||1;g.setTransform(d*sc,0,0,d*sc,0,-S.cy*sc*d);g.imageSmoothingEnabled=false;g.fillStyle='#120b18';g.fillRect(-9,S.cy-9,W+20,vh()+20);
+ const im=imgs[S.t];if(S.show.art&&im.complete&&im.naturalWidth){g.globalAlpha=S.show.walls&&!ball?.6:1;g.drawImage(im,0,0);g.globalAlpha=1}else{g.fillStyle='#24405c';g.beginPath();g.arc(96,98,90,Math.PI,0);g.lineTo(186,H);g.lineTo(6,H);g.fill();g.strokeStyle='#ffffff22';g.lineWidth=.5;for(let i=16;i<H;i+=16){g.beginPath();g.moveTo(6,i);g.lineTo(186,i);g.moveTo(i,8);g.lineTo(i,H);g.stroke()}}
+ const P=S.P;if(!S.show.art||S.show.walls&&!ball||ball){const dim=S.show.art&&ball;
+  if(!dim){LOW.concat(SIDE).forEach(a=>line(a,a[4]*2,a[5]>10?'#e8a13c':a[5]>1?'#ef5b45':'#9aa7b4'));GATES.forEach(a=>line(a,2,'#58c8c6'))}
+  P.forEach((p,i)=>{const on=i===S.sel&&!ball,v=p.v;if(!vis(p)&&!on)return;const c=on?'#ffe14d':null;
+   if(dim&&p.k!=='target')return;
+   if(p.k==='rod'||p.k==='wall')line(v,v[4]*2,c||(p.k==='rod'?'#e6edf3':'#d8a26a'));
+   else if(p.k==='shape'){g.beginPath();for(let a=1;a<v.length;a+=2)g.lineTo(v[a],v[a+1]);g.closePath();g.lineJoin='round';g.lineWidth=v[0]*2;g.strokeStyle=g.fillStyle=c||(p.n==='wedge'?'#ef5b45':'#b9773b');g.fill();g.stroke()}
+   else if(p.k==='bumper'){g.fillStyle=c||'#ef5b45';g.beginPath();g.arc(v[0],v[1],13,0,7);g.fill();g.fillStyle='#fff4df';g.beginPath();g.arc(v[0],v[1],8,0,7);g.fill()}
+   else if(p.k==='target'){if(!(ball&&ball.hit[i]))line([v[0]+2.5,v[1],v[0]+12.5,v[1]],6.4,c||'#58c8c6');else line([v[0]+2.5,v[1],v[0]+12.5,v[1]],1.5,'#555')}
+   else if(p.k==='upper'){if(!ball){const q=flip(v[0],v[1],p.n==='right',0);line(q,8,c||'#ffb02e')}}
+   else if(p.k==='ramp1'||p.k==='ramp2'){g.strokeStyle=c||(p.k==='ramp1'?'#ff7a66':'#6fb4ff');g.lineWidth=1.6;g.setLineDash([4,2]);g.beginPath();path(p).forEach(q=>g.lineTo(q[0],q[1]));g.stroke();g.setLineDash([])}
+   else if(p.k==='sensor'){g.strokeStyle=c||'#7dff8a';g.lineWidth=1;g.fillStyle='#7dff8a22';g.fillRect(v[0],v[2],v[1]-v[0]+1,v[3]-v[2]+1);g.strokeRect(v[0]+.5,v[2]+.5,v[1]-v[0],v[3]-v[2]);g.fillStyle='#eaffec';g.font='600 7px Barlow,sans-serif';g.fillText(p.n,v[0]+2,v[2]+7)}
+   else{g.strokeStyle=c||'#ff9df0';g.lineWidth=1.5;g.beginPath();g.arc(v[0],v[1],5,0,7);g.stroke();g.fillStyle='#ffd9f8';g.font='600 7px Barlow,sans-serif';g.fillText(p.k,v[0]+7,v[1]+2)}
+   if(on)pts(p).forEach((h,j)=>{const q=at(p,h);g.fillStyle=p.c&&p.c[j]?'#6fb4ff':'#fff';g.strokeStyle='#000';g.lineWidth=.8;g.beginPath();g.arc(q[0],q[1],3.4,0,7);g.fill();g.stroke()})})}
+ if(ball){for(const F of flips()){line(flip(F.x,F.y,F.r,F.r?ball.fr:ball.fl),8.5,'#ffb02e')}g.fillStyle='#000';g.beginPath();g.arc(ball.x,ball.y,5.8,0,7);g.fill();const r=g.createRadialGradient(ball.x-1.5,ball.y-2,.5,ball.x,ball.y,5);r.addColorStop(0,'#fff');r.addColorStop(1,'#8d949c');g.fillStyle=r;g.beginPath();g.arc(ball.x,ball.y,5,0,7);g.fill()}
+ else{for(const F of[[54,398,false],[122,398,true]])line(flip(F[0],F[1],F[2],0),8.5,'#ffb02e');probs.forEach(p=>{g.strokeStyle='#ffe14d';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,9,0,7);g.stroke()})}}
+// ---- test ball: the game's own numbers (speeds in 1/128 pixel per frame)
+const flips=()=>{const o=[{x:54,y:398,r:false},{x:122,y:398,r:true}],u=S.P.find(p=>p.k==='upper');if(u)o.push({x:u.v[0],y:u.v[1],r:u.n==='right'});return o};
+const press={l:false,r:false};
+function bounce(nx,ny,vn,e){let k=-vn;if(k>60)k*=1+[0,.375,.5,.625][e];ball.vx+=k*nx;ball.vy+=k*ny}
+function touch(d,nx,ny,e,id){if(d>=BR)return;const b=ball,vn=b.vx*nx+b.vy*ny;if(id>=15&&vn>=0)return;const p=Math.round(BR-d);b.x+=nx*Math.min(7,p);b.y+=ny*Math.min(7,p);if(vn<0){bounce(nx,ny,vn,e);if(id===4){b.vx+=440*nx;b.vy+=440*ny}if((id===2||id===3)&&vn<-70){b.vx+=430*nx;b.vy+=430*ny}return vn}}
+function step(){const b=ball,P=S.P;if(b.wait>0){b.wait--;if(b.mode==='lane'){if(!b.wait){b.vy=-1080;b.mode='free'}}else if(b.mode==='hole'&&!b.wait){const o=P.find(p=>p.k==='out').v;b.x=o[0];b.y=o[1];b.vx=(Math.random()<.5?-1:1)*(40+Math.random()*40);b.vy=150;b.mode='free';b.zone='hole'}return}
+ if(b.mode==='ramp'){b.i+=2;if(b.i>=b.path.length){b.mode='free';b.vx=0;b.vy=150}else{b.x=b.path[b.i][0];b.y=b.path[b.i][1]}move(4);return}
+ b.vy+=8;const m=1150;b.vx=Math.max(-m,Math.min(m,b.vx));b.vy=Math.max(-m,Math.min(m,b.vy));
+ for(let s=0;s<4;s++){const up=move(1);b.x+=b.vx/512;b.y+=b.vy/512;if(b.y>445){stop('The ball drained. Try again?');return}
+  const lane=b.x>171&&b.y>98;let best=outer(b.x,b.y),id=1,which=-1;const take=(q,i,w)=>{if(q[0]<best[0]){best=q;id=i;which=w}};
+  if(lane){take([b.x-172.5,1,0],1);take(near(LOW[LOW.length-1],b.x,b.y),1)}else{for(const a of b.G)take(near(a,b.x,b.y),a[5]);P.forEach((p,i)=>{if(p.k==='bumper')take(near([p.v[0],p.v[1],p.v[0],p.v[1],13],b.x,b.y),4)})
+   for(const p of b.sh)if(inside(p.v,b.x,b.y)){best=[-best[0]-2*p.v[0],-best[1],-best[2]]}
+   if(best[0]>=BR)P.forEach((p,i)=>{if(p.k==='target'&&!b.hit[i])take(near([p.v[0]+2.5,p.v[1],p.v[0]+12.5,p.v[1],3.2],b.x,b.y),7,i)});if(best[0]>=BR)for(const a of SIDE)take(near(a,b.x,b.y),a[5])}
+  if(best[0]>=BR)for(const a of GATES){const q=near(a,b.x,b.y);if(q[0]<BR)take([q[0],a[6],a[7]],a[5])}
+  const vn=touch(best[0],best[1],best[2],id>=15?1:id>=4?3:2,id);if(which>=0&&vn<-40){b.hit[which]=true;if(P.filter((p,i)=>p.k==='target'&&!b.hit[i]).length===0)setTimeout(()=>{if(ball)ball.hit={}},4000)}
+  for(const F of flips()){const q=flip(F.x,F.y,F.r,F.r?b.fr:b.fl),dx=q[2]-q[0],dy=q[3]-q[1],t=Math.max(0,Math.min(1,((b.x-q[0])*dx+(b.y-q[1])*dy)/729)),ex=b.x-q[0]-t*dx,ey=b.y-q[1]-t*dy,d=Math.hypot(ex,ey)||1e-6,dd=d-(4.5-1.5*t);if(dd<BR){const nx=ex/d,ny=ey/d,p=Math.round(BR-dd);b.x+=nx*p;b.y+=ny*p;const mv=(F.r?up.r:up.l)&&ny<0,sv=mv?Math.min(28,Math.max(0,Math.abs(b.x-F.x)))*34+40:0,v=b.vx*nx+b.vy*ny-sv;if(v<0)bounce(nx,ny,v,1)}}}
+ let z='';for(const p of P)if(p.k==='sensor'){const v=p.v;if(b.x>=v[0]&&b.x<=v[1]&&b.y>=v[2]&&b.y<=v[3]&&!(v[4]&&b.vy>-v[4])){z=p.n;break}}
+ if((z==='ramp1'||z==='ramp2')){const r=path(P.find(p=>p.k===z)),o=[];let acc=0;for(let i=1;i<r.length;i++){const l=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);for(let t=acc;t<l;t+=2)o.push([r[i-1][0]+(r[i][0]-r[i-1][0])*t/l,r[i-1][1]+(r[i][1]-r[i-1][1])*t/l]);acc=(acc-l)%2;if(acc<0)acc+=2}b.path=o;b.i=0;b.mode='ramp';z='';tip('Up '+(P.find(p=>p.k==='ramp1')&&b.path?'the ramp.':''))}
+ if(z==='hole'&&b.zone!=='hole'){const h=P.find(p=>p.k==='hole').v;b.x=h[0];b.y=h[1];b.vx=b.vy=0;b.mode='hole';b.wait=60;tip('In the hole.')}b.zone=z;
+ if(b.x>173&&b.y>405&&b.vy>=0&&b.vy<60){b.mode='lane';b.wait=30;b.x=179;b.y=412}
+ if(Math.abs(b.vx)<40&&Math.abs(b.vy)<40&&!press.l&&!press.r){if(++b.still>150){tip('The ball came to rest here, so it got a push. In the game this would feel wrong.');b.vy=-300;b.vx=Math.random()<.5?200:-200;b.still=0}}else b.still=0}
+function move(k){const b=ball,o={l:false,r:false};if(press.l){if(b.fl<16){b.fl=Math.min(16,b.fl+k);o.l=true}}else b.fl=Math.max(0,b.fl-k);if(press.r){if(b.fr<16){b.fr=Math.min(16,b.fr+k);o.r=true}}else b.fr=Math.max(0,b.fr-k);return o}
+let last=0,acc=0;function loop(t){if(!ball)return;acc+=Math.min(60,t-last);last=t;while(acc>=16.67&&ball){acc-=16.67;step()}if(ball){const y=ball.y-vh()*.5;S.cy+=(y-S.cy)*.2;clampY();draw();raf=requestAnimationFrame(loop)}}
+function start(){ball={x:179,y:412,vx:0,vy:0,fl:0,fr:0,mode:'lane',wait:40,hit:{},zone:'',still:0,G:segs(S.P).concat(LOW),sh:S.P.filter(p=>p.k==='shape')};$('go').textContent='Stop';$('bl').disabled=$('br').disabled=false;tip('Flippers: the two buttons, or the left and right arrow keys.');last=performance.now();acc=0;raf=requestAnimationFrame(loop)}
+function stop(m){ball=null;cancelAnimationFrame(raf);press.l=press.r=false;$('go').textContent='Try a ball';$('bl').disabled=$('br').disabled=true;tip(m||'Drag a part to move it. Drag empty space to scroll.');draw()}
+$('go').onclick=()=>ball?stop():start();
+for(const[i,k]of[['bl','l'],['br','r']]){const b=$(i);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press[k]=true};b.onpointerup=b.onpointercancel=()=>press[k]=false}
+addEventListener('keydown',e=>{if(/TEXTAREA|SELECT/.test(e.target.tagName))return;if(ball){if(e.key==='ArrowLeft'){press.l=true;e.preventDefault()}if(e.key==='ArrowRight'){press.r=true;e.preventDefault()}return}
+ if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click();return}const p=S.P[S.sel];if(!p)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();mark();shift(p,d[0]*grid(p),d[1]*grid(p));done()}if(e.key==='Delete')$('del').click()});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft')press.l=false;if(e.key==='ArrowRight')press.r=false});
+// ---- editing
+const tip=m=>$('tip').textContent=m,grid=p=>p.k==='bumper'||p.k==='target'||p.k==='upper'?8:1;
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fix(p){const v=p.v;if(p.k==='bumper'){v[0]=cl(Math.round(v[0]/8)*8,24,152);v[1]=cl(Math.round(v[1]/8)*8,24,256)}if(p.k==='target'){v[0]=cl(Math.round(v[0]/8)*8,16,144);v[1]=cl(Math.round((v[1]-3)/8)*8+3,83,251)}if(p.k==='upper'){const q=p.n==='right'?34:6;v[0]=cl(Math.round((v[0]-q)/8)*8+q,q,p.n==='right'?162:134);v[1]=cl(Math.round((v[1]-22)/8)*8+22,46,198)}
+ if(p.k==='sensor'){for(let i=0;i<4;i++)v[i]=Math.round(cl(v[i],0,i<2?191:447));if(v[0]>v[1])[v[0],v[1]]=[v[1],v[0]];if(v[2]>v[3])[v[2],v[3]]=[v[3],v[2]]}if(p.k==='hole'||p.k==='out'){v[0]=Math.round(cl(v[0],12,164));v[1]=Math.round(cl(v[1],20,250))}}
+function shift(p,dx,dy){if(p.k==='sensor'){p.v[0]+=dx;p.v[1]+=dx;p.v[2]+=dy;p.v[3]+=dy}else pts(p).forEach(h=>{p.v[h[0]]+=dx;p.v[h[1]]+=dy});fix(p)}
+let drag=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc+S.cy]};
+function hitPart(x,y){let b=[7/Math.max(1,sc/2),-1];S.P.forEach((p,i)=>{if(!vis(p))return;const v=p.v;let d=99;if(p.k==='rod'||p.k==='wall')d=near(v,x,y)[0];else if(p.k==='shape'){d=Math.min(...segs([p]).map(s=>near(s,x,y)[0]));if(inside(v,x,y))d=0}else if(p.k==='bumper')d=Math.hypot(x-v[0],y-v[1])-13;else if(p.k==='target')d=near([v[0]+2.5,v[1],v[0]+12.5,v[1],3.2],x,y)[0];else if(p.k==='upper')d=near([...flip(v[0],v[1],p.n==='right',0),4],x,y)[0];else if(p.k==='sensor')d=x>=v[0]&&x<=v[1]&&y>=v[2]&&y<=v[3]?3:99;else if(p.k==='hole'||p.k==='out')d=Math.hypot(x-v[0],y-v[1])-5;else{const q=path(p);for(let j=1;j<q.length;j++)d=Math.min(d,near([...q[j-1],...q[j],1],x,y)[0]);d+=2}if(d<b[0])b=[d,i]});return b[1]}
+cv.onpointerdown=e=>{if(ball)return;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e),p=S.P[S.sel];let h=null;if(p&&vis(p)){let b=14/sc;pts(p).forEach(q=>{const a=at(p,q),d=Math.hypot(a[0]-x,a[1]-y);if(d<b){b=d;h=q}})}
+ if(h)drag={m:'pt',h,x,y,o:clone(p.v)};else{const i=hitPart(x,y);S.sel=i;drag=i>=0&&S.P[i].n!=='mirror'?{m:'part',x,y,o:clone(S.P[i].v)}:{m:'pan',sy:e.clientY,cy:S.cy};info();draw()}drag.first=true};
+cv.onpointermove=e=>{if(!drag)return;if(drag.m==='pan'){S.cy=drag.cy-(e.clientY-drag.sy)/sc;clampY();draw();return}const[x,y]=pos(e),dx=x-drag.x,dy=y-drag.y;if(drag.first){if(Math.hypot(dx,dy)*sc<4)return;mark();drag.first=false}const p=S.P[S.sel];p.v=clone(drag.o);const r=v=>Math.round(v*2)/2;if(drag.m==='pt'){p.v[drag.h[0]]=cl(r(p.v[drag.h[0]]+dx),0,191);p.v[drag.h[1]]=cl(r(p.v[drag.h[1]]+dy),0,447);fix(p)}else shift(p,Math.round(dx),Math.round(dy));draw()};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag&&drag.m!=='pan'&&!drag.first)done();drag=null};
+cv.addEventListener('wheel',e=>{e.preventDefault();if(!ball){S.cy+=e.deltaY/sc;clampY();draw()}},{passive:false});
+function info(){const p=S.P[S.sel],r=p&&(p.k==='rod'||p.k==='wall'||p.k==='shape');$('sel').textContent=p?NAMES[p.k]+(p.n&&p.n!=='mirror'?' ('+p.n.replace('_',' ')+')':''):'Nothing selected';
+ $('hint').textContent=!p?'Tap a part on the playfield. Dots mark the points you can drag.':p.n==='mirror'?'This ramp copies ramp 1 the other way round, so it moves with ramp 1.':p.k==='bumper'||p.k==='target'||p.k==='upper'?'Moves in steps of 8 pixels, because its picture is made of 8-pixel tiles.':p.k==='sensor'?'The game reacts when the ball is inside this box. Drag a corner to resize it.':p.k==='ramp1'||p.k==='ramp2'?'White dots lie on the route, blue dots bend it. The first dot is the mouth.':r?'Drag a dot to reshape it, or the part itself to move it.':'Drag it into place.';
+ $('rm').disabled=$('rp').disabled=!r;$('pt').disabled=!p||p.k!=='shape';$('dup').disabled=!r;$('del').disabled=!(r||p&&p.k==='upper');$('undo').disabled=!un.length;$('redo').disabled=!re.length}
+function done(){store();$('txt').value=text(S.P);$('msg').textContent='';check();info();draw()}
+$('undo').onclick=()=>{if(un.length&&!ball){re.push(clone(S.P));S.P=un.pop();S.sel=-1;done()}};$('redo').onclick=()=>{if(re.length&&!ball){un.push(clone(S.P));S.P=re.pop();S.sel=-1;done()}};
+const rad=d=>()=>{const p=S.P[S.sel],i=p.k==='shape'?0:4;mark();p.v[i]=cl(p.v[i]+d,1,8);done()};$('rm').onclick=rad(-.5);$('rp').onclick=rad(.5);
+$('pt').onclick=()=>{const p=S.P[S.sel];mark();const v=p.v,n=v.length;let b=1,m=-1;for(let a=1;a<n;a+=2){const c=a+2<n?a+2:1,l=Math.hypot(v[c]-v[a],v[c+1]-v[a+1]);if(l>m){m=l;b=a}}const c=b+2<n?b+2:1;v.splice(b+2,0,Math.round((v[b]+v[c])/2),Math.round((v[b+1]+v[c+1])/2));done()};
+$('dup').onclick=()=>{const p=clone(S.P[S.sel]);mark();pts(p).forEach(h=>p.v[h[0]]=176-p.v[h[0]]);S.P.push(p);S.sel=S.P.length-1;done()};
+$('del').onclick=()=>{if($('del').disabled||ball)return;mark();S.P.splice(S.sel,1);S.sel=-1;done()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(ball)stop();const k=b.dataset.add,y=Math.round(cl(S.cy+vh()/2,60,300));mark();let p;
+ if(k==='upper'){S.P=S.P.filter(q=>q.k!=='upper');p={k,n:'right',v:[146,158]};S.cy=158-vh()/2;clampY()}else if(k==='wedge')p={k:'shape',n:'wedge',v:[1.5,2,y-18,14,y,2,y+13]};else if(k==='shape')p={k,n:'block',v:[2,72,y-10,104,y-10,104,y+10,72,y+10]};else p={k,n:k==='rod'?'posts':'door',v:[80,y,100,y,2.3]};fix(p);S.P.push(p);S.sel=S.P.length-1;S.show.walls=true;layers();done()});
+$('copy').onclick=async()=>{const t=$('txt');try{await navigator.clipboard.writeText(t.value);$('msg').textContent='Copied.'}catch(e){t.focus();t.select();$('msg').textContent='The text is selected. Use your device\'s copy command.'}};
+$('load').onclick=()=>{if(ball)stop();try{const P=parse($('txt').value);mark();S.P=P;S.sel=-1;done();$('msg').textContent='Loaded.'}catch(e){$('msg').textContent=e.message}};
+$('reset').onclick=()=>{if(ball)stop();mark();S.P=parse(DATA[S.t].layout);S.sel=-1;done();$('msg').textContent='Original restored. Undo brings your version back.'};
+function layers(){$('lay').textContent='';for(const[k,n]of[['art','Artwork'],['walls','Parts'],['ramps','Ramp routes'],['sensors','Sensors']]){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',S.show[k]);b.onclick=()=>{S.show[k]=!S.show[k];layers();draw()};$('lay').append(b)}}
+DATA.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.name;$('tab').append(o)});
+function open(t){S.t=t;S.P=recall(t);S.sel=-1;un=[];re=[];$('tab').value=t;$('txt').value=text(S.P);check();info();size()}
+$('tab').onchange=()=>{if(ball)stop();open(+$('tab').value)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+function boot(d){if(d&&d.t<DATA.length)S.t=d.t;layers();open(S.t);if(d&&d.txt){try{S.P=parse(d.txt);done()}catch(e){}}else{S.sel=S.P.findIndex(p=>p.k==='bumper');S.cy=66;clampY();info();draw()}tip('Drag a part to move it. Drag empty space to scroll.')}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:S.t,txt:text(S.P)}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}</script></body></html>

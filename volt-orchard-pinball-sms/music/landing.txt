@@ -1,0 +1,15 @@
+# Sky Harbor: finale
+# Each line is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+speed 6
+arp 9
+loop yes
+drums k.h.s.h.k.k.s.ss
+
+Bb3 D4 F4   | walk Bb2 F3 D3  | F5 . Bb5 . D6 . . . C6 . Bb5 . F5 . . .
+F4 A4 C5    | walk F3 C4 A3   | F5 . A5 . C6 . . . Bb5 . A5 . F5 . . .
+G4 Bb4 D5   | walk G3 D4 Bb3  | G5 . Bb5 . D6 . . . C6 . Bb5 . G5 . . .
+Eb4 G4 Bb4  | walk Eb3 Bb3 G3 | G5 . Bb5 . Eb6 . . . D6 . C6 . Bb5 . . .
+Bb3 D4 F4   | pump Bb2 Bb3    | D6 . D6 . C6 . D6 . Bb5 . . . F5 . Bb5 .
+D4 F4 A4    | pump D3 D4      | A5 . A5 . G5 . A5 . F5 . . . D5 . F5 .
+Eb4 G4 Bb4  | pump Eb3 Bb3    | G5 . Bb5 . C6 . D6 . Eb6 . D6 . C6 . Bb5 .
+F4 A4 C5    | pump F3 C3      | C6 . . . A5 . . . F5 . . . - . . .

@@ -1,0 +1,18 @@
+# Title screen
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# drums = 16 steps: k kick, s snare, h hi-hat, . nothing
+# Each line below is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+# Bass patterns: pump A B, walk A B C, train A B, or 16 steps of your own.
+speed 8
+arp 8
+loop yes
+drums k...h...s...h...
+
+A3 C4 E4 A4 | walk A2 E3 A3   | A4 . . . . . E4 . A4 . B4 . C5 . . .
+G3 B3 D4 G4 | walk G3 D3 B2   | B4 . . . . . G4 . . . . . - . . .
+F3 A3 C4 F4 | walk F3 C3 F3   | F4 . . . . . C4 . F4 . G4 . A4 . . .
+E3 G#3 B3 E4| walk E3 B2 G#3  | G#4 . . . . . . . B4 . . . - . . .
+A3 C4 E4 A4 | walk A2 E3 A3   | A4 . . . . . E5 . D5 . C5 . B4 . . .
+G3 B3 D4 G4 | walk G3 D3 B2   | D5 . . . . . B4 . G4 . . . - . . .
+F3 A3 C4 F4 | walk F3 C3 F3   | C5 . . . B4 . A4 . F4 . . . A4 . . .
+E3 G#3 B3 E4| walk E3 B2 G#3  | B4 . . . G#4 . . . E4 . . . - . . .

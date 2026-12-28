@@ -1,0 +1,14 @@
+# 30-second x3 mode
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# drums = 16 steps: k kick, s snare, h hi-hat, . nothing
+# Each line below is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+# Bass patterns: pump A B, walk A B C, train A B, or 16 steps of your own.
+speed 5
+arp 9
+loop yes
+drums k.k.s.k.k.k.s.sh
+
+E4 G4 B4 E5 | pump E3 E4      | E5 . E5 G5 . E5 . D5 E5 . . . B4 . D5 .
+E4 G4 B4 E5 | pump E3 E4      | E5 . E5 G5 . A5 . G5 E5 . . . - . . .
+C4 E4 G4 C5 | pump C3 C4      | C5 . C5 E5 . C5 . B4 C5 . . . G4 . A4 .
+B3 D#4 F#4 A4| pump B2 B3      | B4 . B4 D#5 . F#5 . A5 G5 . F#5 . D#5 . B4 .

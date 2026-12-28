@@ -1,0 +1,42 @@
+# Volt Orchard main theme
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# drums = 16 steps: k kick, s snare, h hi-hat, . nothing
+# Each line below is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+# Bass patterns: pump A B, walk A B C, train A B, or 16 steps of your own.
+speed 7
+arp 9
+loop yes
+drums k.h.s.h.k.k.s.hh
+
+D4 F4 A4    | pump D3 D4      | D5 . . A4 . . D5 . E5 . F5 . E5 . D5 .
+C4 E4 G4    | pump C3 C4      | C5 . . G4 . . C5 . E5 . . . D5 . C5 .
+Bb3 D4 F4   | pump Bb2 Bb3    | Bb4 . . F4 . . Bb4 . D5 . . . C5 . Bb4 .
+A3 C#4 E4   | pump A2 A3      | A4 . . . C#5 . . . E5 . . . - . . .
+D4 F4 A4    | pump D3 D4      | D5 . . A4 . . D5 . F5 . A5 . G5 . F5 .
+C4 E4 G4    | pump C3 C4      | E5 . . C5 . . E5 . G5 . . . F5 . E5 .
+G3 Bb3 D4   | pump G3 D3      | F5 . D5 . Bb4 . D5 . G5 . F5 . E5 . D5 .
+A3 C#4 E4   | pump A2 E3      | C#5 . E5 . A5 . . . . . . . - . . .
+D4 F4 A4    | walk D3 A3 F3   | A5 . A5 . . . G5 . F5 . . . D5 . . .
+F4 A4 C5    | walk F3 C4 A3   | C5 . D5 . F5 . . . G5 . . . F5 . . .
+G3 Bb3 D4   | walk G3 D4 Bb2  | G5 . G5 . . . F5 . D5 . . . Bb4 . . .
+C4 E4 G4    | walk C3 G3 E3   | A4 . Bb4 . C5 . D5 . E5 . . . - . . .
+F4 A4 C5    | walk F3 C4 A3   | A5 . A5 . . . Bb5 . A5 . . . F5 . . .
+Bb3 D4 F4   | walk Bb2 F3 D3  | G5 . . . F5 . . . D5 . C5 . D5 . F5 .
+A3 C#4 E4   | walk A2 E3 G3   | G5 . F5 . E5 . D5 . E5 . D5 . C#5 . B4 .
+A3 C#4 G4   | walk A2 A3 C#3  | A4 . . . - . A4 . C#5 . . . E5 . . .
+D4 F4 A4    | walk D3 A3 F3   | F5 . . . . . E5 . D5 . . . . . C5 .
+Bb3 D4 F4   | walk Bb2 F3 D3  | Bb4 . . . D5 . . . F5 . . . . . . .
+C4 E4 G4    | walk C3 G3 E3   | G5 . . . . . F5 . E5 . . . . . D5 .
+A3 C#4 E4   | walk A2 E3 C#3  | C#5 . . . E5 . . . A5 . . . . . . .
+D4 F4 A4    | pump D3 D4      | F5 . A5 . F5 . D5 . F5 . A5 . F5 . D5 .
+C4 E4 G4    | pump C3 C4      | E5 . G5 . E5 . C5 . E5 . G5 . E5 . C5 .
+Bb3 D4 F4   | pump Bb2 Bb3    | D5 . F5 . D5 . Bb4 . D5 . F5 . Bb5 . . .
+A3 C#4 G4   | pump A2 A3      | A5 . . G5 . . E5 . C#5 . E5 . A5 . . .
+D4 F4 A4    | pump D3 D4      | D6 . . A5 . . D6 . C6 . A5 . G5 . F5 .
+C4 E4 G4    | pump C3 C4      | E5 . G5 . C6 . . . Bb5 . A5 . G5 . . .
+Bb3 D4 F4   | pump Bb2 Bb3    | F5 . . D5 . . F5 . Bb5 . A5 . G5 . F5 .
+A3 C#4 E4   | pump A2 A3      | E5 . . C#5 . . E5 . A5 . . . G5 . E5 .
+D4 F4 A4    | pump D3 D4      | F5 . F5 G5 A5 . . . D5 . D5 E5 F5 . . .
+G3 Bb3 D4   | pump G3 D3      | G5 . G5 A5 Bb5 . . . C6 . Bb5 . G5 . E5 .
+D4 F4 A4    | pump D3 A3      | F5 . E5 . D5 . A4 . D5 . F5 . A5 . F5 .
+A3 C#4 E4   | pump A2 A3      | E5 . D5 . C#5 . A4 . D5 . . . - . . .

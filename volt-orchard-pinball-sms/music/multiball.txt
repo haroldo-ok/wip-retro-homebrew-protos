@@ -1,0 +1,18 @@
+# Two balls
+# speed = frames per step (lower is faster), arp = chord loudness (0 loud - 15 silent)
+# drums = 16 steps: k kick, s snare, h hi-hat, . nothing
+# Each line below is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+# Bass patterns: pump A B, walk A B C, train A B, or 16 steps of your own.
+speed 5
+arp 9
+loop yes
+drums k.h.s.h.k.h.s.h.
+
+A4 C5 E5    | pump A2 A3      | A5 . E5 . A5 . E5 . A5 G5 E5 . D5 . E5 .
+G4 B4 D5    | pump G3 D3      | G5 . D5 . G5 . D5 . G5 F5 D5 . C5 . D5 .
+F4 A4 C5    | pump F3 C3      | F5 . C5 . F5 . C5 . F5 E5 C5 . A4 . C5 .
+E4 G#4 B4   | pump E3 B2      | E5 . B4 . E5 . G#5 . B5 . . . G#5 . E5 .
+A4 C5 E5    | pump A2 A3      | C6 . A5 . E5 . A5 . C6 . B5 . A5 . G5 .
+G4 B4 D5    | pump G3 D3      | B5 . G5 . D5 . G5 . B5 . A5 . G5 . F5 .
+F4 A4 C5    | pump F3 C3      | A5 . F5 . C5 . F5 . A5 . G5 . F5 . E5 .
+E4 G#4 B4   | pump E3 B2      | G#5 . . . B5 . . . E5 . F#5 . G#5 . B5 .

@@ -1,0 +1,31 @@
+# Sky Harbor main theme: a breezy march over the clouds
+# Each line is one bar:   chord | bass pattern | 16 melody steps  (. = hold the note, - = silence)
+speed 7
+arp 10
+loop yes
+drums k..hs..hk.k.s.h.
+
+F4 A4 C5    | walk F3 C4 A3   | C5 . . . F5 . . G5 A5 . . . G5 . F5 .
+Bb3 D4 F4   | walk Bb2 F3 D3  | D5 . . . F5 . . D5 Bb4 . . . D5 . F5 .
+C4 E4 G4    | walk C3 G3 E3   | E5 . . . G5 . . E5 C5 . . . E5 . G5 .
+F4 A4 C5    | walk F3 C4 A3   | A5 . . . F5 . . . C5 . . . - . . .
+D4 F4 A4    | walk D3 A3 F3   | F5 . . . A5 . . F5 D5 . . . E5 . F5 .
+G4 Bb4 D5   | walk G3 D4 Bb3  | G5 . . . Bb5 . . G5 D5 . . . F5 . G5 .
+C4 E4 G4    | walk C3 G3 E3   | E5 . G5 . C6 . . Bb5 A5 . G5 . E5 . G5 .
+F4 A4 C5    | walk F3 C4 F3   | F5 . . . . . . . - . . . C5 . . .
+Bb3 D4 F4   | pump Bb2 F3     | Bb5 . . Bb5 . . A5 . F5 . . . D5 . . .
+F4 A4 C5    | pump F3 C3      | A5 . . A5 . . G5 . F5 . . . C5 . . .
+G4 Bb4 D5   | pump G3 D3      | G5 . A5 . Bb5 . G5 . D5 . G5 . Bb5 . . .
+C4 E4 G4    | pump C3 G3      | C6 . Bb5 . G5 . E5 . G5 . Bb5 . C6 . . .
+Bb3 D4 F4   | pump Bb2 F3     | D6 . . Bb5 . . F5 . Bb5 . A5 . G5 . F5 .
+A3 C4 E4    | pump A2 E3      | C6 . . A5 . . E5 . A5 . G5 . E5 . C5 .
+D4 F4 A4    | pump D3 A3      | D5 . F5 . A5 . F5 . G5 . A5 . Bb5 . . .
+C4 E4 Bb4   | pump C3 C4      | C6 . . . G5 . . . E5 . . . - . . .
+F4 A4 C5    | train F3 C3     | F5 . C5 . A4 . C5 . F5 . G5 . A5 . . .
+A3 C4 E4    | train A2 E3     | E5 . C5 . A4 . C5 . E5 . G5 . A5 . . .
+Bb3 D4 F4   | train Bb2 F3    | D5 . F5 . Bb5 . F5 . D5 . F5 . Bb5 . . .
+C4 E4 G4    | train C3 G3     | G5 . E5 . C5 . E5 . G5 . A5 . Bb5 . C6 .
+D4 F4 A4    | walk D3 A3 F3   | A5 . . . D6 . . A5 F5 . . . A5 . . .
+Bb3 D4 F4   | walk Bb2 F3 D3  | Bb5 . . . D6 . . Bb5 F5 . . . G5 . . .
+C4 E4 G4    | walk C3 G3 E3   | G5 . A5 . Bb5 . C6 . D6 . C6 . Bb5 . G5 .
+F4 A4 C5    | walk F3 C4 F3   | A5 . . . F5 . . . . . . . - . . .
