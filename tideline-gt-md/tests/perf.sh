@@ -1,0 +1,1 @@
+CORE=/opt/gpgxp/genesis_plus_gx_libretro.so sh tests/run.sh p 1700 "200-204:start,260-264:b,320-324:b,380-384:b,440-1700:b,ram@440,ram@1690" >/dev/null; python3 tests/ram.py missed,vbn shots/p_*.ram; python3 tests/prof.py ${1:-1000} | head -${2:-24}
