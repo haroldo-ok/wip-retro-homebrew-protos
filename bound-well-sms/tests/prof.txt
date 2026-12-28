@@ -1,0 +1,11 @@
+symbols build/game.noi
+run 90
+tap 1
+run 80
+print views_shown
+cgstart
+hold up+right+1
+run 240
+cgstop
+cgdump build/prof.txt
+print views_shown

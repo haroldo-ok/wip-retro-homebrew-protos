@@ -1,0 +1,32 @@
+symbols build/game.noi
+run 90
+expectvdp display 1
+expectcolors 6
+screenshot shots/title.ppm
+tap 1
+run 60
+expect state == 1 w1
+screenshot shots/p1.ppm
+hold up+1
+run 60
+screenshot shots/p2.ppm
+hold up+right+1
+run 50
+screenshot shots/p3.ppm
+print views_shown
+run 100
+print views_shown
+screenshot shots/p4.ppm
+hold right+1
+run 100
+print views_shown
+screenshot shots/p5.ppm
+hold up+1
+run 90
+screenshot shots/p6.ppm
+print frames w1
+print px
+print pz
+print py s16
+expectpace 0
+spmin

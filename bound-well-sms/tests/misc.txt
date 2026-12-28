@@ -1,0 +1,16 @@
+symbols build/game.noi
+psglog build/psg.txt
+run 90
+tap 1
+run 100
+pause
+run 5
+expect paused == 1 w1
+print py
+run 60
+print py
+pause
+run 5
+expect paused == 0 w1
+run 60
+psgstop
