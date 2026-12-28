@@ -1,0 +1,23 @@
+XGM2 bgm "music/title.vgm" "music/sector1.vgm" "music/sector2.vgm" "music/sector3.vgm" "music/sector4.vgm" "music/sector5.vgm" "music/sector6.vgm" "music/boss.vgm" "music/ending.vgm" "music/clear.vgm" "music/over.vgm"
+WAV sfx_fire "sfx/fire.wav" XGM2 13300 TRUE
+WAV sfx_fire2 "sfx/fire2.wav" XGM2 13300 TRUE
+WAV sfx_efire "sfx/efire.wav" XGM2 13300 TRUE
+WAV sfx_boom "sfx/boom.wav" XGM2 13300 TRUE
+WAV sfx_bigboom "sfx/bigboom.wav" XGM2 13300 TRUE
+WAV sfx_hit "sfx/hit.wav" XGM2 13300 TRUE
+WAV sfx_ping "sfx/ping.wav" XGM2 13300 TRUE
+WAV sfx_pickup "sfx/pickup.wav" XGM2 13300 TRUE
+WAV sfx_ricochet "sfx/ricochet.wav" XGM2 13300 TRUE
+WAV sfx_missile "sfx/missile.wav" XGM2 13300 TRUE
+WAV sfx_lock "sfx/lock.wav" XGM2 13300 TRUE
+WAV sfx_alarm "sfx/alarm.wav" XGM2 13300 TRUE
+WAV sfx_select "sfx/select.wav" XGM2 13300 TRUE
+WAV sfx_launch "sfx/launch.wav" XGM2 13300 TRUE
+WAV sfx_roar "sfx/roar.wav" XGM2 13300 TRUE
+WAV vo_ready "sfx/v_ready.wav" XGM2 13300 TRUE
+WAV vo_clear "sfx/v_clear.wav" XGM2 13300 TRUE
+WAV vo_warning "sfx/v_warning.wav" XGM2 13300 TRUE
+WAV vo_shield "sfx/v_shield.wav" XGM2 13300 TRUE
+WAV vo_over "sfx/v_over.wav" XGM2 13300 TRUE
+WAV vo_win "sfx/v_win.wav" XGM2 13300 TRUE
+WAV vo_missile "sfx/v_missile.wav" XGM2 13300 TRUE
