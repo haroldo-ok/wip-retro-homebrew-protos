@@ -1,0 +1,371 @@
+symbols game.noi
+run 100
+tap 1
+waituntil state == 0 200 w1
+run 5
+tap 1
+waituntil state == 2 500 w1
+poke frames_late 0
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+1
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold left+1
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold left+1
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold left+1+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+1
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+up
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+down
+run 45
+poke inv 250 w1
+hold right+1+down
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+poke inv 250 w1
+hold right+1
+run 45
+poke inv 250 w1
+hold left+1+up
+run 45
+print frames_late
+expect state == 2 w1
+expectpace 0

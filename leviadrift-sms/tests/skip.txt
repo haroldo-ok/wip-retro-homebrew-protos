@@ -1,0 +1,22 @@
+symbols game.noi
+run 20
+tap 1
+waituntil state == 0 200 w1
+run 5
+tap 1
+run 10
+poke level 5 w1
+waituntil state == 2 400 w1
+poke state 4 w1
+poke timer 2 w1
+waituntil state == 7 500 w1
+run 90
+tap 2
+waituntil scene == 12 200 w1
+run 90
+tap 1
+waituntil scene == 13 200 w1
+run 120
+tap 1
+waituntil state == 1 200 w1
+expect loop_no == 1 w1

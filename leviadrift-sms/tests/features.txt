@@ -1,0 +1,47 @@
+symbols game.noi
+run 60
+tap 1
+waituntil state == 0 200 w1
+echo == difficulty menu, both directions
+expect diff == 1 w1
+tap right
+run 4
+expect diff == 2 w1
+tap right
+run 4
+expect diff == 0 w1
+tap 1
+waituntil state == 2 500 w1
+expect lives == 5 w1
+echo == each capsule does its job
+poke inv 250 w1
+poke item+3 0 w1
+poke me+2 96 w1
+poke item+2 96 w1
+poke item 60 s16
+poke item+4 200 w1
+waituntil wide == 1 60 w1
+poke pulses 2 w1
+poke item+3 2 w1
+poke item+4 200 w1
+waituntil pulses == 3 60 w1
+poke item+3 3 w1
+poke item+4 200 w1
+waituntil lives == 6 60 w1
+echo == a shield soaks up one hit
+poke shield 1 w1
+poke inv 0 w1
+hold right
+waituntil shield == 0 4000 w1
+expect state == 2 w1
+expect lives == 6 w1
+hold none
+echo == high score is written to cartridge RAM and survives a reset
+poke score 5 w1
+poke lives 1 w1
+poke shield 0 w1
+poke inv 0 w1
+hold right
+waituntil state == 3 5000 w1
+waituntil state == 6 200 w1
+expect hiscore == 5 w1

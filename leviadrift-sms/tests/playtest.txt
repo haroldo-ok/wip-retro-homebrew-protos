@@ -1,0 +1,130 @@
+symbols game.noi
+echo == boot and title (controller only)
+run 60
+expectvdp display 1
+expect state == 7 w1
+expect scene == 1 w1
+echo == whole intro plays, then the title
+waituntil scene == 2 600 w1
+waituntil scene == 3 600 w1
+waituntil state == 0 700 w1
+run 60
+expect state == 0 w1
+expectcolors 8
+screenshot shots/t0_title.ppm
+tap 1
+run 60
+expect state == 1 w1
+screenshot shots/t1_intro.ppm
+waituntil state == 2 400 w1
+expect lives == 4 w1
+expect seals == 7 w1
+expect shield == 1 w1
+echo == flight, fire, reversal
+poke frames_late 0
+hold right
+run 140
+expect cam > 100
+poke inv 0 w1
+run 1
+screenshot shots/t2_play.ppm
+poke inv 250 w1
+hold right+1
+waituntil wave_live > 0 400 w1
+run 30
+poke inv 2 w1
+run 1
+screenshot shots/t3_wave.ppm
+poke inv 250 w1
+hold left
+run 100
+expect face == 1 w1
+hold none
+tap 2
+run 6
+expect pulses == 1 w1
+print frames_late
+echo == real hull collision costs a ship, then respawn
+poke inv 200 w1
+run 10
+poke me 256 s16
+hold right+down
+poke lives 3 w1
+waituntil state == 3 3000 w1
+expect lives == 2 w1
+run 6
+screenshot shots/t4_die.ppm
+hold none
+waituntil state == 2 200 w1
+expect me > 1000 s16
+echo == shoot seals until the gate opens, fly in, beast freed
+poke seals 1 w1
+poke me 204 s16
+poke cam16 140 s16
+poke me+2 128 w1
+
+hold right+1
+
+poke inv 250 w1
+waituntil gate_open == 1 1500 w1
+hold none
+poke inv 250 w1
+poke me 1440 s16
+poke cam16 1360 s16
+poke cam 1360
+poke me+2 104 w1
+run 30
+screenshot shots/t5_gate.ppm
+hold right
+waituntil state == 4 300 w1
+run 50
+screenshot shots/t6_fade.ppm
+waituntil state == 5 200 w1
+run 10
+screenshot shots/t7_tally.ppm
+hold none
+waituntil state == 1 400 w1
+expect level == 1 w1
+waituntil state == 2 400 w1
+expect seals == 8 w1
+echo == game over returns to the title
+poke lives 1 w1
+poke inv 0 w1
+poke me 100 s16
+hold right
+waituntil state == 6 4000 w1
+run 10
+screenshot shots/t8_over.ppm
+hold none
+waituntil state == 0 400 w1
+run 30
+expectvdp display 1
+echo == title left alone replays the intro; a button skips it
+waituntil state == 7 1700 w1
+run 100
+tap 1
+waituntil state == 0 120 w1
+echo == freeing beast six plays the ending, then loops harder
+run 30
+tap 1
+run 10
+poke level 5 w1
+waituntil state == 2 400 w1
+poke state 4 w1
+poke timer 2 w1
+waituntil state == 7 500 w1
+waituntil scene == 11 60 w1
+waituntil scene == 12 800 w1
+waituntil scene == 13 800 w1
+run 200
+expect state == 7 w1
+tap 1
+waituntil state == 1 200 w1
+expect level == 0 w1
+expect loop_no == 1 w1
+waituntil state == 2 400 w1
+run 60
+expectvdp display 1
+expectcolors 8
+expectpace 0
+spmin
