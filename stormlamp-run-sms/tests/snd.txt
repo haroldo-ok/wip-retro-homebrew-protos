@@ -1,0 +1,4 @@
+symbols gen/game.noi
+psglog shots/psg.log
+run 600
+psgstop

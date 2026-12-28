@@ -1,0 +1,5 @@
+symbols gen/game.noi
+waituntil pos == 29 400
+tap 1
+waituntil state == 1 60 w1
+shots /tmp/pv/a 395 4

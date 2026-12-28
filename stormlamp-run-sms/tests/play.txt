@@ -1,0 +1,156 @@
+symbols gen/game.noi
+run 60
+expectvdp display 1
+waituntil pos == 29 400
+expectcolors 8
+screenshot shots/t_title.ppm
+tap 1
+waituntil state == 1 60 w1
+run 60
+screenshot shots/t_story.ppm
+waituntil pos == 124 900
+screenshot shots/t_bram.ppm
+waituntil pos == 298 2500
+expect stage == 0 w1
+screenshot shots/n_s0.ppm
+waituntil pos == 378 900
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos == 482 900
+screenshot shots/n_s0_1.ppm
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos == 556 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos == 660 900
+screenshot shots/n_s0_3.ppm
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos == 734 900
+tap down
+run 6
+expect answered == 1 w1
+waituntil pos == 838 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 1500 w1
+expect misses == 0 w1
+run 120
+screenshot shots/t_clear.ppm
+waituntil pos == 1060 2500
+expect stage == 1 w1
+screenshot shots/n_s1.ppm
+waituntil pos == 1140 900
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos == 1244 900
+screenshot shots/n_s1_1.ppm
+tap down
+run 6
+expect answered == 1 w1
+waituntil pos == 1318 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos == 1422 900
+screenshot shots/n_s1_3.ppm
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos == 1496 900
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos == 1600 900
+tap right
+run 6
+expect answered == 1 w1
+waituntil state == 4 1500 w1
+expect misses == 0 w1
+run 120
+waituntil pos == 1822 2500
+expect stage == 2 w1
+screenshot shots/n_s2.ppm
+waituntil pos == 1902 900
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos == 2006 900
+screenshot shots/n_s2_1.ppm
+tap down
+run 6
+expect answered == 1 w1
+waituntil pos == 2080 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos == 2174 900
+screenshot shots/n_s2_3.ppm
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos == 2248 900
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos == 2342 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 1500 w1
+expect misses == 0 w1
+run 120
+waituntil pos == 2564 2500
+expect stage == 3 w1
+screenshot shots/n_s3.ppm
+waituntil pos == 2644 900
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos == 2748 900
+screenshot shots/n_s3_1.ppm
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos == 2822 900
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos == 2916 900
+screenshot shots/n_s3_3.ppm
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos == 2990 900
+tap down
+run 6
+expect answered == 1 w1
+waituntil pos == 3084 900
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 1500 w1
+expect misses == 0 w1
+run 120
+waituntil pos == 3513 2500
+screenshot shots/t_end.ppm
+waituntil won == 1 900 w1
+run 100
+tap 1
+run 40
+tap 1
+run 60
+screenshot shots/t_final.ppm
+print score
+print over w1
+tap 1
+waituntil state == 0 400 w1
+spmin
+expectpace 0

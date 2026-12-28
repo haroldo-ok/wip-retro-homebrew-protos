@@ -1,0 +1,391 @@
+symbols gen/game.noi
+run 90
+expectvdp display 1
+waituntil pos == 29 600
+expectcolors 6
+screenshot shots/t_title.ppm
+tap 1
+waituntil state == 1 60 w1
+run 80
+tap 1
+waituntil state == 2 100 w1
+expect mode == 0 w1
+waituntil stage == 0 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 372 4000
+screenshot shots/s0_0t.ppm
+waituntil pos >= 390 900
+screenshot shots/s0_0c.ppm
+waituntil pos >= 391 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 482 4000
+screenshot shots/s0_1t.ppm
+waituntil pos >= 492 900
+screenshot shots/s0_1c.ppm
+waituntil pos >= 493 4000
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos >= 559 4000
+screenshot shots/s0_2t.ppm
+waituntil pos >= 577 900
+screenshot shots/s0_2c.ppm
+waituntil pos >= 578 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 688 4000
+screenshot shots/s0_3t.ppm
+waituntil pos >= 698 900
+screenshot shots/s0_3c.ppm
+waituntil pos >= 699 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 764 4000
+screenshot shots/s0_4t.ppm
+waituntil pos >= 782 900
+screenshot shots/s0_4c.ppm
+waituntil pos >= 783 4000
+hold down
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 891 4000
+screenshot shots/s0_5t.ppm
+waituntil pos >= 909 900
+screenshot shots/s0_5c.ppm
+waituntil pos >= 910 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+screenshot shots/t_clear.ppm
+run 60
+tap 1
+waituntil state == 7 600 w1
+run 60
+screenshot shots/t_fork0.ppm
+tap right
+run 4
+expect route == 1 w1
+waituntil stage == 2 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 2042 4000
+screenshot shots/s2_0t.ppm
+waituntil pos >= 2060 900
+screenshot shots/s2_0c.ppm
+waituntil pos >= 2061 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 2747 4000
+screenshot shots/crash2_1.ppm
+waituntil pos <= 2136 1200
+waituntil pos >= 2142 4000
+screenshot shots/s2_1t.ppm
+waituntil pos >= 2160 900
+screenshot shots/s2_1c.ppm
+waituntil pos >= 2161 4000
+tap down
+run 9
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 2256 4000
+screenshot shots/s2_2t.ppm
+waituntil pos >= 2274 900
+screenshot shots/s2_2c.ppm
+waituntil pos >= 2275 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 2377 4000
+screenshot shots/s2_3t.ppm
+waituntil pos >= 2387 900
+screenshot shots/s2_3c.ppm
+waituntil pos >= 2388 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 2453 4000
+screenshot shots/s2_4t.ppm
+waituntil pos >= 2471 900
+screenshot shots/s2_4c.ppm
+waituntil pos >= 2472 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 2567 4000
+screenshot shots/s2_5t.ppm
+waituntil pos >= 2585 900
+screenshot shots/s2_5c.ppm
+waituntil pos >= 2586 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil state == 1 900 w1
+run 90
+screenshot shots/t_quiet.ppm
+tap 1
+waituntil state == 7 600 w1
+run 60
+screenshot shots/t_fork1.ppm
+tap right
+run 4
+expect route == 1 w1
+waituntil stage == 4 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 3690 4000
+screenshot shots/s4_0t.ppm
+waituntil pos >= 3708 900
+screenshot shots/s4_0c.ppm
+waituntil pos >= 3709 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 3800 4000
+screenshot shots/s4_1t.ppm
+waituntil pos >= 3818 900
+screenshot shots/s4_1c.ppm
+waituntil pos >= 3819 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 3899 4000
+screenshot shots/s4_2t.ppm
+waituntil pos >= 3917 900
+screenshot shots/s4_2c.ppm
+waituntil pos >= 3918 4000
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+run 6
+expect answered == 1 w1
+waituntil pos >= 4027 4000
+screenshot shots/s4_3t.ppm
+waituntil pos >= 4045 900
+screenshot shots/s4_3c.ppm
+waituntil pos >= 4046 4000
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos >= 4112 4000
+screenshot shots/s4_4t.ppm
+waituntil pos >= 4130 900
+screenshot shots/s4_4c.ppm
+waituntil pos >= 4131 4000
+tap left
+run 9
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 4242 4000
+screenshot shots/s4_5t.ppm
+waituntil pos >= 4260 900
+screenshot shots/s4_5c.ppm
+waituntil pos >= 4261 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil stage == 5 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 4531 4000
+screenshot shots/s5_0t.ppm
+waituntil pos >= 4549 900
+screenshot shots/s5_0c.ppm
+waituntil pos >= 4550 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 4641 4000
+screenshot shots/s5_1t.ppm
+waituntil pos >= 4659 900
+screenshot shots/s5_1c.ppm
+waituntil pos >= 4660 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 4732 4000
+screenshot shots/s5_2t.ppm
+waituntil pos >= 4750 900
+screenshot shots/s5_2c.ppm
+waituntil pos >= 4751 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 4832 4000
+screenshot shots/s5_3t.ppm
+waituntil pos >= 4850 900
+screenshot shots/s5_3c.ppm
+waituntil pos >= 4851 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 4916 4000
+screenshot shots/s5_4t.ppm
+waituntil pos >= 4934 900
+screenshot shots/s5_4c.ppm
+waituntil pos >= 4935 4000
+tap down
+run 9
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5050 4000
+screenshot shots/s5_5t.ppm
+waituntil pos >= 5060 900
+screenshot shots/s5_5c.ppm
+waituntil pos >= 5061 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil stage == 6 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 5359 4000
+screenshot shots/s6_0t.ppm
+waituntil pos >= 5377 900
+screenshot shots/s6_0c.ppm
+waituntil pos >= 5378 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5429 4000
+screenshot shots/s6_1t.ppm
+waituntil pos >= 5447 900
+screenshot shots/s6_1c.ppm
+waituntil pos >= 5448 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 5549 4000
+screenshot shots/s6_2t.ppm
+waituntil pos >= 5567 900
+screenshot shots/s6_2c.ppm
+waituntil pos >= 5568 4000
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+run 6
+expect answered == 1 w1
+waituntil pos >= 5677 4000
+screenshot shots/s6_3t.ppm
+waituntil pos >= 5695 900
+screenshot shots/s6_3c.ppm
+waituntil pos >= 5696 4000
+tap down
+run 9
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5821 4000
+screenshot shots/s6_4t.ppm
+waituntil pos >= 5839 900
+screenshot shots/s6_4c.ppm
+waituntil pos >= 5840 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 5912 4000
+screenshot shots/s6_5t.ppm
+waituntil pos >= 5930 900
+screenshot shots/s6_5c.ppm
+waituntil pos >= 5931 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil state == 6 400 w1
+print lens w1
+run 12
+waituntil pos >= 6691 1500
+screenshot shots/t_end1.ppm
+waituntil pos >= 6800 3000
+waituntil won == 1 300 w1
+run 60
+tap 1
+run 40
+tap 1
+run 60
+screenshot shots/t_final.ppm
+tap 1
+waituntil state == 8 600 w1
+run 20
+tap up
+run 20
+tap right
+run 20
+tap down
+run 20
+tap right
+run 20
+screenshot shots/t_sign.ppm
+tap 1
+run 30
+screenshot shots/t_table.ppm
+tap 1
+waituntil state == 0 900 w1
+print score
+print over w1
+spmin
+expectpace 0
+reset
+run 200
+waituntil state == 0 60 w1
+screenshot shots/t_saved.ppm

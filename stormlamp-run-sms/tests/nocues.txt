@@ -1,0 +1,265 @@
+symbols gen/game.noi
+run 90
+expectvdp display 1
+waituntil pos == 29 600
+expectcolors 6
+tap down
+run 8
+tap right
+run 8
+tap right
+run 8
+tap up
+run 8
+screenshot shots/t_title.ppm
+tap 1
+waituntil state == 1 60 w1
+run 80
+tap 1
+waituntil state == 2 100 w1
+expect mode == 2 w1
+waituntil stage == 0 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 390 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 492 4000
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos >= 577 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 698 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 782 4000
+hold down
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 909 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+screenshot shots/t_clear.ppm
+run 60
+tap 1
+waituntil state == 7 600 w1
+run 60
+screenshot shots/t_fork0.ppm
+tap right
+run 4
+expect route == 1 w1
+waituntil stage == 2 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 2060 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 2160 4000
+tap down
+run 9
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 2274 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 2387 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 2471 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 2585 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil state == 1 900 w1
+run 90
+screenshot shots/t_quiet.ppm
+tap 1
+waituntil state == 7 600 w1
+run 60
+screenshot shots/t_fork1.ppm
+tap left
+run 4
+expect route == 0 w1
+waituntil stage == 3 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 2889 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 2999 4000
+tap down
+run 9
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 3113 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 3217 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 3300 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 3404 4000
+tap left
+run 9
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil stage == 5 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 4549 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 4659 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 4750 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 4850 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 4934 4000
+tap down
+run 9
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5060 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil stage == 6 900 w1
+waituntil state == 2 300 w1
+run 12
+waituntil pos >= 5377 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5447 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 5567 4000
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+tap 2
+run 5
+run 6
+expect answered == 1 w1
+waituntil pos >= 5695 4000
+tap down
+run 9
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 5839 4000
+hold 1
+waituntil answered == 1 200
+hold none
+run 6
+expect answered == 1 w1
+waituntil pos >= 5930 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil state == 4 2000 w1
+run 60
+run 60
+tap 1
+waituntil state == 6 400 w1
+print lens w1
+run 12
+waituntil pos >= 6691 1500
+screenshot shots/t_end1.ppm
+waituntil pos >= 6800 3000
+waituntil won == 1 300 w1
+run 60
+tap 1
+run 40
+tap 1
+run 60
+screenshot shots/t_final.ppm
+tap 1
+waituntil state == 8 600 w1
+run 20
+tap up
+run 20
+tap right
+run 20
+tap down
+run 20
+tap right
+run 20
+screenshot shots/t_sign.ppm
+tap 1
+run 30
+screenshot shots/t_table.ppm
+tap 1
+waituntil state == 0 900 w1
+print score
+print over w1
+spmin
+expectpace 0
+reset
+run 200
+waituntil state == 0 60 w1
+screenshot shots/t_saved.ppm

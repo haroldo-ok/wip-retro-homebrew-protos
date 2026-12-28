@@ -1,0 +1,40 @@
+symbols gen/game.noi
+run 90
+expectvdp display 1
+waituntil pos == 29 600
+expectcolors 6
+screenshot shots/t_title.ppm
+tap 1
+waituntil state == 1 60 w1
+run 80
+tap 1
+waituntil state == 2 100 w1
+expect mode == 0 w1
+waituntil pos >= 391 4000
+tap left
+run 6
+expect answered == 1 w1
+waituntil pos >= 493 4000
+tap 1
+run 6
+expect answered == 1 w1
+waituntil pos >= 578 4000
+tap 2
+run 6
+expect answered == 1 w1
+waituntil pos >= 699 4000
+tap right
+run 6
+expect answered == 1 w1
+waituntil pos >= 783 3000
+print pos
+hold down
+run 20
+print step w1
+print answered w1
+hold none
+run 10
+print step w1
+print answered w1
+print mode w1
+expect answered == 2 w1

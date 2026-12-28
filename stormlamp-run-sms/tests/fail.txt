@@ -1,0 +1,56 @@
+symbols gen/game.noi
+run 90
+expectvdp display 1
+waituntil pos == 29 600
+expectcolors 6
+screenshot shots/t_title.ppm
+tap 1
+waituntil state == 1 60 w1
+run 80
+tap 1
+waituntil state == 2 100 w1
+expect mode == 0 w1
+waituntil pos >= 391 2500
+tap right
+run 6
+expect answered == 2 w1
+waituntil lives == 3 900 w1
+expect lens == 6 w1
+waituntil pos <= 366 300
+waituntil lives == 1 3000 w1
+waituntil state == 3 1500 w1
+run 100
+tap 1
+waituntil state == 2 60 w1
+expect lives == 3 w1
+expect conts == 2 w1
+run 60
+pause
+waituntil state == 5 30 w1
+run 30
+pause
+waituntil state == 2 30 w1
+waituntil state == 3 6000 w1
+waituntil state == 0 3000 w1
+run 40
+tap down
+run 8
+tap down
+run 8
+tap 1
+run 30
+screenshot shots/t_chapters.ppm
+tap 1
+waituntil state == 2 100 w1
+expect practice == 1 w1
+reset
+run 60
+waituntil demo == 1 3000 w1
+waituntil cur == 5 5000 w1
+expect misses == 0 w1
+tap 1
+waituntil state == 0 120 w1
+waituntil demo == 1 3000 w1
+waituntil cur == 5 5000 w1
+expect misses == 0 w1
+expect stage == 3 w1

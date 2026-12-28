@@ -1,0 +1,3 @@
+symbols gen/game.noi
+waituntil demo == 1 3000 w1
+shots /tmp/pv/b 720 4
