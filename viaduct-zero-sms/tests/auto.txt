@@ -1,0 +1,943 @@
+symbols auto.noi
+liverender 1
+echo whole game on the test driver: shields and rigs topped up, everything else real
+run 90
+tap 1
+waituntil game_state == 0 60 w1
+run 40
+tap 1
+waituntil game_state == 1 90 w1
+echo zone 1
+waituntil game_state == 2 900 w1
+expect stage == 0 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on == 1 2400 w1
+run 100
+poke shield 6 w1
+screenshot shots/b0a.ppm
+poke boss_hp 30 w1
+run 60
+expect boss_ph == 1 w1
+poke shield 6 w1
+run 130
+screenshot shots/b0b.ppm
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+poke boss_hp 4 w1
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on >= 2 2400 w1
+poke shield 6 w1
+waituntil game_state == 9 900 w1
+run 20
+screenshot shots/b0c.ppm
+echo zone 2
+waituntil game_state == 2 900 w1
+expect stage == 1 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on == 1 2400 w1
+run 100
+poke shield 6 w1
+screenshot shots/b1a.ppm
+poke boss_hp 30 w1
+run 60
+expect boss_ph == 1 w1
+poke shield 6 w1
+run 130
+screenshot shots/b1b.ppm
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+poke boss_hp 4 w1
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on >= 2 2400 w1
+poke shield 6 w1
+waituntil game_state == 9 900 w1
+run 20
+screenshot shots/b1c.ppm
+echo zone 3
+waituntil game_state == 2 900 w1
+expect stage == 2 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on == 1 2400 w1
+run 100
+poke shield 6 w1
+screenshot shots/b2a.ppm
+poke boss_hp 30 w1
+run 60
+expect boss_ph == 1 w1
+poke shield 6 w1
+run 130
+screenshot shots/b2b.ppm
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+poke boss_hp 4 w1
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on >= 2 2400 w1
+poke shield 6 w1
+waituntil game_state == 9 900 w1
+run 20
+screenshot shots/b2c.ppm
+echo zone 4
+waituntil game_state == 2 900 w1
+expect stage == 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+run 60
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on == 1 2400 w1
+run 100
+poke shield 6 w1
+screenshot shots/b3a.ppm
+poke boss_hp 30 w1
+run 60
+expect boss_ph == 1 w1
+poke shield 6 w1
+run 130
+screenshot shots/b3b.ppm
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+run 60
+poke shield 6 w1
+poke boss_hp 4 w1
+poke shield 6 w1
+poke lives 3 w1
+waituntil boss_on >= 2 2400 w1
+poke shield 6 w1
+waituntil game_state == 9 900 w1
+run 20
+screenshot shots/b3c.ppm
+run 60
+tap 1
+echo ending, record, lap two
+waituntil game_state == 4 400 w1
+run 90
+tap 1
+run 90
+tap 1
+run 90
+tap 1
+run 90
+tap 1
+run 90
+tap 1
+run 120
+tap 1
+waituntil game_state == 8 200 w1
+run 10
+tap 1
+run 4
+tap 1
+run 4
+tap 1
+run 20
+tap 1
+waituntil game_state == 2 600 w1
+expect stage == 0 w1
+expect loop_no == 1 w1
+run 600
+expect game_state == 2 w1
+screenshot shots/lap2.ppm
+print late_frames w2
+spmin
+expectpace 0

@@ -1,0 +1,149 @@
+symbols viaduct_zero.noi
+liverender 1
+echo intro, title, and the menu
+run 60
+expect game_state == 5 w1
+tap 1
+waituntil game_state == 0 60 w1
+run 40
+expectvdp display 1
+expectcolors 12
+screenshot shots/m_title.ppm
+echo options: change difficulty, switch the bomb glow off, play a tune
+tap right
+run 3
+tap 1
+waituntil game_state == 7 60 w1
+run 5
+tap 1
+run 4
+expect opt_diff == 2 w1
+tap down
+run 4
+tap 1
+run 4
+expect opt_flash == 0 w1
+tap down
+run 4
+tap right
+run 4
+tap 1
+run 60
+expect mus_bank == 6 w1
+screenshot shots/m_options.ppm
+tap 2
+waituntil game_state == 0 60 w1
+echo options and scores survive a reset
+reset
+run 30
+expect opt_diff == 2 w1
+expect opt_flash == 0 w1
+run 40
+tap 1
+waituntil game_state == 0 90 w1
+poke opt_diff 1 w1
+poke opt_flash 1 w1
+run 20
+echo scores screen
+tap right
+run 4
+tap right
+run 4
+tap 1
+waituntil game_state == 8 60 w1
+run 20
+screenshot shots/m_scores.ppm
+tap 1
+waituntil game_state == 0 60 w1
+run 20
+tap right
+run 4
+echo start
+tap 1
+waituntil game_state == 1 60 w1
+waituntil game_state == 2 300 w1
+expect lives == 3 w1
+poke wave_row 0xFFFF
+echo rails hold on both sides
+hold left
+run 100
+expect px >= 20 w1
+expect on_deck != 0 w1
+hold right
+run 100
+expect px <= 156 w1
+expect px >= 146 w1
+expect falls == 0 w1
+echo throttle: up races, down brakes
+hold up+left
+run 60
+hold up
+run 60
+expect spd > 500 w2
+hold down
+run 120
+expect spd < 330 w2
+hold none
+echo pause freezes the road
+pause
+run 5
+expect paused == 1 w1
+screenshot shots/m_pause.ppm
+pause
+run 5
+expect paused == 0 w1
+echo a fall costs shield first, not the rig (normal)
+poke shield 6 w1
+poke px 88 w1
+waituntil falls == 1 900 w1
+run 4
+expect shield == 3 w1
+expect lives == 3 w1
+run 80
+expect on_deck != 0 w1
+expect dead_t == 0 w1
+echo bomb: one slow swell
+poke bombs 3 w1
+tap 2
+run 14
+expect bombs == 2 w1
+screenshot shots/m_bomb.ppm
+echo out of rigs: continue, then give up, then a record with a name
+poke lives 1 w1
+poke shield 1 w1
+poke inv 0 w1
+poke opt_diff 2 w1
+poke digits+1 7 w1
+poke px 88 w1
+waituntil game_state == 6 3000 w1
+run 20
+screenshot shots/m_continue.ppm
+tap 1
+waituntil game_state == 2 400 w1
+expect conts == 2 w1
+expect lives == 3 w1
+poke conts 0 w1
+poke lives 1 w1
+poke digits+1 7 w1
+waituntil game_state == 3 9000 w1
+run 60
+tap 1
+waituntil game_state == 8 700 w1
+run 10
+tap up
+run 4
+tap 1
+run 4
+tap down
+run 4
+tap 1
+run 4
+tap 1
+run 10
+screenshot shots/m_record.ppm
+expect recs == 66 w1
+tap 1
+waituntil game_state == 0 200 w1
+expect hidig+1 == 7 w1
+spmin
+expectpace 0
