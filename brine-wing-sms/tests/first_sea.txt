@@ -1,0 +1,38 @@
+symbols out/game.noi
+run 60
+expectvdp display 1
+expect state == 1 w1
+screenshot shots/n0.ppm
+tap 1
+waituntil state == 7 80 w1
+run 50
+tap 2
+waituntil state == 4 80 w1
+run 20
+expect gen == 1 w1
+screenshot shots/n1.ppm
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+screenshot shots/n2.ppm
+tap 1
+waituntil state == 3 80 w1
+poke godmode 1 w1
+hold 1
+run 500
+screenshot shots/n3.ppm
+waituntil mon == 2 2500 w1
+run 60
+screenshot shots/n4.ppm
+waituntil speed == 2 2500 w1
+run 90
+screenshot shots/n5.ppm
+waituntil bossmode == 2 2500 w1
+run 200
+screenshot shots/n6.ppm
+print slowframes
+print fscroll
+expectpace 0
+spmin

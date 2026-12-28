@@ -1,0 +1,141 @@
+symbols out/game.noi
+echo whole boss rush: every boss is actually fought (invincible, scripted pad)
+run 60
+poke unlocked 1 w1
+tap 1
+waituntil state == 7 80 w1
+run 50
+tap 2
+waituntil state == 4 80 w1
+run 20
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+tap 1
+waituntil state == 3 80 w1
+poke hull 0 w1
+waituntil state == 5 200 w1
+run 30
+tap 2
+waituntil state == 1 80 w1
+run 30
+tap up
+run 8
+tap 1
+waituntil state == 4 80 w1
+expect rush == 1 w1
+run 20
+tap up
+run 8
+poke bow 1 w1
+poke bowlv 5 w1
+poke gen 5 w1
+poke podt 514 w2
+tap 1
+waituntil state == 3 80 w1
+poke godmode 1 w1
+hold 1
+waituntil stage == 0 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 1 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 2 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 3 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 4 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 5 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil stage == 6 400 w1
+waituntil bossmode == 2 400 w1
+hold 1+left
+run 24
+hold 1
+waituntil podhp == 0 3000 w1
+hold 1+right
+run 50
+hold 1
+waituntil podhp+1 == 0 3000 w1
+hold 1+left
+run 26
+hold 1
+waituntil bossmode == 3 6000 w1
+waituntil state == 6 500 w1
+print rushsec
+screenshot shots/m_rush.ppm
+expectpace 0

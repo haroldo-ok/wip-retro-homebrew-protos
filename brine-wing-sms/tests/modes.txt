@@ -1,0 +1,201 @@
+symbols out/game.noi
+echo battery save, continue, password, chart, boss rush, second dive - pad only except where poked
+run 60
+expect hasrun == 0 w1
+expect diff == 1 w1
+tap down
+run 8
+tap down
+run 8
+tap right
+run 8
+expect diff == 2 w1
+tap left
+run 8
+expect diff == 1 w1
+tap up
+run 8
+tap up
+run 8
+tap 1
+waituntil state == 7 80 w1
+run 50
+tap 2
+waituntil state == 4 80 w1
+run 20
+expect hasrun == 1 w1
+expect pearls == 180
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap 1
+run 8
+run 10
+expect dslot == 9 w1
+screenshot shots/m_sys.ppm
+poke pearls 900
+tap 1
+run 8
+expect gen == 2 w1
+tap down
+run 8
+tap 1
+run 8
+expect shieldmax == 4 w1
+tap 2
+run 10
+screenshot shots/m_dock.ppm
+tap down
+run 8
+tap down
+run 8
+tap down
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+screenshot shots/m_brief.ppm
+tap 1
+run 8
+waituntil state == 3 80 w1
+echo clear sea 1 by poke, chart offers seas 2 and 3
+run 30
+poke bossmode 4 w1
+waituntil state == 9 120 w1
+run 20
+screenshot shots/m_chart1.ppm
+tap down
+run 8
+tap 1
+run 8
+waituntil state == 4 80 w1
+expect stage == 2 w1
+expect visited == 1 w1
+run 20
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+tap 1
+run 8
+waituntil state == 3 80 w1
+run 30
+poke bossmode 4 w1
+waituntil state == 9 120 w1
+run 20
+screenshot shots/m_chart2.ppm
+tap up
+run 8
+tap 1
+run 8
+waituntil state == 4 80 w1
+expect stage == 4 w1
+expect visited == 7 w1
+echo pearls now, then lose everything and resume from the save
+run 20
+poke secrets 3 w1
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+tap 1
+run 8
+waituntil state == 3 80 w1
+poke hull 0 w1
+waituntil state == 5 200 w1
+run 30
+screenshot shots/m_over.ppm
+tap 2
+waituntil state == 1 80 w1
+run 30
+expect hasrun == 1 w1
+screenshot shots/m_title.ppm
+poke secrets 0 w1
+poke gen 1 w1
+poke stage 0 w1
+tap 1
+waituntil state == 4 80 w1
+expect stage == 4 w1
+expect visited == 7 w1
+expect gen == 2 w1
+expect shieldmax == 4 w1
+expect secrets == 3 w1
+run 20
+tap 1
+run 8
+run 10
+screenshot shots/m_bow.ppm
+tap 2
+run 8
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+tap 1
+run 8
+waituntil state == 3 80 w1
+echo last sea, ending, then dive again harder
+poke stage 6 w1
+poke bossmode 4 w1
+waituntil state == 7 80 w1
+run 50
+tap 2
+waituntil state == 8 80 w1
+run 80
+tap 2
+waituntil state == 6 80 w1
+expect unlocked == 1 w1
+expect loop == 1 w1
+run 20
+screenshot shots/m_end.ppm
+tap 1
+waituntil state == 4 80 w1
+expect stage == 0 w1
+expect visited == 0 w1
+run 20
+tap up
+run 8
+tap 1
+waituntil state == 2 60 w1
+run 40
+tap 1
+run 8
+waituntil state == 3 80 w1
+poke hull 0 w1
+waituntil state == 5 200 w1
+run 30
+tap 2
+waituntil state == 1 80 w1
+run 30
+echo boss rush is the last title entry
+tap up
+run 8
+screenshot shots/m_title2.ppm
+tap 1
+waituntil state == 4 80 w1
+expect rush == 1 w1
+expect pearls == 1600
+run 20
+tap up
+run 8
+tap 1
+waituntil state == 3 80 w1
+waituntil bossmode == 1 200 w1
+poke bossmode 4 w1
+waituntil stage == 1 30 w1
+waituntil bossmode == 1 300 w1
+poke stage 6 w1
+poke bossmode 4 w1
+waituntil state == 6 200 w1
+run 20
+screenshot shots/m_rush.ppm
+expectpace 0
+spmin
