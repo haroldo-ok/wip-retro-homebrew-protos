@@ -1,0 +1,116 @@
+symbols gen/game.noi
+run 60
+expectvdp display 1
+expect pal == 0 w1
+expect phase == 94 w1
+tap 1
+waituntil phase == 99 60 w1
+run 40
+tap 1
+waituntil phase == 95 200 w1
+run 30
+tap up
+run 10
+expect dif == 0 w1
+tap down
+run 10
+tap down
+run 10
+expect dif == 2 w1
+tap up
+run 10
+tap 1
+waituntil phase == 97 100 w1
+run 40
+tap 1
+waituntil phase == 0 200 w1
+expect lives == 3 w1
+hold right
+run 60
+expect px > 200 s16
+hold up
+run 70
+expect py < 60 s16
+hold none
+pause
+run 30
+pause
+run 30
+echo unattended craft must take damage and die
+waituntil lives == 2 9000 w1
+waituntil phase == 7 30000 w1
+run 90
+screenshot shots/h0.ppm
+echo continue
+tap 1
+waituntil phase == 97 200 w1
+run 40
+tap 1
+waituntil phase == 0 200 w1
+expect lives == 3 w1
+poke god 1 w1
+hold 1
+waituntil phase == 2 9000 w1
+print score
+echo throttle by double tap
+expect gear == 1 w1
+run 40
+tap up
+run 6
+tap up
+run 20
+expect gear == 2 w1
+expect minf == 5 w1
+run 40
+tap down
+run 50
+expect gear == 2 w1
+run 40
+tap down
+run 6
+tap down
+run 40
+tap down
+run 6
+tap down
+run 20
+expect gear == 0 w1
+expect minf == 12 w1
+hold none
+echo force game over, no continues left, high score entry
+poke god 0 w1
+poke cont 0 w1
+poke lives 0 w1
+poke score 3000
+waituntil phase == 7 30000 w1
+run 120
+tap 1
+waituntil phase == 96 300 w1
+run 20
+tap up
+run 10
+tap 1
+run 10
+tap down
+run 10
+tap 1
+run 10
+tap 1
+run 60
+screenshot shots/h1.ppm
+waituntil phase == 99 400 w1
+expect hi+0 == 66 w1
+expect hi+1 == 90 w1
+expect hi+2 == 65 w1
+echo saved scores survive a reset
+reset
+run 90
+tap 1
+run 60
+expect hi+0 == 66 w1
+expect hi+3 >= 3000 w2
+tap 1
+run 60
+screenshot shots/h2.ppm
+expectpace 0
+spmin

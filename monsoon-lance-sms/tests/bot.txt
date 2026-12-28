@@ -1,0 +1,152 @@
+symbols gen/game.noi
+waituntil level == 0 60000 w1
+waituntil phase == 0 3000 w1
+echo mission 1
+print nhit
+print lives w1
+waituntil phase == 1 12000 w1
+echo after overhead
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 3 12000 w1
+echo after chase
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 5 12000 w1
+echo after overhead2
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 6 12000 w1
+echo after boss
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil level == 1 60000 w1
+waituntil phase == 0 3000 w1
+echo mission 2
+print nhit
+print lives w1
+waituntil phase == 1 12000 w1
+echo after overhead
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 3 12000 w1
+echo after chase
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 5 12000 w1
+echo after overhead2
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 6 12000 w1
+echo after boss
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil level == 2 60000 w1
+waituntil phase == 0 3000 w1
+echo mission 3
+print nhit
+print lives w1
+waituntil phase == 1 12000 w1
+echo after overhead
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 3 12000 w1
+echo after chase
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 5 12000 w1
+echo after overhead2
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 6 12000 w1
+echo after boss
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil level == 3 60000 w1
+waituntil phase == 0 3000 w1
+echo mission 4
+print nhit
+print lives w1
+waituntil phase == 1 12000 w1
+echo after overhead
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 3 12000 w1
+echo after chase
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 5 12000 w1
+echo after overhead2
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 6 12000 w1
+echo after boss
+print nhit
+print lives w1
+print gun w1
+print shield w1
+print shown
+print score
+waituntil phase == 98 3000 w1
+print score
+expectpace 0
