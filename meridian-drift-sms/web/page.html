@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Meridian Drift</title>
+<meta name="claude:search" content="Meridian Drift, a playable original space trading and combat game written for the 8-bit Sega Master System, running in a built-in emulator. Fly, trade, fight and dock with touch buttons or a keyboard. Dark retro console look with filled polygon ships and pixel planets. In the genre of 1980s wireframe space traders.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0b0713;--ink:#f3eefc;--dim:#b9aed0;--line:#5500aa;--hot:#ff5500;--gold:#ffff55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:600 15px/1.1 inherit;font-family:inherit;color:var(--ink);background:#24143f;border:2px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid var(--gold)}button.on{background:var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;800&display=swap"></head><body>
+<style>main{max-width:760px;margin:auto;padding:12px}
+#scr{position:relative;background:#000;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated}
+#go{position:absolute;inset:0;width:100%;border:0;border-radius:0;background:#0b0713a0;font-size:24px;font-weight:800}</style>
+<main><div id="scr"><canvas id="c" width="256" height="192" aria-label="Game screen"></canvas><button id="go">Tap to start</button></div>
+<style>#pad{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:center}
+#dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:210px}#dp button{aspect-ratio:1;font-size:22px}
+#ab{display:flex;gap:12px;justify-content:flex-end}#ab button{width:78px;height:78px;border-radius:50%;font-size:26px;border-color:var(--hot);background:#4a1500}#ab button.on{background:var(--hot)}
+#qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}</style>
+<div id="pad"><div id="dp"><i></i><button data-k="1" aria-label="Up">▲</button><i></i><button data-k="4" aria-label="Left">◀</button><i></i><button data-k="8" aria-label="Right">▶</button><i></i><button data-k="2" aria-label="Down">▼</button><i></i></div>
+<div id="ab"><button data-k="32" aria-label="Button 2">2</button><button data-k="16" aria-label="Button 1">1</button></div></div>
+<div id="qk"><button data-k="33">Faster</button><button data-k="34">Slower</button><button id="ps">Pause</button><button data-k="36">Missile</button><button data-k="40">Jump</button><button data-k="48">Autopilot</button></div>
+<style>section{border-top:2px solid var(--line);margin-top:20px;padding-top:4px}h1{font-size:32px;line-height:1.05;margin:16px 0 8px}h2{font-size:19px;margin:16px 0 4px}p{margin:6px 0;color:var(--dim);max-width:66ch}b{color:var(--ink)}</style>
+<section><h1>Meridian Drift</h1>
+<p>An original space trading and combat game for the Sega Master System. The cartridge runs here in a small emulator.</p>
+<h2>First trip</h2>
+<p>In <b>Market</b>, buy something cheap. In <b>Star chart</b>, move to a bright star and press 1 to set a course. <b>Launch</b>, then press <b>Jump</b>.</p>
+<p>On arrival, put the planet in your sights and hold <b>Faster</b> until the cruise drive starts. The station appears near the planet. Aim at the dark slot on its front face and fly in to dock. Sell, refuel, repeat.</p>
+<h2>Flying</h2>
+<p>Left and right roll your ship, up and down pitch it. Button 1 fires. The small box at the lower right points to the station or planet: green is ahead, orange is behind you. Orange dots on the scope are hostile.</p>
+<p>Keyboard: arrows, Z for button 1, X for button 2, Enter for pause, and W, S, M, J, P for faster, slower, missile, jump and autopilot.</p>
+<p>The game saves whenever you dock, and this browser remembers it.</p></section></main>
+<script>{
+const WASM="@WASM@",ROM="@ROM@",$=i=>document.getElementById(i),dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const cx=$('c').getContext('2d'),img=cx.createImageData(256,192);let E,ac,nx=0,run=false,held=new Map(),keys=0,last=0,acc=0,fc=0,sv='';
+const upd=()=>{let v=0;held.forEach(k=>v|=k);E&&E.pad(0xFF&~(v|keys))};
+const save=()=>{try{const b=new Uint8Array(E.memory.buffer,E.sram_ptr(),64),s=[...b].join();if(s!==sv){sv=s;localStorage.setItem('drift-save',s)}}catch(e){}};
+const show=()=>{img.data.set(new Uint8Array(E.memory.buffer,E.fb_ptr(),196608));cx.putImageData(img,0,0)};
+const step=()=>{const n=E.frame();if(ac&&ac.state==='running'&&n){const b=ac.createBuffer(1,n,ac.sampleRate);b.getChannelData(0).set(new Float32Array(E.memory.buffer,E.snd_ptr(),n));const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);const t=ac.currentTime;if(nx<t+.01||nx>t+.25)nx=t+.06;s.start(nx);nx+=n/ac.sampleRate}if(++fc%120===0)save()};
+const loop=t=>{if(!run)return;acc=Math.min(acc+t-last,70);last=t;let d=false;while(acc>=16.68){acc-=16.68;step();d=true}if(d)show();requestAnimationFrame(loop)};
+const start=()=>{if(!E||run)return;const A=window.AudioContext||window.webkitAudioContext;try{if(!ac){ac=new A();E.reset(rom.length,ac.sampleRate)}ac.resume()}catch(e){}$('go').hidden=true;run=true;last=performance.now();requestAnimationFrame(loop)};
+const stop=()=>{if(run){run=false;held.clear();keys=0;upd();save();$('go').hidden=false;$('go').textContent='Tap to continue'}};
+const rom=dec(ROM);
+WebAssembly.instantiate(dec(WASM)).then(r=>{E=r.instance.exports;new Uint8Array(E.memory.buffer,E.rom_ptr(),rom.length).set(rom);try{const s=localStorage.getItem('drift-save');if(s){sv=s;new Uint8Array(E.memory.buffer,E.sram_ptr(),64).set(s.split(',').map(Number))}}catch(e){}E.reset(rom.length,44100);E.pad(255);for(let i=0;i<150;i++)E.frame();show()}).catch(()=>{$('go').textContent='This browser could not start the emulator'});
+$('go').onclick=start;
+document.querySelectorAll('[data-k]').forEach(b=>{const k=+b.dataset.k,off=e=>{held.delete(b);b.classList.remove('on');upd()};b.addEventListener('pointerdown',e=>{e.preventDefault();start();held.set(b,k);b.classList.add('on');upd()});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+$('ps').onclick=()=>{if(run)E.nmi();else start()};
+const M={ArrowUp:1,ArrowDown:2,ArrowLeft:4,ArrowRight:8,z:16,x:32,w:33,s:34,m:36,j:40,p:48},dn=new Set(),kk=()=>{keys=0;dn.forEach(k=>keys|=M[k]);upd()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.target.closest?.('button')&&e.key==='Enter')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='Enter'){if(!e.repeat){run?E.nmi():start()}}else if(M[k]){e.preventDefault();start();dn.add(k);kk()}});
+addEventListener('keyup',e=>{dn.delete(e.key.length===1?e.key.toLowerCase():e.key);kk()});
+addEventListener('blur',()=>{dn.clear();stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+}</script></body></html>
