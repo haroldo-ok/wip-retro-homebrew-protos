@@ -1,0 +1,2936 @@
+symbols game.noi
+run 200
+expectvdp display 1
+screenshot shots/p_title.ppm
+tap 1
+run 60
+screenshot shots/p_story.ppm
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 8 w1
+screenshot shots/p_card8.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 36 200
+hold right
+waituntil sframe >= 64 200
+hold right+down+2
+waituntil sframe >= 68 200
+hold none
+waituntil sframe >= 76 200
+hold right+2
+waituntil sframe >= 92 200
+hold right
+waituntil sframe >= 116 200
+hold right+down+2
+waituntil sframe >= 120 200
+hold none
+waituntil sframe >= 136 200
+hold right+2
+waituntil sframe >= 152 200
+hold right
+waituntil sframe >= 168 200
+hold right+down+2
+waituntil sframe >= 172 200
+hold none
+waituntil sframe >= 176 200
+hold right+2
+waituntil sframe >= 188 200
+hold right
+waituntil sframe >= 220 200
+hold down+2
+waituntil sframe >= 224 200
+hold none
+waituntil sframe >= 240 200
+hold right+2
+waituntil sframe >= 248 200
+hold right
+waituntil sframe >= 272 200
+hold right+down+2
+waituntil sframe >= 276 200
+hold none
+waituntil sframe >= 292 200
+hold right+2
+waituntil sframe >= 296 200
+hold right
+waituntil sframe >= 316 200
+hold right+down+2
+waituntil sframe >= 320 200
+hold none
+waituntil sframe >= 336 200
+hold right+2
+waituntil sframe >= 344 200
+hold right
+screenshot shots/s8_a.ppm
+waituntil sframe >= 368 200
+hold right+down+2
+waituntil sframe >= 372 200
+hold none
+waituntil sframe >= 424 200
+hold right
+waituntil sframe >= 428 200
+hold right+down+2
+waituntil sframe >= 432 200
+hold none
+waituntil sframe >= 448 200
+hold right+2
+waituntil sframe >= 464 200
+hold right
+waituntil sframe >= 484 200
+hold right+2
+waituntil sframe >= 496 200
+hold right
+waituntil sframe >= 504 200
+hold right+2
+waituntil sframe >= 520 200
+hold right
+waituntil sframe >= 528 200
+hold down+2
+waituntil sframe >= 532 200
+hold none
+waituntil sframe >= 544 200
+hold right+2
+waituntil sframe >= 560 200
+hold right
+waituntil sframe >= 604 200
+hold down+2
+waituntil sframe >= 608 200
+hold none
+waituntil sframe >= 616 200
+hold right+2
+screenshot shots/s8_b.ppm
+waituntil sframe >= 620 200
+hold right
+waituntil sframe >= 640 200
+hold right+down+2
+waituntil sframe >= 644 200
+hold none
+waituntil sframe >= 648 200
+hold right+2
+waituntil sframe >= 652 200
+hold right
+waituntil sframe >= 664 200
+hold right+down+2
+waituntil sframe >= 668 200
+hold none
+waituntil sframe >= 672 200
+hold right+2
+waituntil sframe >= 684 200
+hold right
+waituntil sframe >= 712 200
+hold down+2
+waituntil sframe >= 716 200
+hold none
+waituntil sframe >= 732 200
+hold right+2
+waituntil sframe >= 748 200
+hold right
+waituntil sframe >= 772 200
+hold right+down+2
+waituntil sframe >= 776 200
+hold none
+waituntil sframe >= 792 200
+hold right+2
+waituntil sframe >= 800 200
+hold right
+waituntil sframe >= 824 200
+hold right+down+2
+waituntil sframe >= 828 200
+hold none
+waituntil sframe >= 844 200
+hold right+2
+waituntil sframe >= 860 200
+hold right
+waituntil sframe >= 884 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b8.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 8
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map0.ppm
+poke sel 0 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 0 w1
+screenshot shots/p_card0.ppm
+tap 1
+run 3
+hold none
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 28 200
+hold right
+waituntil sframe >= 48 200
+hold down+2
+waituntil sframe >= 52 200
+hold none
+waituntil sframe >= 68 200
+hold right+2
+waituntil sframe >= 76 200
+hold right
+waituntil sframe >= 100 200
+hold right+down+2
+waituntil sframe >= 104 200
+hold none
+waituntil sframe >= 120 200
+hold right+2
+waituntil sframe >= 132 200
+hold right
+waituntil sframe >= 148 200
+hold down+2
+waituntil sframe >= 152 200
+hold none
+waituntil sframe >= 156 200
+hold right+2
+waituntil sframe >= 172 200
+hold right
+waituntil sframe >= 192 200
+hold down+2
+waituntil sframe >= 196 200
+hold none
+waituntil sframe >= 204 200
+hold right+2
+waituntil sframe >= 216 200
+hold right
+waituntil sframe >= 252 200
+hold down+2
+waituntil sframe >= 256 200
+hold none
+waituntil sframe >= 264 200
+hold right+2
+waituntil sframe >= 276 200
+hold right
+waituntil sframe >= 296 200
+hold right+down+2
+waituntil sframe >= 300 200
+hold none
+waituntil sframe >= 348 200
+hold down+2
+waituntil sframe >= 352 200
+hold none
+waituntil sframe >= 372 200
+hold down+2
+waituntil sframe >= 376 200
+hold none
+waituntil sframe >= 392 200
+hold right+2
+waituntil sframe >= 408 200
+hold right
+waituntil sframe >= 432 200
+hold down+2
+waituntil sframe >= 436 200
+hold none
+waituntil sframe >= 452 200
+hold right+2
+screenshot shots/s0_a.ppm
+waituntil sframe >= 468 200
+hold right
+waituntil sframe >= 476 200
+hold right+2
+waituntil sframe >= 484 200
+hold right
+waituntil sframe >= 496 200
+hold right+2
+waituntil sframe >= 508 200
+hold right
+waituntil sframe >= 520 200
+hold down+2
+waituntil sframe >= 524 200
+hold none
+waituntil sframe >= 540 200
+hold right
+waituntil sframe >= 576 200
+hold down+2
+waituntil sframe >= 580 200
+hold none
+waituntil sframe >= 588 200
+hold right+2
+waituntil sframe >= 596 200
+hold right
+waituntil sframe >= 620 200
+hold down+2
+waituntil sframe >= 624 200
+hold none
+waituntil sframe >= 636 200
+hold right+2
+waituntil sframe >= 652 200
+hold right
+waituntil sframe >= 676 200
+hold right+2
+waituntil sframe >= 692 200
+hold right
+waituntil sframe >= 696 200
+hold down+2
+waituntil sframe >= 700 200
+hold none
+waituntil sframe >= 720 200
+hold right
+waituntil sframe >= 740 200
+hold down+2
+waituntil sframe >= 744 200
+hold none
+waituntil sframe >= 780 200
+hold right+down+2
+waituntil sframe >= 784 200
+hold none
+screenshot shots/s0_b.ppm
+waituntil sframe >= 800 200
+hold right
+waituntil sframe >= 804 200
+hold right+down+2
+waituntil sframe >= 808 200
+hold none
+waituntil sframe >= 812 200
+hold right+2
+waituntil sframe >= 816 200
+hold right
+waituntil sframe >= 836 200
+hold down+2
+waituntil sframe >= 840 200
+hold none
+waituntil sframe >= 844 200
+hold right+2
+waituntil sframe >= 848 200
+hold right
+waituntil sframe >= 872 200
+hold down+2
+waituntil sframe >= 876 200
+hold none
+waituntil sframe >= 888 200
+hold right+2
+waituntil sframe >= 900 200
+hold right
+waituntil sframe >= 916 200
+hold right+down+2
+waituntil sframe >= 920 200
+hold none
+waituntil sframe >= 924 200
+hold right+2
+waituntil sframe >= 936 200
+hold right
+waituntil sframe >= 968 200
+hold right+down+2
+waituntil sframe >= 972 200
+hold none
+waituntil sframe >= 988 200
+hold right+2
+waituntil sframe >= 1004 200
+hold right
+waituntil sframe >= 1028 200
+hold down+2
+waituntil sframe >= 1032 200
+hold none
+waituntil sframe >= 1048 200
+hold right+2
+waituntil sframe >= 1056 200
+hold right
+waituntil sframe >= 1080 200
+hold right+down+2
+waituntil sframe >= 1084 200
+hold none
+waituntil sframe >= 1100 200
+hold right+2
+waituntil sframe >= 1112 200
+hold right
+waituntil sframe >= 1136 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b0.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 0
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get0.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map1.ppm
+poke sel 1 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 1 w1
+screenshot shots/p_card1.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 28 200
+hold right
+waituntil sframe >= 48 200
+hold down+2
+waituntil sframe >= 52 200
+hold none
+waituntil sframe >= 68 200
+hold right+2
+waituntil sframe >= 84 200
+hold right
+waituntil sframe >= 108 200
+hold down+2
+waituntil sframe >= 112 200
+hold none
+waituntil sframe >= 128 200
+hold right+2
+waituntil sframe >= 132 200
+hold right
+waituntil sframe >= 140 200
+hold right+2
+waituntil sframe >= 152 200
+hold right
+waituntil sframe >= 160 200
+hold right+2
+waituntil sframe >= 172 200
+hold right
+waituntil sframe >= 180 200
+hold right+2
+waituntil sframe >= 196 200
+hold right
+waituntil sframe >= 208 200
+hold down+2
+waituntil sframe >= 212 200
+hold none
+waituntil sframe >= 224 200
+hold right+2
+waituntil sframe >= 232 200
+hold right
+waituntil sframe >= 264 200
+hold right+2
+waituntil sframe >= 276 200
+hold right
+waituntil sframe >= 296 200
+hold none
+waituntil sframe >= 300 200
+hold right+2
+waituntil sframe >= 308 200
+hold right
+waituntil sframe >= 316 200
+hold left+2
+waituntil sframe >= 328 200
+hold left
+waituntil sframe >= 332 200
+hold right+2
+waituntil sframe >= 340 200
+hold right
+waituntil sframe >= 356 200
+hold down+2
+waituntil sframe >= 360 200
+hold none
+waituntil sframe >= 364 200
+hold right+2
+waituntil sframe >= 372 200
+hold right
+waituntil sframe >= 384 200
+hold right+2
+waituntil sframe >= 396 200
+hold left+2
+waituntil sframe >= 400 200
+hold none
+waituntil sframe >= 404 200
+hold left
+waituntil sframe >= 408 200
+hold right+2
+waituntil sframe >= 412 200
+hold right
+waituntil sframe >= 428 200
+hold right+down+2
+waituntil sframe >= 432 200
+hold none
+screenshot shots/s1_a.ppm
+waituntil sframe >= 448 200
+hold right+2
+waituntil sframe >= 452 200
+hold right
+waituntil sframe >= 472 200
+hold down+2
+waituntil sframe >= 476 200
+hold none
+waituntil sframe >= 492 200
+hold right+2
+waituntil sframe >= 508 200
+hold right
+waituntil sframe >= 532 200
+hold right+down+2
+waituntil sframe >= 536 200
+hold none
+waituntil sframe >= 552 200
+hold right+2
+waituntil sframe >= 560 200
+hold right
+waituntil sframe >= 584 200
+hold right+down+2
+waituntil sframe >= 588 200
+hold none
+waituntil sframe >= 604 200
+hold right+2
+waituntil sframe >= 620 200
+hold right
+waituntil sframe >= 644 200
+hold right+down+2
+waituntil sframe >= 648 200
+hold none
+waituntil sframe >= 664 200
+hold right+2
+waituntil sframe >= 668 200
+hold right
+waituntil sframe >= 688 200
+hold down+2
+waituntil sframe >= 692 200
+hold none
+waituntil sframe >= 696 200
+hold right+2
+waituntil sframe >= 712 200
+hold right
+waituntil sframe >= 736 200
+hold right+down+2
+waituntil sframe >= 740 200
+hold none
+waituntil sframe >= 752 200
+hold right+2
+waituntil sframe >= 768 200
+hold right
+waituntil sframe >= 772 200
+hold down+2
+waituntil sframe >= 776 200
+hold none
+screenshot shots/s1_b.ppm
+waituntil sframe >= 780 200
+hold right+2
+waituntil sframe >= 788 200
+hold none
+waituntil sframe >= 792 200
+hold right
+waituntil sframe >= 796 200
+hold none
+waituntil sframe >= 800 200
+hold right+2
+waituntil sframe >= 804 200
+hold none
+waituntil sframe >= 808 200
+hold right+2
+waituntil sframe >= 824 200
+hold right
+waituntil sframe >= 836 200
+hold down+2
+waituntil sframe >= 840 200
+hold none
+waituntil sframe >= 856 200
+hold right+2
+waituntil sframe >= 872 200
+hold right
+waituntil sframe >= 896 200
+hold down+2
+waituntil sframe >= 900 200
+hold none
+waituntil sframe >= 904 200
+hold right+2
+waituntil sframe >= 916 200
+hold right
+waituntil sframe >= 964 200
+hold down+2
+waituntil sframe >= 968 200
+hold none
+waituntil sframe >= 972 200
+hold right+2
+waituntil sframe >= 984 200
+hold right
+waituntil sframe >= 1016 200
+hold down+2
+waituntil sframe >= 1020 200
+hold none
+waituntil sframe >= 1036 200
+hold right+2
+waituntil sframe >= 1040 200
+hold right
+waituntil sframe >= 1060 200
+hold down+2
+waituntil sframe >= 1064 200
+hold none
+waituntil sframe >= 1080 200
+hold right+2
+waituntil sframe >= 1092 200
+hold right
+waituntil sframe >= 1112 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b1.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 1
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get1.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map2.ppm
+poke sel 2 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 2 w1
+screenshot shots/p_card2.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 28 200
+hold down+2
+waituntil sframe >= 32 200
+hold none
+waituntil sframe >= 52 200
+hold down+2
+waituntil sframe >= 56 200
+hold none
+waituntil sframe >= 72 200
+hold right+2
+waituntil sframe >= 88 200
+hold right
+waituntil sframe >= 112 200
+hold right+down+2
+waituntil sframe >= 116 200
+hold none
+waituntil sframe >= 136 200
+hold down+2
+waituntil sframe >= 140 200
+hold none
+waituntil sframe >= 144 200
+hold right+2
+waituntil sframe >= 152 200
+hold right
+waituntil sframe >= 164 200
+hold down+2
+waituntil sframe >= 168 200
+hold none
+waituntil sframe >= 172 200
+hold right+2
+waituntil sframe >= 176 200
+hold right
+waituntil sframe >= 188 200
+hold down+2
+waituntil sframe >= 192 200
+hold none
+waituntil sframe >= 212 200
+hold right
+waituntil sframe >= 232 200
+hold right+down+2
+waituntil sframe >= 236 200
+hold none
+waituntil sframe >= 252 200
+hold right+2
+waituntil sframe >= 268 200
+hold right
+waituntil sframe >= 284 200
+hold down+2
+waituntil sframe >= 288 200
+hold none
+waituntil sframe >= 292 200
+hold right+2
+waituntil sframe >= 296 200
+hold right
+waituntil sframe >= 300 200
+hold right+2
+waituntil sframe >= 308 200
+hold left+2
+waituntil sframe >= 316 200
+hold left
+waituntil sframe >= 320 200
+hold right+down+2
+waituntil sframe >= 324 200
+hold left
+waituntil sframe >= 328 200
+hold right+2
+waituntil sframe >= 340 200
+hold 2
+waituntil sframe >= 344 200
+hold right
+waituntil sframe >= 348 200
+hold left+2
+waituntil sframe >= 364 200
+hold right
+waituntil sframe >= 368 200
+hold right+2
+waituntil sframe >= 384 200
+hold right
+waituntil sframe >= 388 200
+hold right+2
+waituntil sframe >= 404 200
+hold right
+waituntil sframe >= 412 200
+hold right+2
+waituntil sframe >= 424 200
+hold none
+waituntil sframe >= 432 200
+hold left+2
+waituntil sframe >= 436 200
+hold right
+waituntil sframe >= 448 200
+hold down+2
+screenshot shots/s2_a.ppm
+waituntil sframe >= 452 200
+hold none
+waituntil sframe >= 472 200
+hold down+2
+waituntil sframe >= 476 200
+hold none
+waituntil sframe >= 496 200
+hold right+down+2
+waituntil sframe >= 500 200
+hold none
+waituntil sframe >= 520 200
+hold right+down+2
+waituntil sframe >= 524 200
+hold none
+waituntil sframe >= 540 200
+hold right+2
+waituntil sframe >= 544 200
+hold right
+waituntil sframe >= 556 200
+hold down+2
+waituntil sframe >= 560 200
+hold none
+waituntil sframe >= 576 200
+hold right
+waituntil sframe >= 592 200
+hold down+2
+waituntil sframe >= 596 200
+hold none
+waituntil sframe >= 612 200
+hold right
+waituntil sframe >= 616 200
+hold right+down+2
+waituntil sframe >= 620 200
+hold none
+waituntil sframe >= 624 200
+hold right+2
+waituntil sframe >= 632 200
+hold right
+waituntil sframe >= 644 200
+hold right+down+2
+waituntil sframe >= 648 200
+hold none
+waituntil sframe >= 664 200
+hold right
+waituntil sframe >= 684 200
+hold down+2
+waituntil sframe >= 688 200
+hold none
+waituntil sframe >= 704 200
+hold right+2
+waituntil sframe >= 712 200
+hold right
+waituntil sframe >= 736 200
+hold right+down+2
+waituntil sframe >= 740 200
+hold none
+waituntil sframe >= 744 200
+hold right+2
+waituntil sframe >= 760 200
+hold right
+waituntil sframe >= 784 200
+hold right+down+2
+screenshot shots/s2_b.ppm
+waituntil sframe >= 788 200
+hold none
+waituntil sframe >= 808 200
+hold right+down+2
+waituntil sframe >= 812 200
+hold none
+waituntil sframe >= 828 200
+hold right+2
+waituntil sframe >= 836 200
+hold right
+waituntil sframe >= 860 200
+hold right+down+2
+waituntil sframe >= 864 200
+hold none
+waituntil sframe >= 880 200
+hold right+2
+waituntil sframe >= 884 200
+hold right
+waituntil sframe >= 892 200
+hold down+2
+waituntil sframe >= 896 200
+hold none
+waituntil sframe >= 916 200
+hold right+down+2
+waituntil sframe >= 920 200
+hold none
+waituntil sframe >= 940 200
+hold down+2
+waituntil sframe >= 944 200
+hold none
+waituntil sframe >= 960 200
+hold right+2
+waituntil sframe >= 972 200
+hold right
+waituntil sframe >= 1000 200
+hold right+down+2
+waituntil sframe >= 1004 200
+hold none
+waituntil sframe >= 1016 200
+hold right+2
+waituntil sframe >= 1020 200
+hold 2
+waituntil sframe >= 1024 200
+hold right
+waituntil sframe >= 1028 200
+hold none
+waituntil sframe >= 1044 200
+hold right+2
+waituntil sframe >= 1048 200
+hold right
+waituntil sframe >= 1068 200
+hold down+2
+waituntil sframe >= 1072 200
+hold none
+waituntil sframe >= 1088 200
+hold right+2
+waituntil sframe >= 1100 200
+hold right
+waituntil sframe >= 1124 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b2.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 2
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get2.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map3.ppm
+poke sel 3 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 3 w1
+screenshot shots/p_card3.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 32 200
+hold right
+waituntil sframe >= 56 200
+hold none
+waituntil sframe >= 60 200
+hold down+2
+waituntil sframe >= 64 200
+hold none
+waituntil sframe >= 84 200
+hold down+2
+waituntil sframe >= 88 200
+hold none
+waituntil sframe >= 108 200
+hold down+2
+waituntil sframe >= 112 200
+hold none
+waituntil sframe >= 120 200
+hold right+2
+waituntil sframe >= 132 200
+hold right
+waituntil sframe >= 148 200
+hold down+2
+waituntil sframe >= 152 200
+hold none
+waituntil sframe >= 156 200
+hold right+2
+waituntil sframe >= 160 200
+hold 2
+waituntil sframe >= 164 200
+hold right+2
+waituntil sframe >= 168 200
+hold right
+waituntil sframe >= 200 200
+hold none
+waituntil sframe >= 204 200
+hold down+2
+waituntil sframe >= 208 200
+hold none
+waituntil sframe >= 228 200
+hold down+2
+waituntil sframe >= 232 200
+hold none
+waituntil sframe >= 236 200
+hold right+2
+waituntil sframe >= 240 200
+hold right
+waituntil sframe >= 260 200
+hold down+2
+waituntil sframe >= 264 200
+hold none
+waituntil sframe >= 284 200
+hold down+2
+waituntil sframe >= 288 200
+hold none
+waituntil sframe >= 352 200
+hold down+2
+waituntil sframe >= 356 200
+hold none
+waituntil sframe >= 372 200
+hold right+2
+waituntil sframe >= 380 200
+hold right
+waituntil sframe >= 404 200
+hold right+down+2
+waituntil sframe >= 408 200
+hold none
+waituntil sframe >= 424 200
+hold right+2
+waituntil sframe >= 428 200
+hold right
+waituntil sframe >= 448 200
+hold down+2
+screenshot shots/s3_a.ppm
+waituntil sframe >= 452 200
+hold none
+waituntil sframe >= 468 200
+hold right+2
+waituntil sframe >= 476 200
+hold right
+waituntil sframe >= 500 200
+hold down+2
+waituntil sframe >= 504 200
+hold none
+waituntil sframe >= 508 200
+hold right+2
+waituntil sframe >= 512 200
+hold right
+waituntil sframe >= 532 200
+hold none
+waituntil sframe >= 536 200
+hold down+2
+waituntil sframe >= 540 200
+hold none
+waituntil sframe >= 556 200
+hold 2
+waituntil sframe >= 560 200
+hold right+2
+waituntil sframe >= 564 200
+hold left+2
+waituntil sframe >= 568 200
+hold right+2
+waituntil sframe >= 572 200
+hold right
+waituntil sframe >= 576 200
+hold down+2
+waituntil sframe >= 580 200
+hold none
+waituntil sframe >= 584 200
+hold right+2
+waituntil sframe >= 600 200
+hold right
+waituntil sframe >= 636 200
+hold down+2
+waituntil sframe >= 640 200
+hold none
+waituntil sframe >= 648 200
+hold right+2
+waituntil sframe >= 656 200
+hold right
+waituntil sframe >= 680 200
+hold down+2
+waituntil sframe >= 684 200
+hold none
+waituntil sframe >= 700 200
+hold right+2
+waituntil sframe >= 708 200
+hold right
+waituntil sframe >= 732 200
+hold right+down+2
+waituntil sframe >= 736 200
+hold none
+waituntil sframe >= 752 200
+hold right+2
+waituntil sframe >= 768 200
+hold right
+waituntil sframe >= 788 200
+hold down+2
+screenshot shots/s3_b.ppm
+waituntil sframe >= 792 200
+hold none
+waituntil sframe >= 800 200
+hold right+2
+waituntil sframe >= 804 200
+hold right
+waituntil sframe >= 816 200
+hold down+2
+waituntil sframe >= 820 200
+hold none
+waituntil sframe >= 824 200
+hold right+2
+waituntil sframe >= 832 200
+hold right
+waituntil sframe >= 856 200
+hold right+2
+waituntil sframe >= 868 200
+hold right
+waituntil sframe >= 880 200
+hold down+2
+waituntil sframe >= 884 200
+hold none
+waituntil sframe >= 888 200
+hold right+2
+waituntil sframe >= 900 200
+hold none
+waituntil sframe >= 904 200
+hold right+2
+waituntil sframe >= 916 200
+hold right
+waituntil sframe >= 928 200
+hold down+2
+waituntil sframe >= 932 200
+hold none
+waituntil sframe >= 936 200
+hold right+2
+waituntil sframe >= 952 200
+hold right
+waituntil sframe >= 1000 200
+hold down+2
+waituntil sframe >= 1004 200
+hold none
+waituntil sframe >= 1008 200
+hold right+2
+waituntil sframe >= 1012 200
+hold right
+waituntil sframe >= 1040 200
+hold down+2
+waituntil sframe >= 1044 200
+hold none
+waituntil sframe >= 1060 200
+hold right+2
+waituntil sframe >= 1076 200
+hold right
+waituntil sframe >= 1100 200
+hold right+down+2
+waituntil sframe >= 1104 200
+hold none
+waituntil sframe >= 1120 200
+hold right+2
+waituntil sframe >= 1124 200
+hold right
+waituntil sframe >= 1128 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b3.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 3
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get3.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map4.ppm
+poke sel 4 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 4 w1
+screenshot shots/p_card4.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 52 200
+hold right
+waituntil sframe >= 88 200
+hold down+2
+waituntil sframe >= 92 200
+hold none
+waituntil sframe >= 96 200
+hold right+2
+waituntil sframe >= 108 200
+hold right
+waituntil sframe >= 156 200
+hold down+2
+waituntil sframe >= 160 200
+hold none
+waituntil sframe >= 168 200
+hold right+2
+waituntil sframe >= 196 200
+hold right
+waituntil sframe >= 208 200
+hold none
+waituntil sframe >= 212 200
+hold right+2
+waituntil sframe >= 220 200
+hold left+2
+waituntil sframe >= 224 200
+hold left
+waituntil sframe >= 232 200
+hold right+2
+waituntil sframe >= 236 200
+hold none
+waituntil sframe >= 240 200
+hold right+2
+waituntil sframe >= 244 200
+hold right
+waituntil sframe >= 248 200
+hold down+2
+waituntil sframe >= 252 200
+hold none
+waituntil sframe >= 256 200
+hold right+2
+waituntil sframe >= 284 200
+hold none
+waituntil sframe >= 292 200
+hold right
+waituntil sframe >= 304 200
+hold down+2
+waituntil sframe >= 308 200
+hold none
+waituntil sframe >= 324 200
+hold right+2
+waituntil sframe >= 332 200
+hold right
+waituntil sframe >= 372 200
+hold down+2
+waituntil sframe >= 376 200
+hold none
+screenshot shots/s4_a.ppm
+waituntil sframe >= 388 200
+hold right+2
+waituntil sframe >= 404 200
+hold right
+waituntil sframe >= 436 200
+hold right+down+2
+waituntil sframe >= 440 200
+hold none
+waituntil sframe >= 444 200
+hold right+2
+waituntil sframe >= 456 200
+hold right
+waituntil sframe >= 492 200
+hold down+2
+waituntil sframe >= 496 200
+hold none
+waituntil sframe >= 500 200
+hold right+2
+waituntil sframe >= 512 200
+hold 2
+waituntil sframe >= 516 200
+hold right+2
+waituntil sframe >= 528 200
+hold right
+waituntil sframe >= 600 200
+hold down+2
+waituntil sframe >= 604 200
+hold none
+waituntil sframe >= 616 200
+hold right+2
+waituntil sframe >= 644 200
+hold right
+screenshot shots/s4_b.ppm
+waituntil sframe >= 676 200
+hold down+2
+waituntil sframe >= 680 200
+hold none
+waituntil sframe >= 696 200
+hold right+2
+waituntil sframe >= 708 200
+hold right
+waituntil sframe >= 756 200
+hold down+2
+waituntil sframe >= 760 200
+hold none
+waituntil sframe >= 768 200
+hold right+2
+waituntil sframe >= 780 200
+hold right
+waituntil sframe >= 892 200
+hold down+2
+waituntil sframe >= 896 200
+hold none
+waituntil sframe >= 912 200
+hold right+2
+waituntil sframe >= 920 200
+hold right
+waituntil sframe >= 956 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b4.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 4
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get4.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map5.ppm
+poke sel 5 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 5 w1
+screenshot shots/p_card5.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 40 200
+hold right
+waituntil sframe >= 64 200
+hold right+down+2
+waituntil sframe >= 68 200
+hold none
+waituntil sframe >= 84 200
+hold right+2
+waituntil sframe >= 92 200
+hold right
+waituntil sframe >= 116 200
+hold right+down+2
+waituntil sframe >= 120 200
+hold none
+waituntil sframe >= 136 200
+hold right+2
+waituntil sframe >= 152 200
+hold right
+waituntil sframe >= 156 200
+hold down+2
+waituntil sframe >= 160 200
+hold none
+waituntil sframe >= 176 200
+hold right+2
+waituntil sframe >= 188 200
+hold right
+waituntil sframe >= 224 200
+hold right+down+2
+waituntil sframe >= 228 200
+hold none
+waituntil sframe >= 248 200
+hold down+2
+waituntil sframe >= 252 200
+hold none
+waituntil sframe >= 280 200
+hold down+2
+waituntil sframe >= 284 200
+hold none
+waituntil sframe >= 300 200
+hold right+2
+waituntil sframe >= 312 200
+hold right
+waituntil sframe >= 328 200
+hold down+2
+waituntil sframe >= 332 200
+hold none
+waituntil sframe >= 336 200
+hold right+2
+waituntil sframe >= 348 200
+hold right
+waituntil sframe >= 380 200
+hold right+down+2
+waituntil sframe >= 384 200
+hold none
+waituntil sframe >= 400 200
+hold right+2
+waituntil sframe >= 412 200
+hold right
+waituntil sframe >= 432 200
+hold right+down+2
+waituntil sframe >= 436 200
+hold none
+waituntil sframe >= 452 200
+hold right+2
+waituntil sframe >= 456 200
+hold right
+screenshot shots/s5_a.ppm
+waituntil sframe >= 476 200
+hold down+2
+waituntil sframe >= 480 200
+hold none
+waituntil sframe >= 496 200
+hold right+2
+waituntil sframe >= 500 200
+hold right
+waituntil sframe >= 520 200
+hold right+down+2
+waituntil sframe >= 524 200
+hold none
+waituntil sframe >= 540 200
+hold right+2
+waituntil sframe >= 556 200
+hold right
+waituntil sframe >= 580 200
+hold down+2
+waituntil sframe >= 584 200
+hold none
+waituntil sframe >= 592 200
+hold right+2
+waituntil sframe >= 608 200
+hold right
+waituntil sframe >= 612 200
+hold right+down+2
+waituntil sframe >= 616 200
+hold none
+waituntil sframe >= 620 200
+hold right+2
+waituntil sframe >= 624 200
+hold right
+waituntil sframe >= 636 200
+hold down+2
+waituntil sframe >= 640 200
+hold none
+waituntil sframe >= 652 200
+hold right+2
+waituntil sframe >= 664 200
+hold right
+waituntil sframe >= 692 200
+hold right+down+2
+waituntil sframe >= 696 200
+hold none
+waituntil sframe >= 708 200
+hold right+2
+waituntil sframe >= 720 200
+hold right
+waituntil sframe >= 756 200
+hold right+down+2
+waituntil sframe >= 760 200
+hold none
+waituntil sframe >= 776 200
+hold right+2
+waituntil sframe >= 784 200
+hold right
+waituntil sframe >= 808 200
+hold right+down+2
+waituntil sframe >= 812 200
+hold none
+screenshot shots/s5_b.ppm
+waituntil sframe >= 828 200
+hold right+2
+waituntil sframe >= 840 200
+hold right
+waituntil sframe >= 856 200
+hold right+2
+waituntil sframe >= 864 200
+hold right
+waituntil sframe >= 876 200
+hold right+2
+waituntil sframe >= 888 200
+hold right
+waituntil sframe >= 900 200
+hold down+2
+waituntil sframe >= 904 200
+hold none
+waituntil sframe >= 920 200
+hold right+2
+waituntil sframe >= 936 200
+hold right
+waituntil sframe >= 972 200
+hold right+2
+waituntil sframe >= 984 200
+hold right
+waituntil sframe >= 996 200
+hold right+2
+waituntil sframe >= 1000 200
+hold right
+waituntil sframe >= 1040 200
+hold down+2
+waituntil sframe >= 1044 200
+hold none
+waituntil sframe >= 1064 200
+hold down+2
+waituntil sframe >= 1068 200
+hold none
+waituntil sframe >= 1080 200
+hold right+2
+waituntil sframe >= 1096 200
+hold right
+waituntil sframe >= 1120 200
+hold right+down+2
+waituntil sframe >= 1124 200
+hold none
+waituntil sframe >= 1128 200
+hold right+2
+waituntil sframe >= 1140 200
+hold right
+waituntil sframe >= 1164 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b5.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 5
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get5.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map6.ppm
+poke sel 6 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 6 w1
+screenshot shots/p_card6.ppm
+tap 1
+run 3
+hold none
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 40 200
+hold right
+waituntil sframe >= 64 200
+hold right+down+2
+waituntil sframe >= 68 200
+hold none
+waituntil sframe >= 84 200
+hold right+2
+waituntil sframe >= 92 200
+hold right
+waituntil sframe >= 116 200
+hold right+down+2
+waituntil sframe >= 120 200
+hold none
+waituntil sframe >= 136 200
+hold right+2
+waituntil sframe >= 144 200
+hold right
+waituntil sframe >= 156 200
+hold right+2
+waituntil sframe >= 172 200
+hold right
+waituntil sframe >= 176 200
+hold right+2
+waituntil sframe >= 184 200
+hold 2
+waituntil sframe >= 188 200
+hold right+2
+waituntil sframe >= 192 200
+hold right
+waituntil sframe >= 200 200
+hold down+2
+waituntil sframe >= 204 200
+hold none
+waituntil sframe >= 208 200
+hold right+2
+waituntil sframe >= 216 200
+hold none
+waituntil sframe >= 220 200
+hold right
+waituntil sframe >= 228 200
+hold down+2
+waituntil sframe >= 232 200
+hold none
+waituntil sframe >= 236 200
+hold right+2
+waituntil sframe >= 248 200
+hold right
+waituntil sframe >= 260 200
+hold none
+waituntil sframe >= 264 200
+hold right+2
+waituntil sframe >= 272 200
+hold right
+waituntil sframe >= 284 200
+hold down+2
+waituntil sframe >= 288 200
+hold none
+waituntil sframe >= 296 200
+hold right+2
+waituntil sframe >= 304 200
+hold right
+waituntil sframe >= 316 200
+hold down+2
+waituntil sframe >= 320 200
+hold none
+waituntil sframe >= 324 200
+hold right+2
+waituntil sframe >= 336 200
+hold right
+waituntil sframe >= 340 200
+hold right+2
+waituntil sframe >= 344 200
+hold none
+waituntil sframe >= 352 200
+hold left+2
+waituntil sframe >= 356 200
+hold none
+waituntil sframe >= 360 200
+hold right
+waituntil sframe >= 368 200
+hold down+2
+waituntil sframe >= 372 200
+hold none
+waituntil sframe >= 388 200
+hold right+2
+waituntil sframe >= 392 200
+hold right
+waituntil sframe >= 412 200
+hold down+2
+waituntil sframe >= 416 200
+hold none
+screenshot shots/s6_a.ppm
+waituntil sframe >= 432 200
+hold right+2
+waituntil sframe >= 448 200
+hold right
+waituntil sframe >= 472 200
+hold down+2
+waituntil sframe >= 476 200
+hold none
+waituntil sframe >= 492 200
+hold right+2
+waituntil sframe >= 500 200
+hold right
+waituntil sframe >= 524 200
+hold right+down+2
+waituntil sframe >= 528 200
+hold none
+waituntil sframe >= 540 200
+hold right+2
+waituntil sframe >= 556 200
+hold right
+waituntil sframe >= 564 200
+hold down+2
+waituntil sframe >= 568 200
+hold none
+waituntil sframe >= 584 200
+hold right
+waituntil sframe >= 608 200
+hold down+2
+waituntil sframe >= 612 200
+hold none
+waituntil sframe >= 620 200
+hold right+2
+waituntil sframe >= 636 200
+hold right
+waituntil sframe >= 648 200
+hold down+2
+waituntil sframe >= 652 200
+hold none
+waituntil sframe >= 656 200
+hold right+2
+waituntil sframe >= 664 200
+hold right
+waituntil sframe >= 700 200
+hold right+down+2
+waituntil sframe >= 704 200
+hold none
+waituntil sframe >= 720 200
+hold right+2
+waituntil sframe >= 728 200
+hold right
+screenshot shots/s6_b.ppm
+waituntil sframe >= 752 200
+hold right+down+2
+waituntil sframe >= 756 200
+hold none
+waituntil sframe >= 772 200
+hold right
+waituntil sframe >= 776 200
+hold right+down+2
+waituntil sframe >= 780 200
+hold right+2
+waituntil sframe >= 784 200
+hold none
+waituntil sframe >= 792 200
+hold right+2
+waituntil sframe >= 800 200
+hold right
+waituntil sframe >= 824 200
+hold right+down+2
+waituntil sframe >= 828 200
+hold none
+waituntil sframe >= 844 200
+hold right+2
+waituntil sframe >= 856 200
+hold right
+waituntil sframe >= 864 200
+hold right+2
+waituntil sframe >= 876 200
+hold right
+waituntil sframe >= 888 200
+hold down+2
+waituntil sframe >= 892 200
+hold none
+waituntil sframe >= 896 200
+hold right+2
+waituntil sframe >= 904 200
+hold right
+waituntil sframe >= 908 200
+hold right+2
+waituntil sframe >= 920 200
+hold none
+waituntil sframe >= 924 200
+hold right
+waituntil sframe >= 936 200
+hold down+2
+waituntil sframe >= 940 200
+hold none
+waituntil sframe >= 944 200
+hold right+2
+waituntil sframe >= 956 200
+hold right
+waituntil sframe >= 1012 200
+hold down+2
+waituntil sframe >= 1016 200
+hold none
+waituntil sframe >= 1032 200
+hold right+2
+waituntil sframe >= 1044 200
+hold right
+waituntil sframe >= 1064 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b6.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 6
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get6.ppm
+pressuntil state == 6 1 80 25
+run 30
+screenshot shots/p_map7.ppm
+poke sel 7 w1
+run 10
+tap 1
+run 30
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 7 w1
+screenshot shots/p_card7.ppm
+tap 1
+run 3
+hold none
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 28 200
+hold down+2
+waituntil sframe >= 32 200
+hold none
+waituntil sframe >= 48 200
+hold right+2
+waituntil sframe >= 64 200
+hold right
+waituntil sframe >= 88 200
+hold down+2
+waituntil sframe >= 92 200
+hold none
+waituntil sframe >= 100 200
+hold right+2
+waituntil sframe >= 116 200
+hold right
+waituntil sframe >= 140 200
+hold down+2
+waituntil sframe >= 144 200
+hold none
+waituntil sframe >= 160 200
+hold right
+waituntil sframe >= 164 200
+hold right+down+2
+waituntil sframe >= 168 200
+hold none
+waituntil sframe >= 184 200
+hold right
+waituntil sframe >= 188 200
+hold right+down+2
+waituntil sframe >= 192 200
+hold none
+waituntil sframe >= 208 200
+hold right+2
+waituntil sframe >= 216 200
+hold right
+waituntil sframe >= 228 200
+hold down+2
+waituntil sframe >= 232 200
+hold none
+waituntil sframe >= 236 200
+hold left+2
+waituntil sframe >= 240 200
+hold right+2
+waituntil sframe >= 244 200
+hold right
+waituntil sframe >= 256 200
+hold down+2
+waituntil sframe >= 260 200
+hold none
+waituntil sframe >= 276 200
+hold right
+waituntil sframe >= 304 200
+hold right+down+2
+waituntil sframe >= 308 200
+hold none
+waituntil sframe >= 312 200
+hold right+2
+waituntil sframe >= 320 200
+hold right
+waituntil sframe >= 344 200
+hold down+2
+waituntil sframe >= 348 200
+hold none
+waituntil sframe >= 364 200
+hold right
+waituntil sframe >= 368 200
+hold right+down+2
+waituntil sframe >= 372 200
+hold none
+waituntil sframe >= 388 200
+hold right+2
+waituntil sframe >= 392 200
+hold right
+waituntil sframe >= 412 200
+hold down+2
+waituntil sframe >= 416 200
+hold none
+waituntil sframe >= 424 200
+hold right+2
+waituntil sframe >= 436 200
+hold right
+screenshot shots/s7_a.ppm
+waituntil sframe >= 456 200
+hold right+down+2
+waituntil sframe >= 460 200
+hold none
+waituntil sframe >= 476 200
+hold right+2
+waituntil sframe >= 484 200
+hold right
+waituntil sframe >= 508 200
+hold right+down+2
+waituntil sframe >= 512 200
+hold none
+waituntil sframe >= 520 200
+hold right+2
+waituntil sframe >= 532 200
+hold right
+waituntil sframe >= 548 200
+hold down+2
+waituntil sframe >= 552 200
+hold none
+waituntil sframe >= 556 200
+hold right+2
+waituntil sframe >= 568 200
+hold right
+waituntil sframe >= 600 200
+hold down+2
+waituntil sframe >= 604 200
+hold none
+waituntil sframe >= 608 200
+hold right+2
+waituntil sframe >= 624 200
+hold right
+waituntil sframe >= 648 200
+hold right+down+2
+waituntil sframe >= 652 200
+hold none
+waituntil sframe >= 660 200
+hold right+2
+waituntil sframe >= 676 200
+hold right
+waituntil sframe >= 692 200
+hold right+2
+waituntil sframe >= 704 200
+hold right
+waituntil sframe >= 716 200
+hold down+2
+waituntil sframe >= 720 200
+hold none
+waituntil sframe >= 724 200
+hold right+2
+waituntil sframe >= 732 200
+hold right
+waituntil sframe >= 752 200
+hold down+2
+waituntil sframe >= 756 200
+hold none
+screenshot shots/s7_b.ppm
+waituntil sframe >= 776 200
+hold right
+waituntil sframe >= 800 200
+hold down+2
+waituntil sframe >= 804 200
+hold none
+waituntil sframe >= 808 200
+hold right+2
+waituntil sframe >= 824 200
+hold right
+waituntil sframe >= 848 200
+hold down+2
+waituntil sframe >= 852 200
+hold none
+waituntil sframe >= 856 200
+hold right+2
+waituntil sframe >= 868 200
+hold right
+waituntil sframe >= 884 200
+hold down+2
+waituntil sframe >= 888 200
+hold none
+waituntil sframe >= 892 200
+hold right+2
+waituntil sframe >= 908 200
+hold right
+waituntil sframe >= 928 200
+hold down+2
+waituntil sframe >= 932 200
+hold none
+waituntil sframe >= 948 200
+hold right
+waituntil sframe >= 968 200
+hold none
+waituntil sframe >= 972 200
+hold down+2
+waituntil sframe >= 976 200
+hold none
+waituntil sframe >= 980 200
+hold right+2
+waituntil sframe >= 984 200
+hold right
+waituntil sframe >= 1008 200
+hold down+2
+waituntil sframe >= 1012 200
+hold none
+waituntil sframe >= 1028 200
+hold right+2
+waituntil sframe >= 1032 200
+hold right
+waituntil sframe >= 1052 200
+hold down+2
+waituntil sframe >= 1056 200
+hold none
+waituntil sframe >= 1072 200
+hold right+2
+waituntil sframe >= 1084 200
+hold right
+waituntil sframe >= 1108 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b7.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 7
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+screenshot shots/p_get7.ppm
+expect done == 255 w1
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 9 w1
+screenshot shots/p_card9.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 28 200
+hold right
+waituntil sframe >= 48 200
+hold down+2
+waituntil sframe >= 52 200
+hold none
+waituntil sframe >= 68 200
+hold right+2
+waituntil sframe >= 76 200
+hold right
+waituntil sframe >= 100 200
+hold right+down+2
+waituntil sframe >= 104 200
+hold none
+waituntil sframe >= 120 200
+hold right+2
+waituntil sframe >= 136 200
+hold right
+waituntil sframe >= 144 200
+hold right+2
+waituntil sframe >= 148 200
+hold none
+waituntil sframe >= 152 200
+hold right
+waituntil sframe >= 164 200
+hold right+2
+waituntil sframe >= 180 200
+hold right
+waituntil sframe >= 188 200
+hold down+2
+waituntil sframe >= 192 200
+hold none
+waituntil sframe >= 196 200
+hold right+2
+waituntil sframe >= 212 200
+hold right
+waituntil sframe >= 216 200
+hold down+2
+waituntil sframe >= 220 200
+hold none
+waituntil sframe >= 228 200
+hold right+2
+waituntil sframe >= 236 200
+hold right
+waituntil sframe >= 280 200
+hold down+2
+waituntil sframe >= 284 200
+hold none
+waituntil sframe >= 288 200
+hold right+2
+waituntil sframe >= 300 200
+hold right
+waituntil sframe >= 336 200
+hold down+2
+waituntil sframe >= 340 200
+hold none
+waituntil sframe >= 356 200
+hold right+2
+waituntil sframe >= 372 200
+hold right
+waituntil sframe >= 396 200
+hold right+down+2
+waituntil sframe >= 400 200
+hold none
+waituntil sframe >= 408 200
+hold right+2
+waituntil sframe >= 420 200
+hold right
+waituntil sframe >= 436 200
+hold right+down+2
+waituntil sframe >= 440 200
+hold none
+waituntil sframe >= 444 200
+hold right+2
+waituntil sframe >= 452 200
+hold right
+waituntil sframe >= 464 200
+hold down+2
+screenshot shots/s9_a.ppm
+waituntil sframe >= 468 200
+hold none
+waituntil sframe >= 476 200
+hold right+2
+waituntil sframe >= 480 200
+hold right
+waituntil sframe >= 488 200
+hold right+2
+waituntil sframe >= 500 200
+hold right
+waituntil sframe >= 508 200
+hold right+2
+waituntil sframe >= 520 200
+hold right
+waituntil sframe >= 528 200
+hold right+2
+waituntil sframe >= 544 200
+hold right
+waituntil sframe >= 548 200
+hold right+2
+waituntil sframe >= 564 200
+hold right
+waituntil sframe >= 568 200
+hold right+2
+waituntil sframe >= 576 200
+hold left+2
+waituntil sframe >= 584 200
+hold left
+waituntil sframe >= 596 200
+hold left+2
+waituntil sframe >= 604 200
+hold right+2
+waituntil sframe >= 608 200
+hold left+2
+waituntil sframe >= 612 200
+hold left
+waituntil sframe >= 616 200
+hold right+down+2
+waituntil sframe >= 620 200
+hold left
+waituntil sframe >= 624 200
+hold right+2
+waituntil sframe >= 628 200
+hold right
+waituntil sframe >= 640 200
+hold right+down+2
+waituntil sframe >= 644 200
+hold none
+waituntil sframe >= 660 200
+hold right+2
+waituntil sframe >= 668 200
+hold right
+waituntil sframe >= 692 200
+hold down+2
+waituntil sframe >= 696 200
+hold none
+waituntil sframe >= 704 200
+hold right+2
+waituntil sframe >= 708 200
+hold right
+waituntil sframe >= 728 200
+hold right+down+2
+waituntil sframe >= 732 200
+hold none
+waituntil sframe >= 736 200
+hold right+2
+waituntil sframe >= 752 200
+hold right
+waituntil sframe >= 756 200
+hold right+down+2
+waituntil sframe >= 760 200
+hold none
+waituntil sframe >= 764 200
+hold right+2
+waituntil sframe >= 772 200
+hold right
+waituntil sframe >= 784 200
+hold down+2
+waituntil sframe >= 788 200
+hold none
+waituntil sframe >= 792 200
+hold right+2
+waituntil sframe >= 808 200
+hold right
+screenshot shots/s9_b.ppm
+waituntil sframe >= 832 200
+hold right+2
+waituntil sframe >= 840 200
+hold 2
+waituntil sframe >= 844 200
+hold right
+waituntil sframe >= 856 200
+hold down+2
+waituntil sframe >= 860 200
+hold none
+waituntil sframe >= 864 200
+hold right+2
+waituntil sframe >= 868 200
+hold right
+waituntil sframe >= 880 200
+hold down+2
+waituntil sframe >= 884 200
+hold none
+waituntil sframe >= 888 200
+hold right+2
+waituntil sframe >= 896 200
+hold right
+waituntil sframe >= 952 200
+hold down+2
+waituntil sframe >= 956 200
+hold none
+waituntil sframe >= 960 200
+hold right+2
+waituntil sframe >= 968 200
+hold right
+waituntil sframe >= 992 200
+hold down+2
+waituntil sframe >= 996 200
+hold none
+waituntil sframe >= 1016 200
+hold down+2
+waituntil sframe >= 1020 200
+hold none
+waituntil sframe >= 1036 200
+hold right+2
+waituntil sframe >= 1044 200
+hold right
+waituntil sframe >= 1068 200
+hold down+2
+waituntil sframe >= 1072 200
+hold none
+waituntil sframe >= 1088 200
+hold right+2
+waituntil sframe >= 1096 200
+hold right
+waituntil sframe >= 1120 200
+hold right+down+2
+waituntil sframe >= 1124 200
+hold none
+waituntil sframe >= 1140 200
+hold right+2
+waituntil sframe >= 1148 200
+hold right
+waituntil sframe >= 1164 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b9.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 9
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 10 w1
+screenshot shots/p_card10.ppm
+tap 1
+run 3
+hold none
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 28 200
+hold right
+waituntil sframe >= 48 200
+hold down+2
+waituntil sframe >= 52 200
+hold none
+waituntil sframe >= 72 200
+hold down+2
+waituntil sframe >= 76 200
+hold none
+waituntil sframe >= 92 200
+hold right
+waituntil sframe >= 96 200
+hold right+down+2
+waituntil sframe >= 100 200
+hold none
+waituntil sframe >= 116 200
+hold right
+waituntil sframe >= 120 200
+hold right+down+2
+waituntil sframe >= 124 200
+hold none
+waituntil sframe >= 132 200
+hold right+2
+waituntil sframe >= 140 200
+hold right
+waituntil sframe >= 164 200
+hold down+2
+waituntil sframe >= 168 200
+hold none
+waituntil sframe >= 172 200
+hold right+2
+waituntil sframe >= 188 200
+hold right
+waituntil sframe >= 212 200
+hold right+down+2
+waituntil sframe >= 216 200
+hold none
+waituntil sframe >= 232 200
+hold right+2
+waituntil sframe >= 236 200
+hold right
+waituntil sframe >= 244 200
+hold right+down+2
+waituntil sframe >= 248 200
+hold none
+waituntil sframe >= 252 200
+hold right+2
+waituntil sframe >= 264 200
+hold right
+waituntil sframe >= 284 200
+hold right+down+2
+waituntil sframe >= 288 200
+hold none
+waituntil sframe >= 336 200
+hold right+2
+waituntil sframe >= 340 200
+hold right
+waituntil sframe >= 356 200
+hold none
+waituntil sframe >= 360 200
+hold down+2
+waituntil sframe >= 364 200
+hold none
+waituntil sframe >= 380 200
+hold right+2
+waituntil sframe >= 384 200
+hold right
+waituntil sframe >= 404 200
+hold down+2
+waituntil sframe >= 408 200
+hold none
+screenshot shots/s10_a.ppm
+waituntil sframe >= 420 200
+hold right+2
+waituntil sframe >= 428 200
+hold right
+waituntil sframe >= 452 200
+hold right+down+2
+waituntil sframe >= 456 200
+hold none
+waituntil sframe >= 460 200
+hold right+2
+waituntil sframe >= 476 200
+hold right
+waituntil sframe >= 500 200
+hold down+2
+waituntil sframe >= 504 200
+hold none
+waituntil sframe >= 508 200
+hold right+2
+waituntil sframe >= 524 200
+hold right
+waituntil sframe >= 544 200
+hold right+2
+waituntil sframe >= 556 200
+hold right
+waituntil sframe >= 564 200
+hold right+2
+waituntil sframe >= 580 200
+hold right
+waituntil sframe >= 588 200
+hold down+2
+waituntil sframe >= 592 200
+hold none
+waituntil sframe >= 596 200
+hold right+2
+waituntil sframe >= 612 200
+hold right
+waituntil sframe >= 616 200
+hold down+2
+waituntil sframe >= 620 200
+hold none
+waituntil sframe >= 640 200
+hold right
+waituntil sframe >= 672 200
+hold down+2
+waituntil sframe >= 676 200
+hold none
+waituntil sframe >= 684 200
+hold right+2
+waituntil sframe >= 696 200
+hold right
+waituntil sframe >= 728 200
+hold down+2
+waituntil sframe >= 732 200
+hold none
+screenshot shots/s10_b.ppm
+waituntil sframe >= 748 200
+hold right
+waituntil sframe >= 752 200
+hold right+down+2
+waituntil sframe >= 756 200
+hold none
+waituntil sframe >= 772 200
+hold right
+waituntil sframe >= 776 200
+hold right+down+2
+waituntil sframe >= 780 200
+hold none
+waituntil sframe >= 796 200
+hold right+2
+waituntil sframe >= 804 200
+hold right
+waituntil sframe >= 824 200
+hold none
+waituntil sframe >= 828 200
+hold down+2
+waituntil sframe >= 832 200
+hold none
+waituntil sframe >= 836 200
+hold right+2
+waituntil sframe >= 848 200
+hold right
+waituntil sframe >= 876 200
+hold down+2
+waituntil sframe >= 880 200
+hold none
+waituntil sframe >= 896 200
+hold right+2
+waituntil sframe >= 900 200
+hold right
+waituntil sframe >= 920 200
+hold down+2
+waituntil sframe >= 924 200
+hold none
+waituntil sframe >= 940 200
+hold right
+waituntil sframe >= 944 200
+hold right+down+2
+waituntil sframe >= 948 200
+hold none
+waituntil sframe >= 964 200
+hold right+2
+waituntil sframe >= 972 200
+hold right
+waituntil sframe >= 996 200
+hold right+down+2
+waituntil sframe >= 1000 200
+hold none
+waituntil sframe >= 1016 200
+hold right+2
+waituntil sframe >= 1028 200
+hold right
+waituntil sframe >= 1048 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b10.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 10
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 11 w1
+screenshot shots/p_card11.ppm
+tap 1
+run 3
+hold none
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 24 200
+hold right+2
+waituntil sframe >= 40 200
+hold right
+waituntil sframe >= 64 200
+hold right+down+2
+waituntil sframe >= 68 200
+hold none
+waituntil sframe >= 84 200
+hold right+2
+waituntil sframe >= 92 200
+hold right
+waituntil sframe >= 116 200
+hold right+down+2
+waituntil sframe >= 120 200
+hold none
+waituntil sframe >= 132 200
+hold right+2
+waituntil sframe >= 140 200
+hold right
+waituntil sframe >= 152 200
+hold down+2
+waituntil sframe >= 156 200
+hold none
+waituntil sframe >= 160 200
+hold right+2
+waituntil sframe >= 172 200
+hold none
+waituntil sframe >= 176 200
+hold right
+waituntil sframe >= 196 200
+hold none
+waituntil sframe >= 200 200
+hold down+2
+waituntil sframe >= 204 200
+hold none
+waituntil sframe >= 208 200
+hold right+2
+waituntil sframe >= 220 200
+hold right
+waituntil sframe >= 232 200
+hold right+2
+waituntil sframe >= 244 200
+hold right
+waituntil sframe >= 256 200
+hold down+2
+screenshot shots/s11_a.ppm
+waituntil sframe >= 260 200
+hold none
+waituntil sframe >= 264 200
+hold right+2
+waituntil sframe >= 272 200
+hold right
+waituntil sframe >= 284 200
+hold down+2
+waituntil sframe >= 288 200
+hold none
+waituntil sframe >= 308 200
+hold right
+waituntil sframe >= 348 200
+hold down+2
+waituntil sframe >= 352 200
+hold none
+waituntil sframe >= 368 200
+hold right+2
+waituntil sframe >= 384 200
+hold right
+waituntil sframe >= 408 200
+hold right+down+2
+waituntil sframe >= 412 200
+hold none
+screenshot shots/s11_b.ppm
+waituntil sframe >= 464 200
+hold down+2
+waituntil sframe >= 468 200
+hold none
+waituntil sframe >= 484 200
+hold right+2
+waituntil sframe >= 488 200
+hold right
+waituntil sframe >= 508 200
+hold down+2
+waituntil sframe >= 512 200
+hold none
+waituntil sframe >= 528 200
+hold right+2
+waituntil sframe >= 532 200
+hold right
+waituntil sframe >= 552 200
+hold right+down+2
+waituntil sframe >= 556 200
+hold none
+waituntil sframe >= 572 200
+hold right+2
+waituntil sframe >= 580 200
+hold right
+waituntil sframe >= 604 200
+hold right+down+2
+waituntil sframe >= 608 200
+hold none
+waituntil sframe >= 624 200
+hold right+2
+waituntil sframe >= 628 200
+hold right
+waituntil sframe >= 644 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b11.ppm
+waituntil boss_q == 1 7000 w1
+waituntil boss_q == 2 7000 w1
+waituntil boss_q == 3 7000 w1
+waituntil win_t > 0 7000 w1
+echo STAGE 11
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+pressuntil state == 1 1 80 25
+run 20
+expect stage == 12 w1
+screenshot shots/p_card12.ppm
+tap 1
+run 3
+hold right
+waituntil state == 2 300 w1
+poke god 1 w1
+poke can_airdash 0 w1
+poke mini_done 1 w1
+poke zt 0 w1
+poke lives 3 w1
+waituntil sframe >= 4 200
+hold down+2
+waituntil sframe >= 8 200
+hold none
+waituntil sframe >= 28 200
+hold down+2
+waituntil sframe >= 32 200
+hold none
+waituntil sframe >= 48 200
+hold right+2
+waituntil sframe >= 64 200
+hold right
+waituntil sframe >= 88 200
+hold down+2
+waituntil sframe >= 92 200
+hold none
+waituntil sframe >= 96 200
+hold right+2
+waituntil sframe >= 104 200
+hold right
+waituntil sframe >= 128 200
+hold down+2
+waituntil sframe >= 132 200
+hold none
+waituntil sframe >= 136 200
+hold right+2
+waituntil sframe >= 148 200
+hold right
+waituntil sframe >= 152 200
+hold right+2
+waituntil sframe >= 168 200
+hold right
+waituntil sframe >= 172 200
+hold right+2
+waituntil sframe >= 188 200
+hold right
+waituntil sframe >= 196 200
+hold down+2
+waituntil sframe >= 200 200
+hold none
+waituntil sframe >= 204 200
+hold right+2
+waituntil sframe >= 208 200
+hold right
+waituntil sframe >= 220 200
+hold down+2
+waituntil sframe >= 224 200
+hold none
+waituntil sframe >= 244 200
+hold right
+waituntil sframe >= 272 200
+hold down+2
+waituntil sframe >= 276 200
+hold none
+waituntil sframe >= 280 200
+hold right+2
+waituntil sframe >= 296 200
+hold right
+waituntil sframe >= 332 200
+hold down+2
+waituntil sframe >= 336 200
+hold none
+waituntil sframe >= 352 200
+hold right+2
+waituntil sframe >= 356 200
+hold right
+waituntil sframe >= 376 200
+hold down+2
+waituntil sframe >= 380 200
+hold none
+waituntil sframe >= 396 200
+hold right+2
+waituntil sframe >= 412 200
+hold right
+waituntil sframe >= 428 200
+hold right+down+2
+waituntil sframe >= 432 200
+hold none
+waituntil sframe >= 440 200
+hold right+2
+waituntil sframe >= 448 200
+hold right
+waituntil sframe >= 460 200
+hold down+2
+waituntil sframe >= 464 200
+hold none
+waituntil sframe >= 468 200
+hold right+2
+waituntil sframe >= 480 200
+hold right
+screenshot shots/s12_a.ppm
+waituntil sframe >= 484 200
+hold right+2
+waituntil sframe >= 496 200
+hold right
+waituntil sframe >= 504 200
+hold right+2
+waituntil sframe >= 516 200
+hold right
+waituntil sframe >= 524 200
+hold right+2
+waituntil sframe >= 532 200
+hold left+2
+waituntil sframe >= 536 200
+hold left
+waituntil sframe >= 556 200
+hold down+2
+waituntil sframe >= 560 200
+hold none
+waituntil sframe >= 564 200
+hold left+2
+waituntil sframe >= 572 200
+hold left
+waituntil sframe >= 584 200
+hold down+2
+waituntil sframe >= 588 200
+hold right
+waituntil sframe >= 592 200
+hold right+2
+waituntil sframe >= 600 200
+hold none
+waituntil sframe >= 604 200
+hold right
+waituntil sframe >= 608 200
+hold none
+waituntil sframe >= 612 200
+hold right+2
+waituntil sframe >= 620 200
+hold right
+waituntil sframe >= 624 200
+hold right+2
+waituntil sframe >= 636 200
+hold right
+waituntil sframe >= 652 200
+hold right+down+2
+waituntil sframe >= 656 200
+hold none
+waituntil sframe >= 660 200
+hold right+2
+waituntil sframe >= 672 200
+hold right
+waituntil sframe >= 688 200
+hold down+2
+waituntil sframe >= 692 200
+hold none
+waituntil sframe >= 696 200
+hold right+2
+waituntil sframe >= 704 200
+hold none
+waituntil sframe >= 708 200
+hold right
+waituntil sframe >= 712 200
+hold none
+waituntil sframe >= 716 200
+hold right+2
+waituntil sframe >= 724 200
+hold right
+waituntil sframe >= 740 200
+hold right+down+2
+waituntil sframe >= 744 200
+hold none
+waituntil sframe >= 748 200
+hold right+2
+waituntil sframe >= 760 200
+hold right
+waituntil sframe >= 780 200
+hold right+2
+waituntil sframe >= 792 200
+hold right
+waituntil sframe >= 808 200
+hold down+2
+waituntil sframe >= 812 200
+hold none
+waituntil sframe >= 832 200
+hold down+2
+waituntil sframe >= 836 200
+hold none
+screenshot shots/s12_b.ppm
+waituntil sframe >= 844 200
+hold right+2
+waituntil sframe >= 856 200
+hold right
+waituntil sframe >= 892 200
+hold none
+waituntil sframe >= 900 200
+hold right
+waituntil sframe >= 908 200
+hold none
+waituntil sframe >= 912 200
+hold right
+waituntil sframe >= 916 200
+hold none
+waituntil sframe >= 932 200
+hold right
+waituntil sframe >= 936 200
+hold right+down+2
+waituntil sframe >= 940 200
+hold none
+waituntil sframe >= 952 200
+hold right+2
+waituntil sframe >= 960 200
+hold right
+waituntil sframe >= 972 200
+hold right+down+2
+waituntil sframe >= 976 200
+hold none
+waituntil sframe >= 980 200
+hold right+2
+waituntil sframe >= 992 200
+hold right
+waituntil sframe >= 1008 200
+hold down+2
+waituntil sframe >= 1012 200
+hold none
+waituntil sframe >= 1020 200
+hold right+2
+waituntil sframe >= 1028 200
+hold right
+waituntil sframe >= 1064 200
+hold down+2
+waituntil sframe >= 1068 200
+hold none
+waituntil sframe >= 1084 200
+hold right+2
+waituntil sframe >= 1100 200
+hold right
+waituntil sframe >= 1124 200
+hold right+down+2
+waituntil sframe >= 1128 200
+hold none
+waituntil sframe >= 1144 200
+hold right+2
+waituntil sframe >= 1152 200
+hold right
+waituntil sframe >= 1176 200
+hold right+down+2
+waituntil sframe >= 1180 200
+hold none
+waituntil sframe >= 1196 200
+hold right+2
+waituntil sframe >= 1200 200
+hold right
+waituntil boss_on == 1 200 w1
+hold none
+print sframe
+poke god 2 w1
+poke autow 1 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 170
+screenshot shots/b12.ppm
+waituntil boss_k == 17 9000 w1
+expect boss_q == 2 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/heart1.ppm
+run 160
+screenshot shots/heart2.ppm
+run 200
+screenshot shots/heart3.ppm
+waituntil win_t > 0 7000 w1
+echo STAGE 12
+print bhits w1
+print sframe
+poke autow 0 w1
+waituntil state != 2 500 w1
+run 40
+expect spire == 3 w1
+expect state == 4 w1
+run 150
+screenshot shots/p_end.ppm
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+tap 1
+run 50
+run 100
+screenshot shots/p_end2.ppm
+spmin

@@ -1,0 +1,17 @@
+symbols game.noi
+run 150
+tap 1
+run 60
+tap 1
+waituntil state == 2 200 w1
+run 10
+poke god 1 w1
+pacemin 26
+hold right+1
+run 200
+hold right+2
+run 20
+hold right
+run 100
+expectpace 0
+print sframe

@@ -1,0 +1,6 @@
+symbols game.noi
+run 200
+expectvdp display 1
+expect state == 0 w1
+expectcolors 8
+print pal_mode w1

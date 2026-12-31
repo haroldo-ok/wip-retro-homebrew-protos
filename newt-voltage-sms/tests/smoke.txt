@@ -1,0 +1,35 @@
+symbols game.noi
+run 150
+expectvdp display 1
+expectcolors 8
+screenshot shots/t0.ppm
+tap 1
+run 60
+expect state == 1 w1
+screenshot shots/t1.ppm
+tap 1
+waituntil state == 2 200 w1
+run 30
+expectvdp display 1
+expect hp == 16 w1
+screenshot shots/t2.ppm
+hold right
+run 50
+hold right+1
+run 40
+screenshot shots/t3.ppm
+run 30
+hold right+2
+run 14
+screenshot shots/t4.ppm
+hold right
+run 60
+hold none
+run 20
+hold down+2
+run 8
+screenshot shots/t5.ppm
+hold none
+run 20
+print px w2
+print fcount w2

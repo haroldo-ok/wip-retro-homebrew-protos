@@ -1,0 +1,327 @@
+symbols game.noi
+run 200
+tap 1
+run 20
+pressuntil state == 1 1 80 25
+run 20
+tap 1
+waituntil state == 2 300 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+pressuntil state == 6 1 80 25
+run 30
+poke sel 0 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 0 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z0_0.ppm
+run 47
+screenshot shots/z0_1.ppm
+run 47
+screenshot shots/z0_2.ppm
+poke px 20256
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m0.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 0
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 1 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 1 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z1_0.ppm
+run 47
+screenshot shots/z1_1.ppm
+run 47
+screenshot shots/z1_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m1.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 1
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 2 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 2 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z2_0.ppm
+run 47
+screenshot shots/z2_1.ppm
+run 47
+screenshot shots/z2_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m2.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 2
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 3 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 3 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 23872
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z3_0.ppm
+run 47
+screenshot shots/z3_1.ppm
+run 47
+screenshot shots/z3_2.ppm
+poke px 20256
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m3.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 3
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 4 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 4 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z4_0.ppm
+run 47
+screenshot shots/z4_1.ppm
+run 47
+screenshot shots/z4_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m4.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 4
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 5 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 5 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z5_0.ppm
+run 47
+screenshot shots/z5_1.ppm
+run 47
+screenshot shots/z5_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m5.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 5
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 6 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 6 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z6_0.ppm
+run 47
+screenshot shots/z6_1.ppm
+run 47
+screenshot shots/z6_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m6.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 6
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+pressuntil state == 6 1 80 25
+run 30
+poke sel 7 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+expect stage == 7 w1
+poke god 1 w1
+poke mini_done 1 w1
+poke px 27968
+poke py 2304
+run 460
+expect zone_t > 0
+run 47
+screenshot shots/z7_0.ppm
+run 47
+screenshot shots/z7_1.ppm
+run 47
+screenshot shots/z7_2.ppm
+poke px 24352
+poke py 2304
+poke cam_min 0
+poke mini_done 0 w1
+waituntil boss_on == 1 600 w1
+poke god 2 w1
+poke bhits 0 w1
+waituntil boss_st == 1 300 w1
+run 60
+screenshot shots/m7.ppm
+waituntil boss_on == 0 5000 w1
+echo MINI 7
+print bhits w1
+expect mini_done == 1 w1
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+run 40
+tap 1
+waituntil state == 7 400 w1
+spmin

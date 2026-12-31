@@ -1,0 +1,97 @@
+symbols game.noi
+run 200
+expect pal_mode == 0 w1
+expect diff == 1 w1
+tap right
+run 5
+expect diff == 2 w1
+tap right
+run 5
+expect diff == 0 w1
+tap 1
+run 60
+screenshot shots/n_story.ppm
+pressuntil state == 1 1 80 25
+run 20
+tap 1
+waituntil state == 2 300 w1
+expect lives == 5 w1
+run 30
+poke god 1 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state != 2 300 w1
+pressuntil state == 6 1 80 25
+run 10
+poke done 2 w1
+poke sel 0 w1
+run 5
+tap 1
+run 40
+pressuntil state == 2 1 80 25
+poke god 1 w1
+poke mini_done 1 w1
+poke zt 0 w1
+echo cupboard: spark must not open it, a copied weapon must
+poke px 12800
+poke py 1024
+run 420
+hold right
+run 6
+hold none
+tap 1
+run 30
+screenshot shots/n_wall1.ppm
+hold down+1
+run 2
+hold none
+run 3
+expect weapon == 2 w1
+poke weapon 4 w1
+run 2
+expect plates == 0 w1
+tap 1
+run 30
+screenshot shots/n_wall2.ppm
+hold right+2
+run 24
+hold right
+run 110
+hold none
+run 5
+expect plates == 1 w1
+expect maxhp == 17 w1
+screenshot shots/n_plate.ppm
+echo speed check: 60 Hz then forced 50 Hz
+pacemin 26
+poke sframe 0
+run 300
+print sframe
+poke pal_mode 1 w1
+poke sframe 0
+run 300
+print sframe
+poke pal_mode 0 w1
+expectpace 0
+echo easy halves damage
+poke god 0 w1
+poke hp 17 w1
+poke inv 0 w1
+poke boss_on 1 w1
+poke win_t 200 w1
+waituntil state == 5 300 w1
+run 40
+tap 1
+waituntil state == 6 300 w1
+run 30
+reset
+run 200
+expect plates == 1 w1
+expect done == 3 w1
+expect diff == 0 w1
+screenshot shots/n_title.ppm
+tap 1
+run 60
+expect state == 6 w1
+screenshot shots/n_map.ppm
+spmin
